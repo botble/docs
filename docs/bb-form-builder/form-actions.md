@@ -35,7 +35,7 @@ Send data to external services:
 
 1. Click **Add Action** > **API Webhook**
 2. Configure:
-   - **Endpoint URL**: The API endpoint
+   - **Endpoint URL**: The API endpoint, starting with `http://` or `https://`. Redirects returned by the endpoint are not followed, so use the final URL.
    - **HTTP Method**: POST or GET
    - **Request Body**: JSON with placeholders
 

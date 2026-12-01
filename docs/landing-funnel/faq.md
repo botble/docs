@@ -125,7 +125,7 @@ No third-party cookies are set by the plugin itself. Tracking pixels (Meta, GA4,
 
 ## How long is data retained?
 
-- **Visit logs** — controlled by `Visit log retention (days)` setting; purged by the `landing-funnel:purge-visits` command when you schedule it on cron. Default 90 days.
+- **Visit logs** — controlled by `Visit log retention (days)` setting; purged daily by the Laravel scheduler when the setting is above 0 (from 1.1.4). Empty or `0` keeps every visit.
 - **Order attribution** — kept forever (never auto-purged). Cascades on funnel delete.
 - **Webhook delivery log** — kept forever (no auto-purge).
 - **Attribution cache** — 48 hours.

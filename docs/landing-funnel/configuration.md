@@ -45,7 +45,7 @@ Controls how funnels behave in search engines, manage visit-log retention, and f
 |---|---|---|
 | **Hide new funnels from search engines by default** | ON | Sets `noindex,nofollow` on all new funnels so paid-ad pages don't compete with your main store in organic search. Override per funnel in the SEO tab. |
 | **Disable per-funnel Custom CSS + JS site-wide** | OFF | Kill-switch — when ON, neither `custom_css` nor `custom_js` is rendered on any public funnel page, regardless of per-funnel content. |
-| **Visit log retention (days)** | empty (90) | Number of days `landing-funnel:purge-visits` retains visit records. Empty or `0` falls back to 90 days. The plugin does not schedule the command itself - add it to cron (see [Visit Log Retention](/landing-funnel/usage/tracking-and-webhooks#visit-log-retention)); without that cron entry nothing is purged. |
+| **Visit log retention (days)** | empty (off) | Number of days of visit records to keep. Above 0, the plugin purges older visits daily at 03:00 through the Laravel scheduler (from 1.1.4; needs the standard `schedule:run` cron, see [Visit Log Retention](/landing-funnel/usage/tracking-and-webhooks#visit-log-retention)). Empty or `0` turns the automatic purge off. |
 | **Bot user-agent keywords** | (preset list) | Newline-separated user-agent substrings excluded from visit logs. Defaults cover Google, Bing, Facebook, TikTok, ahrefs, semrush. |
 
 ::: warning

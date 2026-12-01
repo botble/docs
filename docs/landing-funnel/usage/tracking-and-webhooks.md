@@ -176,13 +176,12 @@ Pixel events still fire for bot traffic — they're handled by the ad platforms'
 
 ## Visit Log Retention
 
-The `landing_funnel_visits` table grows quickly under heavy ad traffic. Schedule the purge command on cron:
+The `landing_funnel_visits` table grows quickly under heavy ad traffic. Set **Visit log retention (days)** in the plugin settings: from version 1.1.4 the plugin purges older visits every day at 03:00 through the Laravel scheduler. It only needs the standard scheduler cron entry that Botble already uses:
 
 ```bash
-# Daily at 03:00 — retains the last N days where N = "Visit log retention" setting
-0 3 * * * php /var/www/your-app/artisan landing-funnel:purge-visits
+* * * * * php /var/www/your-app/artisan schedule:run >> /dev/null 2>&1
 ```
 
-An empty or `0` retention setting makes the command keep the last 90 days; to stop purging, remove the cron entry. Use `--days=N` to override once, or `--dry-run` to preview. The conversion data in `landing_funnel_orders` is never auto-purged — only visit-level analytics get pruned.
+An empty or `0` retention setting turns the automatic purge off. You can still run the command by hand: `php artisan landing-funnel:purge-visits` keeps the last 90 days when no retention is set, `--days=N` overrides it once, and `--dry-run` previews the count. The conversion data in `landing_funnel_orders` is never auto-purged — only visit-level analytics get pruned.
 
 [Back to usage overview &rarr;](/landing-funnel/usage/)
