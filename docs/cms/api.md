@@ -48,7 +48,11 @@ Think of the API key as a gate key for your entire app, while the Sanctum token 
 
 ### Sanctum Token Management
 
-Admins can create and manage server-side API tokens in the **Sanctum Token** table at the bottom of **Admin > Settings > API** (shown only when the API is enabled). These tokens are useful for server-to-server integration (e.g., syncing data from an ERP).
+Admins can create and manage tokens in the **Sanctum Token** table at the bottom of **Admin > Settings > API** (shown only when the API is enabled).
+
+::: warning
+Since API package 2.1.25, tokens that belong to an admin account are rejected by the REST API. API endpoints act on behalf of the signed-in customer or account, so an admin token would act as the customer with the same ID. Apps and integrations must sign in through the API login endpoint and use the token it returns.
+:::
 
 - Click **Create** to generate a named token. The plain-text token is shown **only once** — copy it immediately.
 - Tokens can be deleted individually from the table.
