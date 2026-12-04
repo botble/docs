@@ -100,7 +100,11 @@ Yes. Go to **Wholesale > Settings** to choose the visual style (Modern, Minimal,
 
 ### Can guests see wholesale prices?
 
-By default, no. Enable **Show Wholesale Prices to Guests** in **Wholesale > Settings** to let non-logged-in visitors see the pricing table.
+By default, no. Enable **Enable Wholesale Pricing for Guests** in **Wholesale > Settings** to apply your default group's pricing to non-logged-in visitors.
+
+### Can I hide all prices until I approve a customer?
+
+Yes. Enable **Only Approved Wholesale Customers Can See Prices and Order** in **Wholesale > Settings**. Guests and unapproved customers then see "Please log in to view prices" and cannot add to cart or check out. See [Configuration](./configuration.md).
 
 ## Technical
 

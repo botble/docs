@@ -25,15 +25,21 @@ Controls whether the "Wholesale Account" menu item appears in the customer dashb
 
 **Default:** Enabled
 
-### Show Wholesale Prices to Guests
+### Only Approved Wholesale Customers Can See Prices and Order
 
-Controls what non-logged-in visitors see on product pages:
+Turns your store into a members-only shop. Customers can still register, but only customers in a published wholesale group see prices and can order.
 
-- **Disabled** (default) - Guests see a "Login to see price" message instead of wholesale prices.
-- **Enabled** - Guests can see the pricing tier table on product pages.
+- **Disabled** (default) - Prices and the cart work as normal for everyone.
+- **Enabled** - Guests and customers who are not approved yet see "Please log in to view prices" on the product page instead of the price. Prices are hidden everywhere (product cards, product page, quick view, filters, search, mobile app API), and Add to Cart, Buy Now, the cart and checkout are blocked for them.
+
+Approved wholesale customers, and admins who are logged in, see prices and order normally. This option takes priority over **Enable Wholesale Pricing for Guests**.
+
+::: tip
+Combine it with **Require Approval** so you decide who gets access. A customer is approved as soon as they are in a published wholesale group, either through an approved application or because you added them to a group on the customer's edit page.
+:::
 
 ::: warning
-Keep this disabled if your wholesale pricing is confidential.
+Needs a recent Ecommerce core (the theme update that ships with this Wholesale version). On an older core, the settings page shows a notice and the option has no effect. If you use a full-page cache in front of the site (LiteSpeed Cache, Cloudflare APO), make sure it bypasses logged-in customers.
 :::
 
 ### Allow Customers in Multiple Groups
@@ -135,7 +141,7 @@ When enabled, adds a "You Save" column to the pricing table showing how much the
 
 1. **Enable Wholesale** - On
 2. **Require Approval** - On (you want to verify business customers)
-3. **Show Prices to Guests** - Off (keep pricing confidential)
+3. **Only Approved Wholesale Customers Can See Prices and Order** - On if your prices are confidential
 4. **Multiple Groups** - Off (start simple with one group per customer)
 5. **Show Pricing Table** - On
 6. **Display Mode** - Full
@@ -145,7 +151,7 @@ When enabled, adds a "You Save" column to the pricing table showing how much the
 
 1. **Enable Wholesale** - On
 2. **Require Approval** - On
-3. **Show Prices to Guests** - Off
+3. **Only Approved Wholesale Customers Can See Prices and Order** - Off (retail customers must still see prices)
 4. **Multiple Groups** - On (customers can be in a "Seasonal Promo" group AND their base group; they get the best discount)
 
 ### For open wholesale (no approval)
@@ -153,7 +159,7 @@ When enabled, adds a "You Save" column to the pricing table showing how much the
 1. **Enable Wholesale** - On
 2. **Require Approval** - Off
 3. **Default Customer Group** - Select your base wholesale group
-4. **Show Prices to Guests** - On (entice visitors to register)
+4. **Enable Wholesale Pricing for Guests** - On if you want visitors to see the tier table before registering
 
 ## Permissions
 
