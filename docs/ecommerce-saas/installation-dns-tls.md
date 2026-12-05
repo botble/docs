@@ -190,6 +190,35 @@ per-store certificate request happens for a subdomain. The subdomain is also
 the tenant's primary key: it cannot be renamed or freed without dropping the
 store's database.
 
+### No DNS API token? Per-store certificates instead
+
+If your DNS provider has no API (or you would rather not hand out a token), skip the
+wildcard certificate. Give the control plane its own host block, which gets a normal
+certificate, and let the on-demand block below cover every store subdomain as well:
+
+```caddyfile
+yourdomain.com {
+	root * /var/www/ecommerce-saas/public
+	php_fastcgi unix//run/php/php8.3-fpm.sock
+	file_server
+}
+
+https:// {
+	root * /var/www/ecommerce-saas/public
+	php_fastcgi unix//run/php/php8.3-fpm.sock
+	file_server
+
+	tls {
+		on_demand
+	}
+}
+```
+
+The authorization endpoint approves a store subdomain as soon as the store is ready, so
+each store gets its own Let's Encrypt certificate the first time it is opened (a few
+seconds on that first request) and Caddy renews it. Mind Let's Encrypt's limit of 50 new
+certificates per registered domain per week if you create stores in bulk.
+
 ## Custom domains: on-demand TLS
 
 A customer domain (`shop.customer.com`) is not covered by your wildcard, so
@@ -197,19 +226,39 @@ Caddy requests its certificate **on demand**, the first time a request for
 that hostname arrives. That is only safe behind an authorization endpoint:
 
 ```caddyfile
-on_demand_tls {
-	ask http://127.0.0.1:8000/_tenancy/authorize-domain
-	interval 2m
-	burst 5
+{
+	on_demand_tls {
+		ask http://127.0.0.1:8000/_tenancy/authorize-domain
+	}
+}
+
+# Local listener for the endpoint. The route only answers on the control-plane
+# host, so the Host header is forced to it.
+:8000 {
+	bind 127.0.0.1
+	root * /var/www/ecommerce-saas/public
+	php_fastcgi unix//run/php/php8.3-fpm.sock {
+		header_up Host yourdomain.com
+	}
 }
 ```
+
+Without the `:8000` listener Caddy cannot reach the endpoint and refuses every
+certificate. Check it from the server: `curl "http://127.0.0.1:8000/_tenancy/authorize-domain?domain=nope.example.com"`
+must answer `not authorized for nope.example.com` (404), not a connection error.
+
+::: warning Caddy 2.8 and later
+Do not add `interval` or `burst` to `on_demand_tls`. Caddy 2.8 removed them and Caddy
+2.11 refuses to start with them. The endpoint is rate limited by the application.
+:::
 
 ::: danger The authorization endpoint is mandatory
 Without `ask`, Caddy requests a certificate for **any** hostname pointed at
 your server. That lets a stranger burn your Let's Encrypt rate limits and
 have your server fetch certificates for names you do not control. The
-endpoint returns `200` only when the hostname is a verified custom domain
-belonging to a store that is currently allowed to serve.
+endpoint returns `200` only when the hostname belongs to a store that is
+currently allowed to serve: one of its subdomains, or a custom domain that has
+been verified.
 :::
 
 ## What a customer CNAMEs
