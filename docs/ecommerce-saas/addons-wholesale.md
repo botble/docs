@@ -14,7 +14,7 @@ groups, and see group discounts, tiered prices and minimum order quantities on p
 
 ### Installation
 
-Follow [Installing an add-on](./addons-overview.md#installing-an-add-on) with the plugin
+Follow [Installing an add-on](./addons-installing.md) with the plugin
 folder `ecommerce-wholesale`, then enter the purchase code once in **Operator console → Add-ons**.
 
 ### Catalog entry

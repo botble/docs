@@ -60,6 +60,7 @@ export default [
     text: 'Add-ons',
     items: [
       { text: 'Overview', link: '/ecommerce-saas/addons-overview' },
+      { text: 'Installing an add-on', link: '/ecommerce-saas/addons-installing' },
       { text: 'POS Pro', link: '/ecommerce-saas/addons-pos-pro' },
       { text: 'E-Wallet', link: '/ecommerce-saas/addons-e-wallet' },
       { text: 'Affiliate Pro', link: '/ecommerce-saas/addons-affiliate' },

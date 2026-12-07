@@ -14,7 +14,7 @@ redeem them for a discount, and move up member levels.
 
 ### Installation
 
-Follow [Installing an add-on](./addons-overview.md#installing-an-add-on) with the plugin
+Follow [Installing an add-on](./addons-installing.md) with the plugin
 folder `loyalty-points`, then enter the purchase code once in **Operator console → Add-ons**.
 
 ### Catalog entry

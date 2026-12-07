@@ -14,7 +14,7 @@ links, earn commissions on referred orders and request withdrawals.
 
 ### Installation
 
-Follow [Installing an add-on](./addons-overview.md#installing-an-add-on) with the plugin
+Follow [Installing an add-on](./addons-installing.md) with the plugin
 folder `affiliate-pro`, then enter the purchase code once in **Operator console → Add-ons**.
 
 ### Catalog entry

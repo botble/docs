@@ -14,7 +14,7 @@ an eligible gift on the product page, in the cart or at checkout.
 
 ### Installation
 
-Follow [Installing an add-on](./addons-overview.md#installing-an-add-on) with the plugin
+Follow [Installing an add-on](./addons-installing.md) with the plugin
 folder `ecommerce-product-gifts`, then enter the purchase code once in
 **Operator console → Add-ons**.
 

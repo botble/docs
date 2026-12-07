@@ -14,7 +14,7 @@ store's own products, stock and customers, and take payment at the counter.
 
 ### Installation
 
-Follow [Installing an add-on](./addons-overview.md#installing-an-add-on) with the plugin
+Follow [Installing an add-on](./addons-installing.md) with the plugin
 folder `pos-pro`, then enter the purchase code once in **Operator console → Add-ons**.
 
 ### Catalog entry

@@ -31,14 +31,15 @@ database only.
 ### Installing an add-on
 
 Store owners cannot open Botble's Plugins screen, and neither can operators reach the
-central Botble admin, so install from the shell:
+central Botble admin, so install from the shell. The full walkthrough, with screenshots
+of every screen, is in [Installing an add-on](./addons-installing.md).
 
 ```bash
 cp -R ~/downloads/pos-pro platform/plugins/pos-pro
-composer dump-autoload
 php artisan cms:plugin:activate pos-pro
 php artisan tenancy:migrate-tenants --pretend   # see what existing stores would get
 php artisan tenancy:migrate-tenants             # apply
+php artisan optimize:clear
 php artisan queue:restart                       # workers load the new code
 ```
 

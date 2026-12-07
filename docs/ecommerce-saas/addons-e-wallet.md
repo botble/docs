@@ -14,7 +14,7 @@ can receive refunds into it. Staff can adjust balances by hand.
 
 ### Installation
 
-Follow [Installing an add-on](./addons-overview.md#installing-an-add-on) with the plugin
+Follow [Installing an add-on](./addons-installing.md) with the plugin
 folder `e-wallet`, then enter the purchase code once in **Operator console → Add-ons**.
 
 ### Catalog entry
