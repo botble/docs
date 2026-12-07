@@ -325,9 +325,10 @@ the store's plan is not ticked on that row. Fix it in **Operator console → App
 The add-on's menu shows, but every one of its pages redirects to `/admin/login` while the
 rest of the store admin works. Loyalty Points 1.0.20 and E-Wallet 1.1.5 did this on
 Ecommerce SaaS 1.0.3 and earlier: they read the signed-in user before the platform had
-identified the store. Both sides are fixed. Updating **either** the platform (1.0.4 or
-later) **or** the add-on to its next release is enough. Until then, contact support for
-the one-file patch.
+identified the store. Update the add-on to **Loyalty Points 1.0.21** or **E-Wallet
+1.1.6**: download it from marketplace.botble.com and replace its folder, as in
+[Updating an add-on later](#updating-an-add-on-later). Ecommerce SaaS 1.0.4 also fixes
+it on the platform side, for any plugin that does the same.
 
 ### A store owner sees the add-on's licence screen
 

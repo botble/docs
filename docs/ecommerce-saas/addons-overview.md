@@ -67,8 +67,8 @@ switches off apps a store's plan no longer includes.
 
 - **POS Pro 1.2.21+**
 - **Affiliate Pro 1.2.11+**
-- **E-Wallet 1.1.3+**
-- **Loyalty Points 1.0.20+**
+- **E-Wallet 1.1.6+**
+- **Loyalty Points 1.0.21+**
 - **Live Chat 1.0.10+**
 - **SMS Gateways 1.0.36+**
 - **Product Gifts 1.0.7+**
@@ -76,6 +76,9 @@ switches off apps a store's plan no longer includes.
 
 Older builds do not ask the platform the contract's questions, so they keep showing
 licence screens to stores and register their cron on the central scheduler.
+Loyalty Points before 1.0.21 and E-Wallet before 1.1.6 also send a signed-in store owner
+back to the login screen on their own admin pages, unless the platform is on 1.0.4 or
+later.
 
 ## How stores see add-ons
 

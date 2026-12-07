@@ -10,7 +10,7 @@ redeem them for a discount, and move up member levels.
 
 ## SaaS setup
 
-**Minimum version:** Loyalty Points 1.0.20+
+**Minimum version:** Loyalty Points 1.0.21+
 
 ### Installation
 

@@ -10,7 +10,7 @@ can receive refunds into it. Staff can adjust balances by hand.
 
 ## SaaS setup
 
-**Minimum version:** E-Wallet 1.1.3+
+**Minimum version:** E-Wallet 1.1.6+
 
 ### Installation
 
