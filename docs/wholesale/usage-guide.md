@@ -6,7 +6,7 @@ This guide covers everything you need to know about using the Wholesale plugin t
 
 ### For Store Administrators
 
-1. Navigate to **Ecommerce > Wholesale** in the admin sidebar
+1. Navigate to **Wholesale** in the admin sidebar
 2. Create customer groups with discount settings
 3. Create pricing rules for tiered discounts
 4. Set MOQ (Minimum Order Quantity) on products
@@ -32,7 +32,7 @@ Customer groups are the foundation of the wholesale system. They define:
 
 ### Creating a Customer Group
 
-1. Go to **Ecommerce > Wholesale > Customer Groups**
+1. Go to **Wholesale > Customer Groups**
 2. Click **Create** button
 3. Fill in the group details:
 
@@ -86,7 +86,7 @@ Customer groups are the foundation of the wholesale system. They define:
 
 When customers submit wholesale applications:
 
-1. Go to **Ecommerce > Wholesale > Applications**
+1. Go to **Wholesale > Wholesale Applications**
 2. Review application details
 3. Click **Approve** and select customer group
 4. System automatically assigns group
@@ -103,7 +103,7 @@ Pricing rules create quantity-based tiered discounts for specific products.
 
 ### Creating Pricing Rules
 
-1. Go to **Ecommerce > Wholesale > Pricing Rules**
+1. Go to **Wholesale > Pricing Rules**
 2. Click **Create** button
 3. Configure the rule:
 
@@ -263,7 +263,7 @@ During checkout:
 ### Admin Approval Process
 
 1. Receive notification of new application
-2. Go to **Ecommerce > Wholesale > Applications**
+2. Go to **Wholesale > Wholesale Applications**
 3. Review application details
 4. Click **Approve** or **Reject**
 5. Select customer group (if approving)
