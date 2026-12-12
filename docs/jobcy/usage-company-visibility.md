@@ -28,6 +28,8 @@ The feature uses the credits system, so turn that on first:
 
 The **Company visibility packages** option and the company end dates only appear while the credits system is on.
 
+![Company visibility packages setting](./images/job-board-settings-company-visibility.png)
+
 ## Step 1: Set the end date of existing companies
 
 ::: warning
@@ -41,6 +43,8 @@ You can set the dates while the feature is still off:
 
 The companies list shows the end date in the **Public profile visible until** column, or a **Hidden** badge for companies without an active period.
 
+![Companies list with the visible until column](./images/job-board-companies-visible-until.png)
+
 ## Step 2: Create a visibility package
 
 1. Go to **Admin** → **Job Board** → **Packages** and click **Create**.
@@ -49,6 +53,8 @@ The companies list shows the end date in the **Public profile visible until** co
 4. Set the price, then save.
 
 For a free package (price 0), **Limit purchase by account** is required, so a free package cannot be claimed again and again.
+
+![Company visibility package form](./images/job-board-package-company-visibility.png)
 
 ## Step 3: Turn the feature on
 
@@ -60,6 +66,8 @@ For a free package (price 0), **Limit purchase by account** is required, so a fr
 Employers open **Packages** in their account dashboard (`/account/packages`). Visibility packages are shown in a separate **Company visibility** section, with each of their companies and its status.
 
 The employer picks a company and clicks **Buy or renew**, then pays with any payment method you have set up. Coupons work here too, see [Coupons](./usage-coupons.md).
+
+![Company visibility section on the employer Packages page](./images/job-board-employer-company-visibility.png)
 
 When the payment completes, the company end date is extended by the package duration:
 

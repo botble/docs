@@ -12,6 +12,8 @@ By default, the address of a job is built from its title, for example `/jobs/sen
 1. Go to **Admin** → **Settings** → **Job Board** → **General**.
 2. Under **Job URL format**, choose **Job title** or **Company name + job title**, then save.
 
+![Job URL format setting](./images/job-board-settings-job-url-format.png)
+
 ## How it works
 
 - The format only applies to **new jobs**, whether an admin, an employer or the mobile app creates them. Existing jobs keep their URLs, so old links and search rankings are not affected.

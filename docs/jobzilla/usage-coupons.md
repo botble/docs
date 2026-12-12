@@ -22,6 +22,8 @@ By default a coupon works for every package. To allow it only for some of them:
 1. Tick **Limit to packages** on the coupon form.
 2. In **Packages**, select the packages the coupon is for, then save.
 
+![Coupon limited to packages](./images/job-board-coupon-limit-to-packages.png)
+
 The coupons list shows the packages each coupon is limited to, or **All packages**.
 
 If an employer enters the code while buying another package, the coupon is refused with "This coupon cannot be used for this package."
