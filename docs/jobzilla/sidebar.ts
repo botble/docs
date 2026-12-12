@@ -48,6 +48,14 @@ export default [
     ],
   },
   {
+    text: 'Job Board',
+    items: [
+      { text: 'Company visibility packages', link: '/jobzilla/usage-company-visibility' },
+      { text: 'Coupons', link: '/jobzilla/usage-coupons' },
+      { text: 'Job URL format', link: '/jobzilla/usage-job-url-format' },
+    ],
+  },
+  {
     text: 'Development',
     items: [
       { text: 'Rename theme', link: '/jobzilla/theme-rename' },

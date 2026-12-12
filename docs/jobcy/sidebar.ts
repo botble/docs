@@ -48,6 +48,14 @@ export default [
     ],
   },
   {
+    text: 'Job Board',
+    items: [
+      { text: 'Company visibility packages', link: '/jobcy/usage-company-visibility' },
+      { text: 'Coupons', link: '/jobcy/usage-coupons' },
+      { text: 'Job URL format', link: '/jobcy/usage-job-url-format' },
+    ],
+  },
+  {
     text: 'Development',
     items: [
       { text: 'Rename theme', link: '/jobcy/theme-rename' },
