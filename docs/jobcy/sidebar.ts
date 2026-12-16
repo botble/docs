@@ -60,6 +60,7 @@ export default [
     items: [
       { text: 'Rename theme', link: '/jobcy/theme-rename' },
       { text: 'API', link: '/jobcy/api' },
+      { text: 'Job Board hooks', link: '/jobcy/developer-job-board-hooks' },
     ]
   }
 ] satisfies DefaultTheme.SidebarItem[];

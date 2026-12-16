@@ -60,6 +60,7 @@ export default [
     items: [
       { text: 'Rename theme', link: '/jobzilla/theme-rename' },
       { text: 'API', link: '/jobzilla/api' },
+      { text: 'Job Board hooks', link: '/jobzilla/developer-job-board-hooks' },
     ]
   }
 ] satisfies DefaultTheme.SidebarItem[];
