@@ -10,7 +10,7 @@ Author: **[Botble Technologies](https://botble.com)**
 
 Email: **contact@botble.com**
 
-Thank you for purchasing our product. If you have any questions that are beyond the scope of this help file, please email us at contact@botble.com or leave a comment on the [item page on CodeCanyon](https://codecanyon.net/item/riorelax-laravel-luxury-hotel-resort-booking-website/47626317/comments). Thank you so much!
+Thank you for purchasing our product. If you have any questions that are beyond the scope of this help file, please email us at [contact@botble.com](mailto:contact@botble.com). Thank you so much!
 
 Support covers questions and bug fixes. For custom features, theme changes, server setup, migrations or upgrades, [hire the Botble team](https://marketplace.botble.com/customize?from=docs&utm_source=docs&utm_medium=index&utm_content=riorelax) - quick fixes from $99, fixed quote within 1 business day.
 
