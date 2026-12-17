@@ -77,6 +77,9 @@ docs/*/images/social-login-settings.png
 !docs/amerce/invoice-template.md
 !docs/amerce/usage-location.md
 
+# jobbox sets currencies in Job Board, not ecommerce, so it has its own page.
+!docs/jobbox/usage-currencies.md
+
 # ecommerce-saas is a standalone multi-tenant product (deliberately NOT in the
 # `projects` sync array in bin/shell_cmd.sh — adding it there would rm -rf these
 # hand-written pages) and ships its own install/api/license/upgrade docs.

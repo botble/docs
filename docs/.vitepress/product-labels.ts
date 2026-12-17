@@ -14,6 +14,8 @@ export const PRODUCT_LABELS: Record<string, string> = {
   kyc: 'KYC Verification',
   'sms-gateways': 'SMS Gateways',
   snapcart: 'SnapCart',
+  jobbox: 'JobBox',
+  riorelax: 'RioRelax',
   'e-wallet': 'E-Wallet',
   'ecommerce-saas': 'Ecommerce SaaS',
   'carento-react-native': 'Carento (Mobile)',
