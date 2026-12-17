@@ -66,11 +66,11 @@ public function boot(): void
 
 ### Public jobs query
 
-`JOB_BOARD_FILTER_PUBLIC_JOBS_QUERY` hides jobs from visitors: job lists and search, the job page, the apply form, the API, related jobs and the sitemap. A hidden job's page returns 404. The employer's own job list in the dashboard and the admin panel are never filtered.
+`JOB_BOARD_FILTER_PUBLIC_JOBS_QUERY` hides jobs from visitors: job lists and search, the job page, the apply form, the API, related jobs, the sitemap and the candidate's saved jobs. A hidden job's page returns 404. The employer's own job list in the dashboard and the admin panel are never filtered.
 
 Context keys:
 
-- `context`: where the query runs, one of `list`, `detail`, `apply`, `related`, `sitemap`
+- `context`: where the query runs, one of `list`, `detail`, `apply`, `related`, `sitemap`, `saved` (the candidate's saved jobs, web and API)
 - `filters`: the search filters (list only)
 - `params`: the query parameters (list only)
 
@@ -250,7 +250,7 @@ In JobBox, an anonymous job has no sidebar; it gets one when a listener is hooke
 
 ### Candidate menu
 
-`JOB_BOARD_FILTER_CANDIDATE_MENU_ITEMS` adds links to the job seeker's account menu, after the built-in items. Each item is an array:
+`JOB_BOARD_FILTER_CANDIDATE_MENU_ITEMS` adds links to the job seeker's menus, after the built-in items: the account sidebar and the account menu in the header (desktop dropdown and mobile menu). Each item is an array:
 
 - `key`: a unique key
 - `label`: the text (escaped by the theme)
@@ -258,7 +258,7 @@ In JobBox, an anonymous job has no sidebar; it gets one when a listener is hooke
 - `icon`: a [Tabler icon](/cms/icons) name such as `ti ti-tag`, or null
 - `active` (bool): highlights the item on its own page
 
-Items without a label or URL are skipped. Employer accounts never see these items. The context is empty for now.
+Items without a label or URL are skipped. Employer accounts never see these items. The header menus show the label only, without the icon or the active state, like the built-in items there. The context is empty for now.
 
 ```php
 use Botble\JobBoard\Models\Account;
@@ -321,6 +321,8 @@ Your listener may save the application again; it does not fire the action a seco
 
 Context keys: `created` (bool), `request` (the HTTP request), `source` (`dashboard` or `api`).
 
+It does not fire when an employer renews a job (only the expiry date changes) or saves a translation.
+
 ```php
 use Botble\Base\Facades\MetaBox;
 use Botble\JobBoard\Models\Account;
@@ -353,10 +355,16 @@ You can also use these, with no change in Job Board:
 - **Employer dashboard menu:** `DashboardMenu::for('account')->beforeRetrieving(...)`. The menu is cached for 3 hours per user when the admin menu cache is on.
 - **Content events:** `CreatedContentEvent` and `UpdatedContentEvent` fire on admin and employer job saves, including the API job update.
 - **Job page render:** core `BASE_ACTION_PUBLIC_RENDER_SINGLE`.
+- **Job Board events** (Laravel events, listen with `Event::listen()`):
+  - `Botble\JobBoard\Events\JobAppliedEvent` (`$event->jobApplication`, `$event->job`): a new application, from the website or the API.
+  - `Botble\JobBoard\Events\JobPublishedEvent` (`$event->job`): a job is published from the admin panel or the employer dashboard. Job alert emails are sent from it.
+  - `Botble\JobBoard\Events\EmployerPostedJobEvent` (`$event->job`): an employer's job becomes published in the dashboard. Use `$event->job->author` for the employer.
+  - `Botble\JobBoard\Events\AdminApprovedJobEvent` (`$event->job`) and `AdminApprovedCompanyEvent` (`$event->company`): an admin approves a job or a company.
 
 ## Known limits
 
 - The jobs query filter does not change job counts: category counts, `get_latest_jobs()` and `activeJobs` counts may still include a job you hide. The job is gone from every list and its page returns 404.
+- Job alert emails do not go through the jobs query filter: they have no visitor to decide for. To keep a hidden job out of alerts, do not publish it until it may be shown, or send your own alerts from `JobPublishedEvent`.
 - Theme slots are not in child themes that copied the job or company view before Job Board 1.4.0. Copy the `@include('plugins/job-board::themes.partials.hook-slot', ...)` lines from the parent theme into your copy.
 - Candidate lists and searches have no query hook yet.
 
