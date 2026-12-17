@@ -47,7 +47,7 @@ copy, brand images, pages — lives in the console itself.
 | [Subscriptions](./usage-subscriptions.md) | Assign, change, extend, cancel or reactivate a store's plan by hand |
 | [Domains](./usage-domains.md) | Oversight of every custom domain and its verification state |
 | [Pages](./usage-marketing-site.md) | Central pages — Terms, Privacy, About — published on the marketing site |
-| Languages | Which languages the public marketing site is published in, and its default |
+| Languages | Which languages the public marketing site is published in, and its default. With two or more enabled, each operator can also switch the console between them from the sidebar (from 1.0.5) |
 | [Landing page](./usage-marketing-site.md) | Hero copy, testimonials, brand assets and the marketing sections |
 | Legal & cookies | Company details for the legal templates, which page each legal role points at, and cookie consent settings (the banner wording is on Landing page) |
 | Operators | Platform super-admin accounts for the console itself — see below |

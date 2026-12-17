@@ -56,6 +56,7 @@ If both point to db 0, `Clear cache` (via `FLUSHDB`) deletes all queued jobs for
 | `TENANCY_DB_PREFIX` | `tenant_` | Prefix for store database names (e.g., `tenant_abc123`, `tenant_def456`) |
 | `TENANCY_DEFAULT_THEME` | `amerce` | Storefront theme a new store gets if none is chosen |
 | `TENANCY_DEFAULT_PRESET` | `home-fashion` | Theme preset preselected on every store-creation screen (installer, signup, console). A theme without this preset preselects its first one |
+| `TENANCY_STORE_LANGUAGES` | (empty) | Languages a new store opens with, the default first, e.g. `vi,en,zh`. Empty keeps the preset's own. See [Languages of new stores](./localization.md#languages-of-new-stores) (from 1.0.5) |
 | `TENANCY_MAX_CUSTOM_DOMAINS` | `5` | Max custom domains per store (plan can lower this) |
 | `SESSION_DOMAIN` | (empty) | **MUST stay empty** — a cookie scoped to parent domain leaks sessions between stores |
 | `SESSION_DRIVER` | `file` | Where sessions are stored. Shipped as `file` so the installer works before the database exists; `database` is recommended after install |

@@ -36,6 +36,34 @@ switch follows the same locale Botble already uses for the rest of the admin, so
 switching it also switches every tenancy screen (Apps, Billing, Domains, Themes) to
 match.
 
+## Languages of new stores
+
+From version 1.0.5, `TENANCY_STORE_LANGUAGES` in `.env` sets the languages every new store opens with. The
+first one is the default:
+
+```ini
+TENANCY_STORE_LANGUAGES=vi,en,zh
+```
+
+With this value a new store opens in Vietnamese. English and Chinese are in its language
+switcher, and the other languages of the demo content are removed. Stores that already
+exist are not changed.
+
+- Demo products, pages, menus and theme texts move to the new default language where the
+  preset has a translation (Arabic, French, Indonesian, Turkish and Vietnamese). Anything
+  without one stays in English.
+- The preset has no text in other languages, Chinese for example. The storefront's own
+  buttons and labels are translated, but demo products and pages show the default language
+  until the store owner translates them.
+- Demo addresses stay in English (`/products/lyocell-wrap-top`), because the demo menus
+  and pages link to them.
+- Each language needs a `lang/{code}` directory on the server. English, Vietnamese and
+  Chinese are included. `php artisan tenancy:preflight` lists any that are missing.
+
+A store's admin starts in the language its owner signed up in. Stores created from the
+console, the command line or the API start in the first language of this list or, when it
+is empty, in the marketing site's default language.
+
 ## Overriding a translation
 
 To adjust a translation without editing the package directly, place the same file
