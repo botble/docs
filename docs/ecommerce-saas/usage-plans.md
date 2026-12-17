@@ -39,6 +39,23 @@ null. **Products** and **staff users** are enforced on model creation, so the AP
 imports are covered too, not just the UI. **Storage** is enforced at upload. **Orders**
 are a dashboard number only.
 
+## Prices by language
+
+From version 1.0.5, a plan can have its own price in each language of the marketing site,
+for example 299.000đ in Vietnamese, $12.00 in English and ¥88.00 in Chinese. Edit the plan
+and fill in **Prices by language**: the full amount (`299000`, not cents), the currency and,
+if you take cards, the ID of a Stripe price in that currency. A language left empty uses the
+plan's main price.
+
+- The landing page, pricing page and signup show the price of the language being read.
+- A store on trial sees the prices of the language its admin is read in, and is charged the
+  price it was shown. Once it pays, it stays in that currency for renewals and plan changes.
+- Each payment method must support the currency. Bank transfer takes any. Stripe needs a
+  price ID for that language. PayPal only takes plans in the platform's default currency,
+  and the other gateways do not take currencies without decimals, such as VND.
+- Revenue on the dashboard counts one currency, set by `TENANCY_PLATFORM_CURRENCY`. Plans
+  paid in other currencies are left out of that figure and counted beside it.
+
 ## Apps and themes on a plan
 
 Which apps and themes a plan includes lives on the same edit screen, under **Plans**

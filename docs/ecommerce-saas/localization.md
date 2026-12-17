@@ -64,6 +64,27 @@ A store's admin starts in the language its owner signed up in. Stores created fr
 console, the command line or the API start in the first language of this list or, when it
 is empty, in the marketing site's default language.
 
+## Currency by language
+
+From version 1.0.5, prices can follow the language, in two places.
+
+**Plan prices.** Under **Billing → Plans**, each plan has a *Prices by language* section once
+two or more languages are enabled. See [Prices by language](./usage-plans.md#prices-by-language).
+
+**Storefronts.** `TENANCY_LANGUAGE_CURRENCIES` in `.env` sets the currency a storefront
+switches to with each language:
+
+```ini
+TENANCY_LANGUAGE_CURRENCIES=vi:VND,en:USD,zh:CNY
+```
+
+- Product prices are converted with the store's own exchange rates. The store owner keeps
+  the rates up to date under **Settings → Ecommerce → Currencies**.
+- It works in stores that have the currency. New stores open with USD, EUR, VND and NGN,
+  plus CNY when it is listed here. An existing store needs the currency added first.
+- A shopper can still pick another currency. It stays until they switch language again.
+- The currency does not change during checkout.
+
 ## Overriding a translation
 
 To adjust a translation without editing the package directly, place the same file

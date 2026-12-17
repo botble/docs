@@ -274,7 +274,9 @@ capi $API/plans
 {
   "data": [{
     "id": 2, "slug": "pro", "name": "Pro", "description": "For growing shops",
-    "price_cents": 4900, "currency": "USD", "interval": "month", "trial_days": 14,
+    "price_cents": 4900, "currency": "USD",
+    "prices": {"vi": {"price_cents": 119900000, "currency": "VND"}},
+    "interval": "month", "trial_days": 14,
     "limits": {"products": 5000, "orders": 0, "storage_mb": 20480, "staff_users": 10},
     "features": {"custom_domain": true},
     "allows_custom_domain": true, "is_active": true, "sort_order": 2
@@ -283,6 +285,10 @@ capi $API/plans
 ```
 
 A limit of `0` means unlimited. `stripe_price_id` is never exposed.
+
+`prices` (from 1.0.5) lists the plan's [prices by language](./usage-plans.md#prices-by-language); a language
+that is not in it uses `price_cents` and `currency`. Every amount is in 1/100 of the currency,
+VND included: 119900000 is 1.199.000đ.
 
 ### Stores
 
