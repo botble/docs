@@ -64,6 +64,7 @@ public function boot(): void
 | `JOB_BOARD_FILTER_CANDIDATE_MENU_ITEMS` | `array $items, Account $account, array $context` (3) | `array` |
 | `JOB_BOARD_FILTER_JOB_COMPANY_BOX_INFO` | `?string $html, Job $job, array $context` (3) | HTML or null |
 | `JOB_BOARD_FILTER_JOB_ALERT_RECIPIENTS_QUERY` | `Builder $query, Job $job, array $context` (3) | `Builder` |
+| `JOB_BOARD_FILTER_JOB_COMPANY_BOX_TAGLINE` | `string $tagline, Company $company, array $context` (3) | `string` (plain text) |
 
 ### Public jobs query
 
@@ -248,6 +249,19 @@ add_filter(JOB_BOARD_FILTER_JOB_COMPANY_BOX_INFO, function (?string $html, Job $
 ```
 
 In JobBox, an anonymous job has no sidebar; it gets one when a listener is hooked to the "before" or "after" company box slot.
+
+### Company tagline on the job page
+
+`JOB_BOARD_FILTER_JOB_COMPANY_BOX_TAGLINE` changes the short line under the company name in the job page company box: "Since 2010" by default, or an empty string when the company has no founding year. Return plain text, not HTML: the theme escapes it. Return an empty string to hide the line. The context has one key, `job`. Only the Jobcy theme has this line; JobZilla and JobBox do not call the filter.
+
+```php
+use Botble\JobBoard\Models\Company;
+
+add_filter(JOB_BOARD_FILTER_JOB_COMPANY_BOX_TAGLINE, function (string $tagline, Company $company) {
+    // Show the company's sector instead of its founding year, when it has one.
+    return $company->getMetaData('sector', true) ?: $tagline;
+}, 20, 3);
+```
 
 ### Candidate menu
 
