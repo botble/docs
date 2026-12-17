@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 # CRITICAL: ecommerce-saas must NEVER be added to this array. That product has hand-written
 # documentation in docs/ecommerce-saas/, and adding it here would destroy it by syncing
 # over generic docs from the cms folder.
-projects=("cms" "flex-home" "lara-mag" "miranda" "stories" "jobcy" "farmart" "transp" "gerow" "hasa" "shopwise" "martfury" "wowy" "nest" "ninico" "shofy" "athena" "homzen" "zelio" "carento" "travlla" "infinia" "isak" "qore" "orisa" "amerce" "velura" "auxero" "jobzilla" "restoria" "norio" "snapcart" "agon" "apexa" "echo" "eventify" "housa" "hously" "iori" "jobbox" "katen" "riorelax")
+projects=("cms" "flex-home" "lara-mag" "miranda" "stories" "jobcy" "farmart" "transp" "gerow" "hasa" "shopwise" "martfury" "wowy" "nest" "ninico" "shofy" "athena" "homzen" "zelio" "carento" "travlla" "infinia" "isak" "qore" "orisa" "amerce" "velura" "auxero" "jobzilla" "restoria" "norio" "snapcart" "agon" "apexa" "echo" "eventify" "hously" "iori" "jobbox" "katen" "riorelax")
 
 # Synced pages a product must NOT get, because it does not ship that plugin. Checked against
 # each product's platform/plugins (2026-11-16). Update this when a product adds or drops a plugin.
