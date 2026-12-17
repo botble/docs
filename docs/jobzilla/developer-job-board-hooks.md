@@ -63,6 +63,7 @@ public function boot(): void
 | `JOB_BOARD_FILTER_COMPANY_AFTER_DESCRIPTION` | `?string $html, Company $company, array $context` (3) | HTML or null |
 | `JOB_BOARD_FILTER_CANDIDATE_MENU_ITEMS` | `array $items, Account $account, array $context` (3) | `array` |
 | `JOB_BOARD_FILTER_JOB_COMPANY_BOX_INFO` | `?string $html, Job $job, array $context` (3) | HTML or null |
+| `JOB_BOARD_FILTER_JOB_ALERT_RECIPIENTS_QUERY` | `Builder $query, Job $job, array $context` (3) | `Builder` |
 
 ### Public jobs query
 
@@ -276,6 +277,28 @@ add_filter(JOB_BOARD_FILTER_CANDIDATE_MENU_ITEMS, function (array $items, Accoun
 }, 20, 3);
 ```
 
+### Job alert recipients
+
+When a job is published, Job Board emails the job seekers whose favourite skills or tags match it. `JOB_BOARD_FILTER_JOB_ALERT_RECIPIENTS_QUERY` narrows that list. The listener gets a fresh nested query on the matching accounts (`jb_accounts`), ANDed with the match, so it can only remove recipients. Joins and `orderBy` are ignored.
+
+The alert is sent from a queued listener, where nobody is signed in: decide per account in SQL, not with `auth()`. Context keys: `shows_company` (bool, false for an anonymous job).
+
+Alerts go out only for a job the public can see: approved, published and not expired. A job approved while still a draft gets its alerts when the employer first publishes it, from the dashboard or the API. Reopening a closed job sends none.
+
+```php
+use Botble\JobBoard\Models\Job;
+use Illuminate\Database\Eloquent\Builder;
+
+add_filter(JOB_BOARD_FILTER_JOB_ALERT_RECIPIENTS_QUERY, function (Builder $query, Job $job) {
+    // Members-only jobs are announced to members only. Membership is your plugin's own model.
+    if ($job->getMetaData('members_only', true)) {
+        $query->whereIn('jb_accounts.id', Membership::query()->where('expires_at', '>', now())->select('account_id'));
+    }
+
+    return $query;
+}, 20, 3);
+```
+
 ## Actions
 
 | Constant | Arguments (count) |
@@ -357,14 +380,14 @@ You can also use these, with no change in Job Board:
 - **Job page render:** core `BASE_ACTION_PUBLIC_RENDER_SINGLE`.
 - **Job Board events** (Laravel events, listen with `Event::listen()`):
   - `Botble\JobBoard\Events\JobAppliedEvent` (`$event->jobApplication`, `$event->job`): a new application, from the website or the API.
-  - `Botble\JobBoard\Events\JobPublishedEvent` (`$event->job`): a job is published from the admin panel or the employer dashboard. Job alert emails are sent from it.
-  - `Botble\JobBoard\Events\EmployerPostedJobEvent` (`$event->job`): an employer's job becomes published in the dashboard. Use `$event->job->author` for the employer.
+  - `Botble\JobBoard\Events\JobPublishedEvent` (`$event->job`): a job is approved: created by the admin, or by an employer (dashboard or API) when approval is off, or approved by the admin later. It also fires when an approved draft is first published. Job alert emails are sent from it, for public jobs only.
+  - `Botble\JobBoard\Events\EmployerPostedJobEvent` (`$event->job`): an employer's job becomes published, in the dashboard or through the API. The admin gets the "new job posted" email from it. Use `$event->job->author` for the employer.
   - `Botble\JobBoard\Events\AdminApprovedJobEvent` (`$event->job`) and `AdminApprovedCompanyEvent` (`$event->company`): an admin approves a job or a company.
 
 ## Known limits
 
 - The jobs query filter does not change job counts: category counts, `get_latest_jobs()` and `activeJobs` counts may still include a job you hide. The job is gone from every list and its page returns 404.
-- Job alert emails do not go through the jobs query filter: they have no visitor to decide for. To keep a hidden job out of alerts, do not publish it until it may be shown, or send your own alerts from `JobPublishedEvent`.
+- Job alert emails do not go through the jobs query filter, which decides for a visitor. Use `JOB_BOARD_FILTER_JOB_ALERT_RECIPIENTS_QUERY` to choose who gets the alert.
 - Theme slots are not in child themes that copied the job or company view before Job Board 1.4.0. Copy the `@include('plugins/job-board::themes.partials.hook-slot', ...)` lines from the parent theme into your copy.
 - Candidate lists and searches have no query hook yet.
 
