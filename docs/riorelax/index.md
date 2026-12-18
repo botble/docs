@@ -16,9 +16,9 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 
 ## Demo
 
-Homepage: [https://riorelax.archielite.com](https://riorelax.archielite.com)
+Homepage: [https://riorelax.botble.com](https://riorelax.botble.com)
 
-Admin Area: [https://riorelax.archielite.com/admin](https://riorelax.archielite.com/admin)
+Admin Area: [https://riorelax.botble.com/admin](https://riorelax.botble.com/admin)
 
 Username: `admin`
 

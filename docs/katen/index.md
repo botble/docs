@@ -43,10 +43,10 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 
 ## Demo
 
-* Homepage: https://katen.archielite.com
-* Admin panel: https://katen.archielite.com/admin
+* Homepage: https://katen.botble.com
+* Admin panel: https://katen.botble.com/admin
 * Admin account: `admin` – `12345678` (username & password are autofilled)
-* Account login URL: https://katen.archielite.com/login
+* Account login URL: https://katen.botble.com/login
 * Account credential: `member@archielite.com` – `12345678`
 
 ## Botble Team

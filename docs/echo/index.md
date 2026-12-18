@@ -41,10 +41,10 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 
 ## Demo
 
-* Homepage: https://echo.archielite.com
-* Admin panel: https://echo.archielite.com/admin
+* Homepage: https://echo.botble.com
+* Admin panel: https://echo.botble.com/admin
 * Admin account: `admin` – `12345678` (username & password are autofilled)
-* Account login URL: https://echo.archielite.com/login
+* Account login URL: https://echo.botble.com/login
 * Account credential: `member@archielite.com` – `12345678`
 
 ## Botble Team

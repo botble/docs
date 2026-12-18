@@ -16,9 +16,9 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 
 ## Demo
 
-Homepage: [https://apexa.archielite.com](https://apexa.archielite.com)
+Homepage: [https://apexa.botble.com](https://apexa.botble.com)
 
-Admin Area: [https://apexa.archielite.com/admin](https://apexa.archielite.com/admin)
+Admin Area: [https://apexa.botble.com/admin](https://apexa.botble.com/admin)
 
 Username: `admin`
 

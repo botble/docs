@@ -16,9 +16,9 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 
 ## Demo
 
-Homepage: [https://agon.archielite.com](https://agon.archielite.com)
+Homepage: [https://agon.botble.com](https://agon.botble.com)
 
-Admin Area: [https://agon.archielite.com/admin](https://agon.archielite.com/admin)
+Admin Area: [https://agon.botble.com/admin](https://agon.botble.com/admin)
 
 Username: `admin`
 

@@ -16,9 +16,9 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 
 ## Demo
 
-Homepage: [https://iori.archielite.com](https://iori.archielite.com)
+Homepage: [https://iori.botble.com](https://iori.botble.com)
 
-Admin Area: [https://iori.archielite.com/admin](https://iori.archielite.com/admin)
+Admin Area: [https://iori.botble.com/admin](https://iori.botble.com/admin)
 
 Username: `admin`
 

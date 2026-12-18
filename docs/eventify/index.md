@@ -16,9 +16,9 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 
 ## Demo
 
-Homepage: [https://eventify.archielite.com](https://eventify.archielite.com)
+Homepage: [https://eventify.botble.com](https://eventify.botble.com)
 
-Admin Area: [https://eventify.archielite.com/admin](https://eventify.archielite.com/admin)
+Admin Area: [https://eventify.botble.com/admin](https://eventify.botble.com/admin)
 
 Username: `admin`
 

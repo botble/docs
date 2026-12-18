@@ -23,7 +23,7 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 ## Features
 
 - Page, blog, menu, contact, real estate.. modules are provided with the use of components to avoid boilerplate code.
-- RSS feeds for [posts](https://hously.archielite.com/feed/posts) and properties [properties](https://hously.archielite.com/feed/properties)
+- RSS feeds for [posts](https://hously.botble.com/feed/posts) and properties [properties](https://hously.botble.com/feed/properties)
 - Agency panel with credit system to post their properties.
 - **Support payment methods**: PayPal, Stripe, Razorpay, and Paystack to buy credits.
 - Powerful media system, also support Amazon S3, DigitalOcean Spaces
@@ -40,9 +40,9 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 
 ## Demo
 
-Homepage: [hously.archielite.com](https://hously.archielite.com)
+Homepage: [hously.archielite.com](https://hously.botble.com)
 
-Admin Area: [hously.archielite.com/admin](https://hously.archielite.com/admin)
+Admin Area: [hously.archielite.com/admin](https://hously.botble.com/admin)
 
 Admin username: `admin`
 
