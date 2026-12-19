@@ -3,6 +3,7 @@
 // (e.g. `lara-mag` would default to `Lara Mag`; override below if wrong).
 export const PRODUCT_LABELS: Record<string, string> = {
   cms: 'Botble',
+  rust: 'Botble Rust CMS',
   hasa: 'HASA',
   'ai-kit': 'AI Kit',
   'lara-mag': 'LaraMag',
@@ -25,4 +26,4 @@ export const PRODUCT_LABELS: Record<string, string> = {
 
 // Products pinned to the top of the nav dropdown (kept in this order),
 // before the rest is appended alphabetically.
-export const PINNED_PRODUCTS = ['cms']
+export const PINNED_PRODUCTS = ['cms', 'rust']

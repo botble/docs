@@ -1,0 +1,102 @@
+---
+title: Configuration (.env)
+description: The settings Botble Rust CMS reads from its .env file.
+---
+
+# Configuration (.env)
+
+Settings live in `.env` in the site folder. The program reads the file when it starts:
+**restart the service after a change**. A variable set in the service's environment (systemd,
+Docker) wins over the file.
+
+Most day-to-day settings (site title, email, media, languages...) are in the admin panel, as in
+Botble PHP. `.env` holds what the program needs before it can reach the database.
+
+## Application
+
+| Key | Default | Meaning |
+|---|---|---|
+| `APP_NAME` | `Botble Rust CMS` | Site name used where no setting gives one. |
+| `APP_ENV` | `local` | `production` on a live site. |
+| `APP_KEY` | | Encryption key. `./botble-rust key:generate` writes one. Never change it on a live site. |
+| `APP_DEBUG` | `true` | `false` on a live site: error pages then show no details. |
+| `APP_URL` | `http://localhost:8000` | The public address. Every absolute URL is built from it, and the program answers only at this host. |
+| `ADMIN_DIR` | `admin` | The admin URL prefix. |
+| `TRUSTED_PROXIES` | | Comma-separated IPs or CIDRs of your proxies, for example `127.0.0.1` behind a local nginx. |
+
+## Database {#database}
+
+```ini
+DB_CONNECTION=mysql
+# MySQL 8
+DATABASE_URL=mysql://user:password@127.0.0.1:3306/botble
+# MariaDB
+DATABASE_URL=mariadb://user:password@127.0.0.1:3306/botble
+```
+
+URL-encode special characters in the password (`@` is `%40`, `#` is `%23`).
+
+::: danger MariaDB needs `mariadb://`
+The scheme decides which SQL dialect is written. With `mysql://` on a MariaDB server, pages
+answer **500** with "You have an error in your SQL syntax ... near 'as \`excluded\` on duplicate
+key update'". The browser installer detects MariaDB and writes the right scheme. `DB_CONNECTION`
+stays `mysql` in both cases.
+:::
+
+## Sessions, cache and queue
+
+| Key | Default | Meaning |
+|---|---|---|
+| `SESSION_DRIVER` | `database` | Where admin sessions are kept. |
+| `SESSION_LIFETIME` | `120` | Minutes. |
+| `CACHE_STORE` | `database` | `database` or `redis`. |
+| `QUEUE_CONNECTION` | `database` | `sync` runs jobs inside the request (no worker); `database`, `redis` or `sqs` need `queue:work`. |
+| `REDIS_URL` | `redis://127.0.0.1:6379` | For the `redis` stores. |
+
+## Mail
+
+Set the mailer in **Settings › Email**, as in Botble PHP. `MAIL_MAILER=log` (the default) writes
+emails to the log and sends nothing. `CMS_ENABLE_EMAIL_CONFIGURATION_FROM_ADMIN_PANEL=false`
+hides the mailer form.
+
+## Media
+
+| Key | Default | Meaning |
+|---|---|---|
+| `MEDIA_ROOT` | | Folder of uploaded files. Empty: `storage/app/public`. |
+| `RV_MEDIA_MAX_UPLOAD_MB` | `64` | Largest upload. Keep nginx's `client_max_body_size` in step. |
+| `RV_MEDIA_MAX_IMAGE_PIXELS` | `40000000` | Largest image (in pixels) the program will decode. |
+| `BACKUP_MYSQL_EXECUTE_PATH` | | Folder of `mysqldump` and `mysql` when they are not on `PATH`. |
+
+Cloud storage (S3, R2, DigitalOcean Spaces, Wasabi, BunnyCDN, Backblaze) is set in
+**Settings › Media**, as in Botble PHP.
+
+## CMS switches
+
+These carry the names Botble PHP uses.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `CMS_ENABLE_INSTALLER` | `true` | The `/install` wizard. |
+| `CMS_DEMO_MODE_ENABLED` | `false` | [Demo mode](./demo-mode.md). |
+| `CMS_DEMO_ACCOUNT_USERNAME`, `CMS_DEMO_ACCOUNT_PASSWORD` | `admin`, `12345678` | The account demo mode fills the sign-in form with. |
+| `CMS_ENABLE_SYSTEM_UPDATER` | `true` | System Updater and the new-version notice. |
+| `CMS_GET_STARTED_ENABLED` | `true` | The Get Started wizard after the first sign-in. |
+| `CMS_THEME_ENABLE_CUSTOM_HTML_SHORTCODE` | `true` | The custom HTML shortcode. |
+| `CMS_ENABLED_CLEANUP_DATABASE` | `false` | Lets System › Cleanup empty tables. |
+| `CMS_HIDE_CLEANUP_SYSTEM_MENU` | `false` | Hides System › Cleanup. |
+| `CMS_HIDE_ACTIVATED_LICENSE_INFO` | `false` | Hides the license block in Settings › General once activated. |
+| `CMS_LICENSE_STORAGE_METHOD` | `file` | `file` (`storage/.license`) or `database`, for hosts whose storage folder does not last. |
+| `CMS_PAGE_CACHE_MODE`, `CMS_PAGE_CACHE_TTL` | | Server-side page cache; when set they win over Settings › Optimize. |
+| `CMS_IFRAME_ALLOWED_URLS` | | Extra hosts allowed in embedded iframes. |
+| `ENABLE_HTTP_SECURITY_HEADERS` | `true` | The security headers of System › Security. |
+| `PUBLIC_SINGLE_ENDING_URL` | | URL ending of public pages, such as `html`, when the setting is empty. |
+
+## License and updates
+
+| Key | Meaning |
+|---|---|
+| `BOTBLE_LICENSE_API_KEY` | Leave unset. `none` asks for no license and switches the updater off. |
+| `BOTBLE_UPDATE_PUBLIC_KEYS` | Leave unset. The keys releases must be signed with; `none` installs no update from the admin. |
+
+See [License](./license.md) and [Updating](./updating.md).

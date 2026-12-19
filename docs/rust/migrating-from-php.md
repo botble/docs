@@ -1,0 +1,174 @@
+---
+title: Migrating from Botble PHP
+description: Move a Botble CMS (PHP) site to Botble Rust CMS with its content, users, media and URLs.
+---
+
+# Migrating from Botble PHP
+
+Botble Rust CMS reads the Botble PHP database as it is: same tables, same columns, same admin
+and public URLs. You copy the database and the uploads, run two commands and start the program.
+
+::: danger The move is one way
+After the import the database belongs to Botble Rust CMS (times are converted to UTC). The PHP
+site and the Rust site **cannot share one database**. Always work on a **copy** and keep the PHP
+site and its backup until you are happy with the result.
+:::
+
+## Check first
+
+| Question | If not |
+|---|---|
+| Is the site on the **Ripple** theme? | Another theme's design does not come over: the site renders with Ripple. |
+| Does it use only the plugins that ship with Botble CMS? | Ecommerce, marketplace and third-party plugins are not available. Their tables stay in the database, unread. |
+| Was content translated with **Language Advanced**? | Translations made with the Language plugin alone (one copy of each page per language) show up as separate records. |
+| Do you run your own VPS? | Shared hosting cannot run the Rust edition. |
+
+Read [Differences from the PHP edition](./differences-from-php.md) for the full picture.
+
+## Before you start
+
+1. **Update the PHP site to the latest Botble CMS** (Admin › Platform Administration › System
+   Updater). The import refuses an older database and names the migrations it lacks. No schema
+   upgrade is done on the Rust side.
+2. Note the **time zone of the PHP host's MySQL server**:
+
+   ```sql
+   SELECT @@global.time_zone, @@system_time_zone;
+   ```
+
+   `SYSTEM` with `UTC`, or `+00:00`, means UTC. Note the site's own time zone too
+   (Admin › Settings › General).
+3. Put the PHP site in **maintenance mode** (`php artisan down`), so nothing changes while you
+   copy.
+4. **Back up** the PHP database and `storage/app/public`.
+
+## Steps
+
+### 1. Install the Rust program, without installing a site
+
+Follow [Installation](./installation.md), step 1 only: the program, `public/`, `resources/` and
+an empty `storage/` in a folder. Do not run the installer.
+
+### 2. Copy the database
+
+Create a new database (MySQL 8 or MariaDB 10.6+, `utf8mb4`) and load the PHP site's dump into it:
+
+```bash
+mysqldump -u root -p php_database > botble-php.sql
+mysql -u root -p -e "CREATE DATABASE botble_rust CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+mysql -u root -p botble_rust < botble-php.sql
+```
+
+### 3. Write `.env`
+
+```bash
+cp .env.example .env
+./botble-rust key:generate
+```
+
+Then set in `.env`:
+
+```ini
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://example.com
+DATABASE_URL=mysql://user:password@127.0.0.1:3306/botble_rust   # mariadb:// on MariaDB
+TRUSTED_PROXIES=127.0.0.1
+CMS_ENABLE_INSTALLER=false
+# ADMIN_DIR=...   only if the PHP site's admin prefix was not "admin"
+```
+
+The PHP site's `APP_KEY` is not needed: a new one is fine.
+
+### 4. Copy the uploads
+
+The PHP site's `storage/app/public` folder goes to the Rust site's `storage/app/public`:
+
+```bash
+rsync -a /path/to/php-site/storage/app/public/ /var/www/example.com/storage/app/public/
+```
+
+Thumbnails come along. Nothing is regenerated.
+
+### 5. Add Botble Rust's own tables
+
+```bash
+./botble-rust migrate --force
+```
+
+Botble's tables are skipped because they exist. The session, cache, job and lock tables the
+program needs are added.
+
+### 6. Convert the times to UTC
+
+```bash
+./botble-rust botble:import-legacy --source-server-zone +07:00
+```
+
+Use the MySQL server zone you noted (`+00:00` on most servers). The command asks for
+confirmation (`--force` skips the question) and marks each table it converts, so running it
+again does nothing:
+
+```
+Converted 451 values from `Asia/Ho_Chi_Minh` to UTC in: users, roles, ..., posts, categories, tags, menus, widgets
+```
+
+If it stops with a list of missing migrations, the PHP site was not up to date: go back, update
+it, and copy the database again.
+
+### 7. Start and sign in
+
+Set the site up as a service behind nginx ([Running on a server](./deployment.md)) and open it
+at the address in `APP_URL`: the program answers only at that host. To test before the domain
+moves, point the domain at the new server in your own computer's `hosts` file.
+
+Sign in at `/admin` with your **PHP admin account**: passwords work as they are.
+
+### 8. Enter again
+
+A few things are not in the database:
+
+- **License**: activate it on the Rust site ([License](./license.md)).
+- **Mail** settings and other secrets that lived in the PHP `.env`.
+- **Cron**: replace the PHP crontab line with the Rust scheduler ([Scheduled tasks](./cronjob.md)).
+
+## What comes over
+
+- Users, roles and permissions, user preferences. Everyone signs in again (sessions and
+  "remember me" do not come over).
+- Media files and folders, with their thumbnails.
+- Settings, theme options (Ripple's and the shared ones), custom CSS, JS and HTML.
+- Pages, slugs and permalinks, SEO meta, menus and widgets. **URLs stay the same.**
+- The blog: posts, categories, tags.
+- The data of every plugin that ships with Botble CMS: contact, gallery, FAQ, static blocks,
+  testimonials, simple sliders, newsletter, comments, members, custom fields, locations, audit
+  and request logs. Plugins that were active stay active.
+- Languages and Language Advanced: languages and their settings, each language's menus,
+  widgets and theme options, translated content and **translated URLs**, SEO meta per language.
+
+## What does not
+
+- **Other themes.** A site on another theme renders with Ripple. Its options and widgets stay
+  stored under the old theme's name; **Appearance › Themes › Ripple** copies the ones Ripple can
+  use.
+- **Plugins that are not part of Botble CMS itself** (ecommerce, marketplace, third-party
+  plugins). Their tables stay in the database untouched and nothing reads them. Their
+  shortcodes print nothing and their widgets are skipped.
+- **Content translated without Language Advanced.**
+- **PHP customisations**: code in your theme's `functions.php`, hooks, custom plugins. They do
+  not run in the Rust edition.
+
+## Verify
+
+- [ ] The home page, a post, a category and a page open at their old URLs
+- [ ] Images show (if not: step 4, or your nginx static-file rule: see [Troubleshooting](./troubleshooting.md))
+- [ ] Each language's home page opens
+- [ ] You can sign in and save a post
+- [ ] Dates of posts are right (if they are off by some hours: the zone in step 6 was wrong;
+      restore the copy and run the import again)
+- [ ] **Platform Administration › Cronjob** shows "working"
+
+## Going back
+
+Nothing was changed on the PHP side: point the domain back to the PHP site and take it out of
+maintenance mode (`php artisan up`).
