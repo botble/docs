@@ -28,8 +28,9 @@ previous theme that the new theme can use. The previous theme's own options stay
 
 - For small changes, use **Custom CSS** and **Theme Options**.
 - Ripple's templates are compiled into the program, so they cannot be edited on the server.
-  Changing them, or adding a theme of your own, means changing the program's source and
-  rebuilding it. Botble PHP themes (Blade templates) cannot be installed.
+  Change them in the source and [rebuild](./building-from-source.md).
+- A theme of your own: [Adding a theme](./theme-development.md). Botble PHP themes (Blade
+  templates) cannot be installed as they are.
 
 ## Coming from another Botble theme
 

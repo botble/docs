@@ -5,6 +5,9 @@ description: Install Botble Rust CMS from a release, in the browser or from the 
 
 # Installation
 
+Your download holds the ready-built release and the source code. This page installs the
+release; to build your own, see [Building from source](./building-from-source.md).
+
 A release is a zip archive:
 
 ```

@@ -156,7 +156,7 @@ A few things are not in the database:
   shortcodes print nothing and their widgets are skipped.
 - **Content translated without Language Advanced.**
 - **PHP customisations**: code in your theme's `functions.php`, hooks, custom plugins. They do
-  not run in the Rust edition.
+  not run in the Rust edition and have to be [written again in Rust](./plugin-development.md).
 
 ## Verify
 

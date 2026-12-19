@@ -44,7 +44,7 @@ The demo resets every two hours.
 | Runtime | PHP 8.3+, a web server | One program behind nginx |
 | Database | See [Database Support](/cms/database-support) | MySQL 8 or MariaDB 10.6+ |
 | Plugins and themes | Uploaded or installed from the marketplace | Compiled into the program |
-| Extending | Hooks (`add_filter`, `add_action`), PHP packages | Rust code, then a rebuild |
+| Extending | Hooks (`add_filter`, `add_action`), PHP packages | Rust code, then a rebuild (source code included) |
 | Themes | Any Botble theme | Ripple |
 
 Choose the Rust edition when you run your own server and want a small, fast, self-contained

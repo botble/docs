@@ -18,7 +18,7 @@ description: What a server needs to run Botble Rust CMS.
   | macOS on Apple Silicon | `bin/macos-aarch64/` |
 
   Other platforms (Windows, macOS on Intel, musl-based Linux such as Alpine) are not in the
-  release.
+  release: [build from source](./building-from-source.md).
 - About 100 MB of disk for the program and its files, plus your uploads. The demo site uses about
   60 MB of memory.
 
@@ -40,4 +40,5 @@ nginx (or another reverse proxy) in front of the program for TLS and static file
 
 ## Not needed
 
-PHP, Composer, Node.js and a Rust toolchain are **not** needed to run a release.
+PHP, Composer, Node.js and a Rust toolchain are **not** needed to run a release. Rust and
+Node.js are needed only to [build from source](./building-from-source.md).

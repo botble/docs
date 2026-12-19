@@ -15,8 +15,8 @@ What stays the same: **Plugins** in the admin panel lists them with the same car
 that is off adds nothing to the site. Its menu items, settings pages, shortcodes, widgets and
 routes disappear (its URLs answer 404) and its data stays in the database.
 
-A release cannot load a plugin at run time: a new plugin is Rust code added to the program's
-source, followed by a rebuild. Botble PHP plugins (PHP code) cannot be installed.
+A plugin of your own is Rust code added to the source, followed by a rebuild:
+[Adding a plugin](./plugin-development.md). Botble PHP plugins (PHP code) cannot be installed.
 
 ## Included plugins
 

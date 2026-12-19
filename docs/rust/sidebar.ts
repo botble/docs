@@ -33,6 +33,14 @@ export default [
     ],
   },
   {
+    text: 'Developers',
+    items: [
+      { text: 'Building from source', link: '/rust/building-from-source' },
+      { text: 'Adding a plugin', link: '/rust/plugin-development' },
+      { text: 'Adding a theme', link: '/rust/theme-development' },
+    ],
+  },
+  {
     text: 'Help',
     items: [{ text: 'Troubleshooting', link: '/rust/troubleshooting' }],
   },
