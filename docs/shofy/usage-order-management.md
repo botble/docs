@@ -279,6 +279,23 @@ For orders with tax information:
    - Company email
 3. Click **Save**
 
+### Linking a Guest Order to a Customer Account
+
+An order placed with guest checkout has no customer account, so the buyer does not see it in their account even if they register later with the same email. You can link it to an account from the order page:
+
+1. Go to **Ecommerce** → **Orders** and open the guest order
+2. In the **Customer** card, click **Link to customer account**
+3. Search for the account by name, email or phone and select it
+4. Click **Link order**
+
+After linking, the customer sees the order under **Orders** in their account, can download its digital products and can review its products. The payment is linked to the same customer, and the change is recorded in the order history.
+
+If an account uses the email typed at checkout, the dialog names it, but does not select it for you. A guest can type any email at checkout, so check that the order really belongs to that customer (name, phone, address) before you link it.
+
+::: warning
+Linking cannot be undone from the admin panel. It is only available for guest orders that are not canceled, and an order that already has a customer cannot be moved to another account.
+:::
+
 ### Adding Order Notes
 
 To add private notes to an order:
@@ -302,6 +319,7 @@ Every order maintains a complete history of activities:
 - Cancellations
 - Refunds
 - Address updates
+- Links to a customer account
 - Email notifications sent
 
 Each history entry shows:

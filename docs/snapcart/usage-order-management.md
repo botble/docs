@@ -23,6 +23,16 @@ Go to `Ecommerce` -> `Orders` in the admin panel to view all orders.
 4. Add tracking information if applicable
 5. Click `Save`
 
+## Linking a Guest Order to a Customer Account
+
+A guest checkout order is not shown in the buyer's account, even if they register later. To link it:
+
+1. Open the order and click `Link to customer account` in the **Customer** card
+2. Search for the account by name, email or phone and select it
+3. Click `Link order`
+
+The customer then sees the order in their account. Check that the order really belongs to that customer first: a guest can type any email at checkout, and linking cannot be undone.
+
 ## Order Notifications
 
 Customers receive email notifications when:
