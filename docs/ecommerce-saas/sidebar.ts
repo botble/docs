@@ -37,6 +37,7 @@ export default [
       { text: 'Marketing site', link: '/ecommerce-saas/usage-marketing-site' },
       { text: 'Cloud storage', link: '/ecommerce-saas/cloud-storage' },
       { text: 'Backup and restore', link: '/ecommerce-saas/backup-restore' },
+      { text: 'Moving to a new server', link: '/ecommerce-saas/moving-server' },
     ],
   },
   {

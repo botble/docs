@@ -112,6 +112,7 @@ admin needs.
 
 ## Learn more
 
+- [Moving to a new server](./moving-server.md) — restore everything on another server without the setup wizard
 - [Upgrade Guide](./upgrade.md) — backup before upgrading, rollback plan
 - [Cloud storage](./cloud-storage.md) — media on S3-compatible storage
 - [Troubleshooting](./troubleshooting.md) — common issues

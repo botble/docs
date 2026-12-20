@@ -300,6 +300,15 @@ domain, check that `BotbleStateBootstrapper` is registered **after**
 
 **Fix:** this is a known regression; see [Cache: pick any store, Redis is a recommendation](./installation-requirements.md#cache-pick-any-store-redis-is-a-recommendation) in Requirements. The only exception is `file` cache, which flushes only that tenant's own directory and stays scoped. If this behavior is unacceptable on production, use `CACHE_STORE=file` or avoid using the admin "Clear cache" action.
 
+### `/admin` keeps redirecting to `/install`
+
+**Cause:** a setup wizard run was started and never finished, so `storage/installing` is still
+there and `storage/installed` is not. Common after reinstalling the code and importing an existing
+database.
+
+**Fix:** you do not need to finish the wizard. Follow
+[Moving to a new server](./moving-server.md#skip-installer).
+
 ### Locked out of the operator console
 
 The console has no "forgot password" email. From a shell on the server:

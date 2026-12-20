@@ -129,4 +129,8 @@ Then read [Operating the platform](./operator-console.md).
   wizard generated was never saved. `chmod 664 .env` (owned by the web server's user) and open
   `/install` again.
 
+- **`/admin` keeps redirecting to `/install`, or the wizard 404s after you imported an existing
+  database.** You do not need the wizard: see
+  [Moving to a new server](./moving-server.md#skip-installer).
+
 More in [Troubleshooting](./troubleshooting.md).
