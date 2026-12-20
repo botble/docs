@@ -93,6 +93,10 @@ database, and `CREATE`/`DROP DATABASE` so new signups can get a database. See
 tar -xzf storage.tar.gz -C /path/to/app storage/tenants public/storage
 ```
 
+If `public/storage` on the old server was a symlink, archive it with `tar -h` so the files behind
+it are copied, not the link. An older backup that holds `storage/app` instead: extract
+`storage/tenants storage/app`, then move `storage/app/public` to `public/storage`.
+
 Skip this if your media is on [cloud storage](./cloud-storage.md): the files are already in the bucket.
 
 ## Step 4. Finish the install {#skip-installer}
@@ -106,17 +110,19 @@ php artisan tenancy:finish-install
 
 It checks `APP_KEY`, the database connection and that the database really holds a platform, then:
 
-- stops if `APP_KEY` cannot read the secrets the old server encrypted (copy the old key, or pass
-  `--force` to continue anyway);
+- stops if `APP_KEY` cannot decrypt a stored webhook secret, a sign that it is not the old
+  server's key (copy the old key, or pass `--force` to continue anyway). With no webhook endpoints
+  there is nothing to test, so keeping the old key is still up to you;
 - adds the `APP_URL` host to `CENTRAL_DOMAINS` if it is missing (it asks first; pass
   `--domain=your-domain.com` to choose the host without a prompt). The host is added after your
   existing domains, so the first one, which store addresses use, stays first;
-- lists store databases that are missing on this server;
+- lists store databases that are missing on this server and skips those stores (import them,
+  then run the command again);
 - updates the central database (core, control plane and plugins), activates the platform plugins,
   then updates every store database;
 - publishes theme assets, recreates missing store storage folders, checks `public/storage`;
 - runs the preflight check and closes the setup wizard for good;
-- prints the console address and what is left to do.
+- when every step succeeded, prints the console address and what is left to do.
 
 It is safe to run again: when a step fails, fix the cause it prints and run the command again.
 
@@ -175,8 +181,8 @@ Then run what the wizard would have run:
 
 ```bash
 php artisan migrate --force                 # central database up to the current version
-php artisan tenancy:migrate-tenants         # every store database up to the current version
 php artisan tenancy:activate-plugins        # platform-wide plugin set
+php artisan tenancy:migrate-tenants         # every store database up to the current version
 php artisan tenancy:publish-theme-assets    # storefront themes -> public/themes
 php artisan tenancy:repair-storage          # missing per-store storage folders
 php artisan optimize:clear

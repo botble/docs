@@ -327,7 +327,8 @@ at `public/storage`; if yours was moved to `storage/app/public`, the `public/sto
 link is missing. `php artisan tenancy:preflight` reports this as
 `uploaded media is reachable over HTTP`.
 
-**Fix:** `php artisan storage:link`, or point the media disk back under `public/`.
+**Fix:** `php artisan storage:link`, or point the media disk back under `public/`. When you back
+up or move a server with that link in place, archive with `tar -h` so the files are copied, not the link.
 
 ## Related
 

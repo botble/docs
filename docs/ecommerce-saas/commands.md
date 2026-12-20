@@ -254,15 +254,16 @@ the setup wizard there, which would otherwise ask for new admin and operator acc
 
 It refuses to run without `APP_KEY`, without a database connection, or on a database with no
 stores and no operator accounts. When the configuration is cached it clears the cache and asks you
-to run it again. When `APP_KEY` cannot decrypt the stored webhook secrets it stops (interactive:
+to run it again. When `APP_KEY` cannot decrypt a stored webhook secret (the one encrypted value it tests) it stops (interactive:
 asks; `--force` continues anyway). It adds the control-plane host to `CENTRAL_DOMAINS` when missing
 (the `APP_URL` host, or `--domain=`; it asks first in an interactive shell), after the existing
 entries so the first one stays the store domain; a placeholder list (`localhost`, `your-domain.com`)
-is replaced. It warns about store databases missing on this server, then runs: central migrations
+is replaced. It warns about store databases missing on this server (those stores are skipped), then runs: central migrations
 (core walk plus `migrate --force`), `tenancy:activate-plugins`, `tenancy:migrate-tenants`,
 `tenancy:publish-theme-assets`, `tenancy:repair-storage`, a `public/storage` check and
 `tenancy:preflight` (both advisory). It writes `storage/installed`, removes a
-leftover `storage/installing`, clears caches and prints the console address and the remaining steps.
+leftover `storage/installing` and clears caches; when every step succeeded it prints the console
+address and the remaining steps.
 
 Exit code is non-zero when a required step failed; every step is safe to repeat. Walkthrough:
 [Moving to a new server](./moving-server.md).

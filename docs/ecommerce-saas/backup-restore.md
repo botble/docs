@@ -48,7 +48,8 @@ mysql -N -e "SHOW DATABASES LIKE 'tenant\_%';" | while read -r db; do
 done
 
 # Store files, central uploads and .env
-tar -czf "$BACKUP_DIR/storage-$DATE.tar.gz" -C "$APP" storage/tenants public/storage .env
+# -h stores the files behind public/storage when it is a symlink (storage:link), not just the link
+tar -czhf "$BACKUP_DIR/storage-$DATE.tar.gz" -C "$APP" storage/tenants public/storage .env
 
 # Keep 30 days locally
 find "$BACKUP_DIR" -type f -mtime +30 -delete
