@@ -306,8 +306,8 @@ domain, check that `BotbleStateBootstrapper` is registered **after**
 there and `storage/installed` is not. Common after reinstalling the code and importing an existing
 database.
 
-**Fix:** you do not need to finish the wizard. Follow
-[Moving to a new server](./moving-server.md#skip-installer).
+**Fix:** you do not need to finish the wizard. Run `php artisan tenancy:finish-install` (1.0.5+),
+or follow [Moving to a new server](./moving-server.md#skip-installer).
 
 ### Locked out of the operator console
 

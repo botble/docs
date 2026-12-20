@@ -104,6 +104,13 @@ installer; the public signup path stays queued.
 If you would rather do it yourself, skip the step and run
 [`tenancy:create-tenant`](./commands.md) when you are ready.
 
+## Installing over an existing database
+
+From 1.0.5, when the database you enter on the database screen already holds a platform (a server
+move, an imported backup), the wizard does not ask for new accounts. It skips the account and
+licence screens and goes to **Control-plane domain**, which shows the stores and operator accounts
+it found and offers **Finish with this data**. See [Moving to a new server](./moving-server.md).
+
 ## After the wizard
 
 The wizard gets you a working platform. It does not do the parts that need root:
@@ -130,7 +137,7 @@ Then read [Operating the platform](./operator-console.md).
   `/install` again.
 
 - **`/admin` keeps redirecting to `/install`, or the wizard 404s after you imported an existing
-  database.** You do not need the wizard: see
+  database.** You do not need the wizard: run `php artisan tenancy:finish-install` (1.0.5+), or see
   [Moving to a new server](./moving-server.md#skip-installer).
 
 More in [Troubleshooting](./troubleshooting.md).

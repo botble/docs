@@ -30,6 +30,7 @@ All commands live under `platform/packages/tenancy/src/Console/` and share the
 | `tenancy:publish-theme-assets` | Publish theme assets into `public/themes` | Every deploy |
 | `tenancy:register-theme` | Validate an installed theme and add it to the catalog | No — one-off per theme |
 | `tenancy:operator-password` | Set a new password for an operator console account | No — run when locked out |
+| `tenancy:finish-install` | Finish a platform from an existing database (server move, imported backup) | No — one-off, 1.0.5+ |
 
 ## `tenancy:preflight`
 
@@ -240,6 +241,31 @@ pass `--password` in non-interactive shells. Minimum 8 characters.
 that operator is sent back to the login on its next request, including "keep me signed
 in" ones. The same happens when a password is changed in **Console → Operators**
 (except the browser that made the change).
+
+## `tenancy:finish-install`
+
+```bash
+php artisan tenancy:finish-install [--domain=] [--force]
+```
+
+Available from 1.0.5. Finishes the install when the central database already holds a platform:
+after moving to a new server, or after reinstalling the code and importing a backup. It replaces
+the setup wizard there, which would otherwise ask for new admin and operator accounts.
+
+It refuses to run without `APP_KEY`, without a database connection, or on a database with no
+stores and no operator accounts. When the configuration is cached it clears the cache and asks you
+to run it again. When `APP_KEY` cannot decrypt the stored webhook secrets it stops (interactive:
+asks; `--force` continues anyway). It adds the control-plane host to `CENTRAL_DOMAINS` when missing
+(the `APP_URL` host, or `--domain=`; it asks first in an interactive shell), after the existing
+entries so the first one stays the store domain; a placeholder list (`localhost`, `your-domain.com`)
+is replaced. It warns about store databases missing on this server, then runs: central migrations
+(core walk plus `migrate --force`), `tenancy:activate-plugins`, `tenancy:migrate-tenants`,
+`tenancy:publish-theme-assets`, `tenancy:repair-storage`, a `public/storage` check and
+`tenancy:preflight` (both advisory). It writes `storage/installed`, removes a
+leftover `storage/installing`, clears caches and prints the console address and the remaining steps.
+
+Exit code is non-zero when a required step failed; every step is safe to repeat. Walkthrough:
+[Moving to a new server](./moving-server.md).
 
 ## `tenancy:backfill-plugins`
 

@@ -11,9 +11,14 @@ This page covers two situations:
 - you reinstalled the code, imported your existing database, and now the setup wizard stands in
   the way: `/admin` keeps sending you to `/install`, or the wizard returns **404** partway through.
 
-You do **not** need the setup wizard in either case. The wizard creates a new, empty platform, but
-your imported database already holds one. Copy the pieces below, mark the platform as installed,
-and run the commands the wizard would have run.
+You do **not** need to go through the whole setup wizard. Copy the pieces below, then finish with
+**one command** (`php artisan tenancy:finish-install`) or let the wizard recognise your data and
+offer **Finish with this data**. Both keep your stores, plans and operator accounts as they are.
+
+::: info Version
+`tenancy:finish-install` and **Finish with this data** ship with Ecommerce SaaS **1.0.5**. On
+1.0.4 and earlier, use the [manual steps](#manual-steps) instead.
+:::
 
 ## What to copy from the old server
 
@@ -22,7 +27,7 @@ and run the commands the wizard would have run.
 | Central database | the database named in `DB_DATABASE` | Stores list, domains, plans, subscriptions, operator accounts, platform settings |
 | Every store database | `tenant_<store id>`, e.g. `tenant_acme` (prefix = `TENANCY_DB_PREFIX`) | Each store's products, orders, customers and settings. Without them a store opens with errors |
 | Store files | `storage/tenants/` | Each store's uploads (product images, logos) when media is on the local disk |
-| Central files | `storage/app/` | Uploads made on the central domain, such as landing-page branding |
+| Central uploads | `public/storage/` (or `storage/app/public/` when `public/storage` is a symlink) | Files uploaded on the central domain: landing-page logo, favicon, social image |
 | `.env` | project root | Database credentials, `CENTRAL_DOMAINS`, `APP_KEY`, mail and queue settings |
 
 A one-command way to produce all of this is the script in [Backup and Restore](./backup-restore.md#a-daily-backup-script).
@@ -39,7 +44,7 @@ under the **same** name it had on the old server, and keep the same `TENANCY_DB_
 
 ## Step 1. Upload the code
 
-Upload the same Ecommerce SaaS version the old server ran, or a newer one (Step 5 brings the
+Upload the same Ecommerce SaaS version the old server ran, or a newer one (Step 4 brings the
 databases up to date). Extract it into the new site's folder.
 
 The release zip contains a placeholder `.env`. Replace it with the `.env` from the old server, then
@@ -85,14 +90,69 @@ database, and `CREATE`/`DROP DATABASE` so new signups can get a database. See
 ## Step 3. Copy the files
 
 ```bash
-tar -xzf storage.tar.gz -C /path/to/app storage/tenants storage/app
+tar -xzf storage.tar.gz -C /path/to/app storage/tenants public/storage
 ```
 
 Skip this if your media is on [cloud storage](./cloud-storage.md): the files are already in the bucket.
 
-## Step 4. Mark the platform as installed {#skip-installer}
+## Step 4. Finish the install {#skip-installer}
 
-This is the step that stops `/admin` from redirecting to `/install`.
+### From the command line (recommended)
+
+```bash
+cd /path/to/app
+php artisan tenancy:finish-install
+```
+
+It checks `APP_KEY`, the database connection and that the database really holds a platform, then:
+
+- stops if `APP_KEY` cannot read the secrets the old server encrypted (copy the old key, or pass
+  `--force` to continue anyway);
+- adds the `APP_URL` host to `CENTRAL_DOMAINS` if it is missing (it asks first; pass
+  `--domain=your-domain.com` to choose the host without a prompt). The host is added after your
+  existing domains, so the first one, which store addresses use, stays first;
+- lists store databases that are missing on this server;
+- updates the central database (core, control plane and plugins), activates the platform plugins,
+  then updates every store database;
+- publishes theme assets, recreates missing store storage folders, checks `public/storage`;
+- runs the preflight check and closes the setup wizard for good;
+- prints the console address and what is left to do.
+
+It is safe to run again: when a step fails, fix the cause it prints and run the command again.
+
+### From the browser
+
+Open `https://your-domain.com/install` and enter the **same database details** as in `.env`.
+When the database already holds a platform, the wizard skips the account and licence screens and
+shows how many stores and operator accounts it found. Check the domain and choose
+**Finish with this data**: the wizard runs the same steps as the command above, then shows the
+results, the queue and cron lines to add, and a link to the operator console. If a step fails,
+the setup stays open and **Retry** runs the steps again.
+
+::: warning The browser path rewrites `.env`
+The wizard's database step builds a new `.env` from `.env.example`, so your mail, cache, queue and
+`TENANCY_*` settings are reset, and a new `APP_KEY` is generated unless the old one was already in
+`.env`. If you still have the old `.env`, the command line is the better path. Otherwise copy
+those settings back afterwards. With more than 25 stores the wizard suggests the command line too,
+because a browser request can time out.
+:::
+
+::: tip Already halfway through the wizard?
+If you imported the database after starting the wizard, carry on to the **Control-plane domain**
+step: the same **Finish with this data** offer appears there. If the wizard keeps returning 404 or
+sending you back, run the command instead.
+:::
+
+Make sure the web server user can write to `storage/`, `bootstrap/cache/` and `.env`. The user name
+depends on your server (`www-data`, `nginx`, the panel's site user...):
+
+```bash
+chown -R www-data:www-data storage bootstrap/cache .env
+```
+
+### Manual steps (1.0.4 and earlier) {#manual-steps}
+
+Mark the platform as installed, so `/admin` stops redirecting to `/install`:
 
 ```bash
 cd /path/to/app
@@ -108,41 +168,24 @@ How the platform decides it is installed:
 - otherwise it is installed when the database already has Botble's `settings` table.
 
 `storage/installing` is left behind whenever the wizard was started and not finished, for example
-when you opened `/install` before importing your data. Deleting it and writing `storage/installed`
-closes the wizard for good. The file's content does not matter, only that it exists.
+when you opened `/install` before importing your data. The content of `storage/installed` does not
+matter, only that it exists.
 
-## Step 5. Run what the wizard would have run
+Then run what the wizard would have run:
 
 ```bash
 php artisan migrate --force                 # central database up to the current version
 php artisan tenancy:migrate-tenants         # every store database up to the current version
 php artisan tenancy:activate-plugins        # platform-wide plugin set
-php artisan cms:publish:assets              # admin and console assets
 php artisan tenancy:publish-theme-assets    # storefront themes -> public/themes
 php artisan tenancy:repair-storage          # missing per-store storage folders
-php artisan storage:link
 php artisan optimize:clear
-```
-
-All of these are safe to run more than once. `migrate` and `tenancy:migrate-tenants` do nothing
-when the databases are already current.
-
-Make sure the web server user can write to `storage/`, `bootstrap/cache/` and `.env`. The user name
-depends on your server (`www-data`, `nginx`, the panel's site user...):
-
-```bash
-chown -R www-data:www-data storage bootstrap/cache .env
-```
-
-Then check the result:
-
-```bash
 php artisan tenancy:preflight
 ```
 
-Fix anything it reports as failed before you continue.
+All of these are safe to run more than once. Fix anything preflight reports as failed.
 
-## Step 6. Queue worker, cron, DNS and TLS
+## Step 5. Queue worker, cron, DNS and TLS
 
 These are tied to the server, so they never move with the files:
 
@@ -152,7 +195,7 @@ These are tied to the server, so they never move with the files:
   the certificates again: [Wildcard DNS and TLS](./installation-dns-tls.md). Store custom domains
   must point to the new IP as well.
 
-## Step 7. Verify
+## Step 6. Verify
 
 - Open `https://your-domain.com/admin`: it should show the **operator** login, not the installer.
   Sign in with the operator account from the old server. If the password is lost, reset it:
@@ -167,14 +210,15 @@ These are tied to the server, so they never move with the files:
 
 ## Common problems
 
-**`/admin` still opens the installer.** `storage/installing` still exists, or the web server cannot
-read `storage/installed`. Check both files and their owner, then run `php artisan optimize:clear`.
+**`/admin` still opens the installer.** The install was never finished on this server. Run
+`php artisan tenancy:finish-install` (or, before 1.0.5, the [manual steps](#manual-steps)). If it
+persists, the web server cannot read `storage/installed`: check its owner.
 
 **Every page returns 404.** The host in the address bar is not in `CENTRAL_DOMAINS`, or an old config
 cache is still in use. Fix `.env`, then run `php artisan optimize:clear`.
 
-**The wizard returned 404 halfway, after you imported data.** You do not need to finish it. Follow
-[Step 4](#skip-installer) and Step 5 above.
+**The wizard returned 404 halfway, after you imported data.** You do not need to finish it: run
+`php artisan tenancy:finish-install`, or see [Step 4](#skip-installer).
 
 **The console works but a store shows an error page.** That store's database was not imported, was
 imported under another name, or the database user has no rights on it. Check that `tenant_<store id>`
@@ -183,7 +227,8 @@ exists, then run `php artisan tenancy:migrate-tenants --tenants=<store id>`.
 **Storefronts render unstyled.** Run `php artisan tenancy:publish-theme-assets`.
 
 **Store images are broken.** `storage/tenants/` was not copied, or is not readable by the web
-server. Copy it, fix the owner, then run `php artisan tenancy:repair-storage`.
+server. Copy it, fix the owner, then run `php artisan tenancy:repair-storage`. For the landing-page
+logo and favicon, copy `public/storage/`.
 
 **A store subdomain opens the wrong site or shows a certificate warning.** Wildcard DNS or the
 certificate still points to the old server. See [Wildcard DNS and TLS](./installation-dns-tls.md).
@@ -192,5 +237,5 @@ certificate still points to the old server. See [Wildcard DNS and TLS](./install
 
 - [Backup and Restore](./backup-restore.md): what to back up, restoring one store
 - [Installing from the browser](./installation-browser.md): what each wizard step does
-- [Artisan commands](./commands.md): every command used on this page
+- [Artisan commands](./commands.md#tenancy-finish-install): every command used on this page
 - [Troubleshooting](./troubleshooting.md)

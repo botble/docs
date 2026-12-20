@@ -21,8 +21,8 @@ store owners, and it would not cover every store database anyway. Use your own
    created with, e.g. `tenant_acme`
 3. **Store files** — each store's storage directory, `storage/tenants/tenant<store id>/`
    (e.g. `storage/tenants/tenantacme/`), which holds its uploads on the local disk
-4. **Central files and `.env`** — `storage/app/` (central uploads such as landing-page
-   branding) and your `.env`
+4. **Central uploads and `.env`** — `public/storage/` (files uploaded on the central domain:
+   landing-page logo, favicon, social image) and your `.env`
 
 If media is on [cloud storage](./cloud-storage.md), store uploads live in your bucket
 under per-store prefixes; back them up with your provider's versioning or replication.
@@ -47,8 +47,8 @@ mysql -N -e "SHOW DATABASES LIKE 'tenant\_%';" | while read -r db; do
   mysqldump --single-transaction "$db" > "$BACKUP_DIR/backup-$db-$DATE.sql"
 done
 
-# Store files, central files and .env
-tar -czf "$BACKUP_DIR/storage-$DATE.tar.gz" -C "$APP" storage/tenants storage/app .env
+# Store files, central uploads and .env
+tar -czf "$BACKUP_DIR/storage-$DATE.tar.gz" -C "$APP" storage/tenants public/storage .env
 
 # Keep 30 days locally
 find "$BACKUP_DIR" -type f -mtime +30 -delete
