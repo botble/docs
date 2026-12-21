@@ -20,16 +20,14 @@ A plugin of your own is Rust code added to the source, followed by a rebuild:
 
 ## Included plugins
 
+The same plugins as Botble CMS (PHP):
+
 | Plugin | Id |
 |---|---|
 | Blog | `blog` |
 | Contact | `contact` |
 | Gallery | `gallery` |
 | Static Block | `block` |
-| Testimonial | `testimonial` |
-| FAQ | `faq` |
-| Simple Slider | `simple-slider` |
-| Newsletter | `newsletter` |
 | Language | `language` |
 | Language Advanced (needs Language) | `language-advanced` |
 | Translation | `translation` |
@@ -37,13 +35,10 @@ A plugin of your own is Rust code added to the source, followed by a rebuild:
 | Social Login | `social-login` |
 | FOB Comment | `fob-comment` |
 | Custom Fields | `custom-field` |
-| Location | `location` |
 | Captcha | `captcha` |
 | Cookie Consent | `cookie-consent` |
 | Analytics | `analytics` |
-| RSS Feed | `rss-feed` |
 | Backup | `backup` |
-| Note | `note` |
 | Audit Log | `audit-log` |
 | Request Log | `request-log` |
 

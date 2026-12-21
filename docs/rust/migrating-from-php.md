@@ -140,9 +140,9 @@ A few things are not in the database:
 - Settings, theme options (Ripple's and the shared ones), custom CSS, JS and HTML.
 - Pages, slugs and permalinks, SEO meta, menus and widgets. **URLs stay the same.**
 - The blog: posts, categories, tags.
-- The data of every plugin that ships with Botble CMS: contact, gallery, FAQ, static blocks,
-  testimonials, simple sliders, newsletter, comments, members, custom fields, locations, audit
-  and request logs. Plugins that were active stay active.
+- The data of every plugin that ships with Botble CMS: contact, gallery, static blocks,
+  comments, members, custom fields, audit and request logs. Plugins that were active stay
+  active.
 - Languages and Language Advanced: languages and their settings, each language's menus,
   widgets and theme options, translated content and **translated URLs**, SEO meta per language.
 
