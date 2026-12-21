@@ -5,10 +5,11 @@ description: Install Botble Rust CMS from a release, in the browser or from the 
 
 # Installation
 
-Your download holds the ready-built release and the source code. This page installs the
-release; to build your own, see [Building from source](./building-from-source.md).
+Your download, `botble-rust-x.y.z-full.zip`, holds the ready-built program in `release/`, the
+source code in `source/` and this guide in `docs/`. This page installs the release; to build your
+own, see [Building from source](./building-from-source.md).
 
-A release is a zip archive:
+The `release/` folder holds:
 
 ```
 bin/linux-x86_64/botble-rust     the program, one folder per platform
@@ -27,9 +28,10 @@ Create a folder for the site and copy into it the program for your platform, `pu
 
 ```bash
 mkdir -p /var/www/example.com && cd /var/www/example.com
-unzip /path/to/botble-rust-x.y.z.zip -d release
-cp release/bin/linux-x86_64/botble-rust .
-cp -r release/public release/resources release/database release/.env.example .
+unzip /path/to/botble-rust-x.y.z-full.zip -d /tmp/botble-rust
+release=$(echo /tmp/botble-rust/*/release)
+cp "$release/bin/linux-x86_64/botble-rust" .      # linux-aarch64 on an ARM server
+cp -r "$release/public" "$release/resources" "$release/database" "$release/.env.example" .
 chmod +x botble-rust
 mkdir -p storage
 ```

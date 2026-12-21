@@ -8,6 +8,9 @@ description: What changed in each Botble Rust CMS release.
 ## 0.1.2 - 2026-12-22
 
 - The download holds the ready-built programs, the full source code and this guide in one zip.
+- The product now has the 17 plugins of Botble CMS. FAQ, Location, Newsletter, Note, RSS Feed,
+  Simple Slider and Testimonial, which 0.1.1 also held, are no longer in it. Updating keeps their
+  tables in the database, but their pages, widgets and shortcodes stop showing.
 - Child themes: a theme of your own can extend another one and replace only the views, options and
   translations it changes.
 - For theme and plugin developers: a theme declares its own header, footer, sidebars and preloader,
