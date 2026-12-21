@@ -5,6 +5,16 @@ description: What changed in each Botble Rust CMS release.
 
 # Release Notes
 
+## 0.1.2 - 2026-12-22
+
+- The download holds the ready-built programs, the full source code and this guide in one zip.
+- Child themes: a theme of your own can extend another one and replace only the views, options and
+  translations it changes.
+- For theme and plugin developers: a theme declares its own header, footer, sidebars and preloader,
+  and plugins no longer assume Ripple ([Adding a theme](./theme-development.md)).
+- The import from Botble PHP also converts the times in the tables of the included plugins.
+- Removing a plugin's data is refused while another plugin that needs it still has data.
+
 ## 0.1.1 - 2026-12-19
 
 - MariaDB 10.6+ is supported. The installer detects it and writes a `mariadb://` database

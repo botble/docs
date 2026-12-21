@@ -8,8 +8,8 @@ description: Back up and restore the database and uploads of a Botble Rust CMS s
 The Backup plugin saves the **database** and the **uploads folder** together. Backups are kept
 in `storage/app/backup/<date>/` in the same format as Botble PHP's Backup plugin.
 
-It needs the `mysqldump` and `mysql` programs on the server. If they are not on `PATH`, set
-their folder in `.env`: `BACKUP_MYSQL_EXECUTE_PATH=/usr/local/mysql/bin`.
+It uses the `mysqldump` and `mysql` programs when the server has them, and its own dump and
+restore otherwise. If they are installed but not on `PATH`, set their folder in `.env`: `BACKUP_MYSQL_EXECUTE_PATH=/usr/local/mysql/bin`.
 
 ## In the admin
 

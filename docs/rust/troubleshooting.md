@@ -89,7 +89,7 @@ or delete `storage/installing` on the server.
 ## I forgot the admin password
 
 ```bash
-./botble-rust user:password
+./botble-rust user:password admin      # the username or email
 ```
 
 ## Still stuck?

@@ -34,6 +34,7 @@ docs/*/plugin-backup.md
 docs/*/usage-social-login.md
 docs/*/usage-custom-css-js.md
 docs/*/license.md
+!docs/rust/license.md
 docs/*/theme-rename.md
 docs/*/invoice-template.md
 docs/*/usage-currencies.md

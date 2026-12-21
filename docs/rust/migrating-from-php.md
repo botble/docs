@@ -59,6 +59,11 @@ mysql -u root -p -e "CREATE DATABASE botble_rust CHARACTER SET utf8mb4 COLLATE u
 mysql -u root -p botble_rust < botble-php.sql
 ```
 
+::: warning
+The database name must start with `botble_rust` (`botble_rust_example` is fine). The import in
+step 6 refuses any other name, so that it can never convert the PHP site's own database.
+:::
+
 ### 3. Write `.env`
 
 ```bash

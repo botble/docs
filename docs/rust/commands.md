@@ -25,7 +25,7 @@ sudo -u www-data ./botble-rust <command>
 | `php artisan queue:work` | `./botble-rust queue:work` |
 | `php artisan cache:clear` | `./botble-rust cache:clear` |
 | `php artisan cms:user:create` | `./botble-rust user:create` |
-| `php artisan cms:user:password:change` | `./botble-rust user:password` |
+| `php artisan cms:user:password:change` | `./botble-rust user:password <username-or-email>` |
 | `php artisan cms:plugin:list` | `./botble-rust plugin:list` |
 | `php artisan cms:plugin:activate <name>` | `./botble-rust plugin:activate <name>` |
 | `php artisan cms:plugin:activate:all` | `./botble-rust plugin:activate:all` |
@@ -50,7 +50,7 @@ sudo -u www-data ./botble-rust <command>
 | `cms:activity-logs:clear`, `cms:activity-logs:clean-old-logs` | Audit logs |
 | `cms:request-logs:clear`, `cms:request-logs:prune` | Request logs |
 | `cms:system:cleanup` | Delete the preloaded data (needs `CMS_ENABLED_CLEANUP_DATABASE=true`) |
-| `cms:media:copy-to-connection` | Copy media to another storage connection |
+| `cms:media:copy-to-connection <to> [--from] [--only-missing]` | Copy media to another storage connection |
 | `cms:translations:remove-unused-translations` | Remove unused translation lines |
 | `cms:data-synchronize:clear-chunks` | Remove abandoned import files |
 
