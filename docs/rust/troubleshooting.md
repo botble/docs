@@ -19,7 +19,7 @@ and restart. See [Configuration](./configuration.md#database).
 - **nginx**: a static-file `location` that does not fall back to the program. Uploads are served
   by the program at `/storage/...`: every such block needs `try_files $uri @botble_rust;`
   ([Running on a server](./deployment.md#nginx)).
-- **After a migration from PHP**: `storage/app/public` was not copied
+- **After a migration from PHP**: the PHP site's `public/storage` was not copied
   ([Migration guide](./migrating-from-php.md)).
 - **After restoring a backup, on 0.1.0**: restart the service, then update to 0.1.1.
 

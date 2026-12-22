@@ -63,7 +63,7 @@ site goes back to what the original Botble CMS does.
    (Admin › Settings › General).
 3. Put the PHP site in **maintenance mode** (`php artisan down`), so nothing changes while you
    copy.
-4. **Back up** the PHP database and `storage/app/public`.
+4. **Back up** the PHP database and the uploads in `public/storage`.
 
 ## Steps
 
@@ -110,10 +110,11 @@ The PHP site's `APP_KEY` is not needed: a new one is fine.
 
 ### 4. Copy the uploads
 
-The PHP site's `storage/app/public` folder goes to the Rust site's `storage/app/public`:
+The PHP site's `public/storage` folder goes to the Rust site's `storage/app/public`. Keep the slash
+after `public/storage/`: it copies the files even when that folder is a symlink.
 
 ```bash
-rsync -a /path/to/php-site/storage/app/public/ /var/www/example.com/storage/app/public/
+rsync -a /path/to/php-site/public/storage/ /var/www/example.com/storage/app/public/
 ```
 
 Thumbnails come along. Nothing is regenerated.
