@@ -19,11 +19,32 @@ site and its backup until you are happy with the result.
 | Question | If not |
 |---|---|
 | Is the site on the **Ripple** theme? | Another theme's design does not come over: the site renders with Ripple. |
-| Does it use only the plugins that ship with Botble CMS? | Ecommerce, marketplace and third-party plugins are not available. Their tables stay in the database, unread. |
+| Does it use only the plugins that ship with Botble CMS? | Every other plugin's features are missing after the move. [List your plugins first](#list-your-plugins-first). |
 | Was content translated with **Language Advanced**? | Translations made with the Language plugin alone (one copy of each page per language) show up as separate records. |
 | Do you run your own VPS? | Shared hosting cannot run the Rust edition. |
 
 Read [Differences from the PHP edition](./differences-from-php.md) for the full picture.
+
+## List your plugins first
+
+Only the features of the original Botble CMS come over. Plugins installed from
+[marketplace.botble.com](https://marketplace.botble.com), bought elsewhere or written for your
+site are PHP code and do not run in the Rust edition. Without them the site goes back to what
+the original Botble CMS does.
+
+1. On the PHP site open **Admin › Plugins › Installed Plugins**, or run:
+
+   ```bash
+   php artisan cms:plugin:list
+   ```
+
+2. Compare the list with the [included plugins](./plugins.md#included-plugins). Also note any
+   code that was changed in the core, the theme or a bundled plugin.
+3. For everything that is not included, decide before you move:
+   - **You can do without it**: go ahead. Its data stays in the database, unread.
+   - **You need it**: stay on the PHP edition until a Rust version exists, or have it
+     [written again in Rust](./plugin-development.md), by your developer or as paid custom work
+     ([contact@botble.com](mailto:contact@botble.com)).
 
 ## Before you start
 

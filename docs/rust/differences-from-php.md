@@ -12,7 +12,7 @@ Botble Rust CMS follows Botble CMS screen by screen. This page lists where it di
 | Botble PHP | Botble Rust |
 |---|---|
 | Installing, uploading and updating plugins and themes from the admin | Plugins and themes are compiled into the program ([Plugins](./plugins.md)). |
-| The marketplace | Not available. |
+| The marketplace, and the plugins installed from it | Not available. [List your plugins](./migrating-from-php.md#list-your-plugins-first) before you move a site. |
 | Themes other than Ripple | Ripple only, or [a theme you add](./theme-development.md). |
 | Ecommerce, real estate, job board and other product plugins | Not available. |
 | Hooks: `add_filter`, `add_action`, `do_action` | No hook system. A plugin extends the CMS through its manifest and the registry ([Adding a plugin](./plugin-development.md)). |
