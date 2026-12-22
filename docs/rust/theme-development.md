@@ -23,17 +23,17 @@ instead: it needs no build and survives updates.
 
 ## A new theme
 
-Ripple (`src/themes/mod.rs`, `resources/views/themes/ripple/`, `public/themes/ripple/`) is the
+Ripple (`src/themes/ripple.rs`, `resources/views/themes/ripple/`, `public/themes/ripple/`) is the
 model.
 
-1. **Manifest.** Add a `ThemeManifest` to `src/themes/mod.rs` (`id`, `name`, `description`,
-   `version`, `author`, `url`, `required_plugins`) and add it to `THEMES`. Activating the theme
-   switches its required plugins on.
-2. **Views.** Put them in `resources/views/themes/<id>/` and register the folder in
-   `src/app.rs`:
+1. **Manifest.** Write a `ThemeManifest` in `src/themes/<id>.rs` (`id`, `name`, `description`,
+   `version`, `author`, `url`, `required_plugins`), end it with `..ThemeManifest::BASE` and add it
+   to `THEMES` in `src/themes/mod.rs`. Activating the theme switches its required plugins on.
+2. **Views.** Put them in `resources/views/themes/<id>/` and name the folder in the
+   manifest:
 
    ```rust
-   views.namespace("theme-<id>", laravel::embed!("resources/views/themes/<id>"));
+   views: Some(laravel::embed!("resources/views/themes/<id>")),
    ```
 
    `theme::page` always means the active theme's view, so the theme needs at least the views the
@@ -48,7 +48,17 @@ model.
    **Appearance › Themes**. The options and widgets of the previous theme that the new theme can
    use are copied; the previous theme's stay stored.
 
+## Header, footer and sidebars
+
+What the theme prints around the content is its own: the page layouts, sidebars, banner, styles,
+scripts and preloader go in the manifest's `chrome`, and its sidebars, widgets and shortcodes are
+registered in its `module`. See `docs/adding-plugins-and-themes.md` in the source.
+
+## A child theme
+
+Set `parent: Some(&PARENT)` in the manifest to extend another theme. Views, public files, options
+and translations the child does not have come from the parent. One level only.
+
 ::: warning Current limit
-Sidebars, menu locations, the theme option fields and some widget markup are still Ripple's. A
-second theme with other sidebars or menu locations needs those moved into the theme first.
+Menu locations, most theme option fields and some widget markup are still Ripple's.
 :::

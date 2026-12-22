@@ -53,7 +53,9 @@ the update, and start the service.
 
 ## When the updater is not there
 
-- No license is activated: activate one first ([License](./license.md)).
+Without an activated license the page opens but asks you to activate one first
+([License](./license.md)). Other reasons:
+
 - `CMS_DEMO_MODE_ENABLED=true`: demo sites do not update from the admin.
 - `CMS_ENABLE_SYSTEM_UPDATER=false` or `BOTBLE_LICENSE_API_KEY=none` in `.env`.
 - The program must be able to replace itself: the service user has to own the program and its

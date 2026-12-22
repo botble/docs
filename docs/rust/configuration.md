@@ -83,13 +83,14 @@ These carry the names Botble PHP uses.
 | `CMS_ENABLE_SYSTEM_UPDATER` | `true` | System Updater and the new-version notice. |
 | `CMS_GET_STARTED_ENABLED` | `true` | The Get Started wizard after the first sign-in. |
 | `CMS_THEME_ENABLE_CUSTOM_HTML_SHORTCODE` | `true` | The custom HTML shortcode. |
-| `CMS_ENABLED_CLEANUP_DATABASE` | `false` | Lets System › Cleanup empty tables. |
-| `CMS_HIDE_CLEANUP_SYSTEM_MENU` | `false` | Hides System › Cleanup. |
+| `CMS_ENABLED_CLEANUP_DATABASE` | `false` | Lets **Platform Administration › Cleanup System** empty tables. |
+| `CMS_HIDE_CLEANUP_SYSTEM_MENU` | `false` | Hides **Cleanup System**. |
 | `CMS_HIDE_ACTIVATED_LICENSE_INFO` | `false` | Hides the license block in Settings › General once activated. |
 | `CMS_LICENSE_STORAGE_METHOD` | `file` | `file` (`storage/.license`) or `database`, for hosts whose storage folder does not last. |
-| `CMS_PAGE_CACHE_MODE`, `CMS_PAGE_CACHE_TTL` | | Server-side page cache; when set they win over Settings › Optimize. |
+| `CMS_PAGE_CACHE_MODE` | | Server-side page cache: `off`, `on` or `shadow` (measures, serves nothing from the cache). When set it wins over the mode saved in **Settings › Cache**. |
+| `CMS_PAGE_CACHE_TTL` | `600` | Seconds a stored page lives, used when **Settings › Cache** has no value. |
 | `CMS_IFRAME_ALLOWED_URLS` | | Extra hosts allowed in embedded iframes. |
-| `ENABLE_HTTP_SECURITY_HEADERS` | `true` | The security headers of System › Security. |
+| `ENABLE_HTTP_SECURITY_HEADERS` | `true` | The security headers of **Platform Administration › Security Settings**. |
 | `PUBLIC_SINGLE_ENDING_URL` | | URL ending of public pages, such as `html`, when the setting is empty. |
 
 ## License and updates

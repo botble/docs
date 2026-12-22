@@ -19,7 +19,8 @@ description: What a server needs to run Botble Rust CMS.
 
   Other platforms (Windows, macOS on Intel, musl-based Linux such as Alpine) are not in the
   release: [build from source](./building-from-source.md).
-- About 100 MB of disk for the program and its files, plus your uploads. The demo site uses about
+- About 150 MB of disk for the program and its files (allow twice that while an update runs), plus
+  your uploads. The demo site uses about
   60 MB of memory.
 
 ::: tip

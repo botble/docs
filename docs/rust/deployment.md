@@ -149,9 +149,11 @@ them at once. Behind a CDN such as Cloudflare, also restore the visitor's addres
 
 ## Replacing the program by hand
 
-A running program cannot be overwritten. Copy the new one next to it and rename:
+A running program cannot be overwritten. Copy the new one next to it and rename, and bring the
+`public/` and `resources/` of the same version with it:
 
 ```bash
+cp -r /path/to/new/public /path/to/new/resources .
 cp /path/to/new/botble-rust botble-rust.new
 mv -f botble-rust.new botble-rust
 ./botble-rust migrate --force

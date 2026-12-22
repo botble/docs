@@ -35,5 +35,9 @@ previous theme that the new theme can use. The previous theme's own options stay
 ## Coming from another Botble theme
 
 A site moved from Botble PHP on another theme renders with Ripple. Its theme options and
-widgets stay stored under the old theme's name. Open **Appearance › Themes** and activate
-Ripple to copy the ones Ripple can use.
+widgets stay stored under the old theme's name. To copy the ones Ripple can use,
+run this once (the admin panel already shows Ripple as active and has no button for it):
+
+```bash
+./botble-rust theme:activate ripple
+```

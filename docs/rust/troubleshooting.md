@@ -60,7 +60,7 @@ Its tables are missing (after an update, or after its data was removed):
 
 ## System Updater is missing or answers 404
 
-No license is activated, or the updater is off: see [Updating](./updating.md#when-the-updater-is-not-there).
+The updater is switched off in `.env`: see [Updating](./updating.md#when-the-updater-is-not-there).
 
 ## The update downloads but is not installed
 

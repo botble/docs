@@ -26,8 +26,10 @@ Use the blog (`src/plugins/blog/`) as the model.
    names, so a PHP site's data is read as it is.
 2. **Manifest.** A `PluginManifest` with `id`, `name`, `description`, `version`, `author`, `url`
    and `requires` (ids of plugins that must be active first).
-3. **Migrations.** Put them in `database/migrations/<id>/` and list their names in the
-   manifest's `migrations`. Guard every `CREATE TABLE` with `has_table`: a database that came
+3. **Migrations.** Put them in `database/migrations/<id>/`, declare the folder with
+   `laravel::db::migrations!(pub fn migrations = "database/migrations/<id>")`, pass that function
+   as the manifest's `migration_set` and list the file names, without `.rs`, in its `migrations`.
+   Guard every `CREATE TABLE` with `has_table`: a database that came
    from Botble PHP already has the tables. A plugin whose migrations have not run cannot be
    activated.
 4. **What it adds.** Register permissions, menu items, settings pages, shortcodes, widgets and

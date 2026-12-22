@@ -32,6 +32,7 @@ sudo -u www-data ./botble-rust <command>
 | `php artisan cms:plugin:deactivate <name>` | `./botble-rust plugin:deactivate <name>` |
 | `php artisan cms:plugin:remove <name>` | `./botble-rust plugin:remove <name> [--force]` |
 | `php artisan cms:theme:activate <name>` | `./botble-rust theme:activate <name>` |
+| `php artisan cms:theme:options:check` | `./botble-rust theme:options:check` |
 | (none) | `./botble-rust theme:list` |
 | `php artisan cms:license:activate` | `./botble-rust license:activate` |
 | `php artisan cms:update` | `./botble-rust system:update [--force]` |
@@ -42,7 +43,7 @@ sudo -u www-data ./botble-rust <command>
 | Command | What it does |
 |---|---|
 | `cms:backup:create <name>` | Back up the database and uploads |
-| `cms:backup:list`, `cms:backup:restore`, `cms:backup:remove`, `cms:backup:clean` | Manage backups ([Backup and restore](./backup.md)) |
+| `cms:backup:list`, `cms:backup:restore`, `cms:backup:remove`, `cms:backup:clean` | Manage backups; `clean` deletes **all** of them ([Backup and restore](./backup.md)) |
 | `cms:db:export`, `cms:db:import` | Export and import the database as SQL |
 | `cms:mail:test` | Send the test email to the site's admins |
 | `cms:cronjob:test` | Record that the scheduler ran |
@@ -53,6 +54,7 @@ sudo -u www-data ./botble-rust <command>
 | `cms:media:copy-to-connection <to> [--from] [--only-missing]` | Copy media to another storage connection |
 | `cms:translations:remove-unused-translations` | Remove unused translation lines |
 | `cms:data-synchronize:clear-chunks` | Remove abandoned import files |
+| `cms:page-cache:clear`, `cms:page-cache:prune`, `cms:page-cache:report` | Server-side page cache |
 
 ## Only in Botble Rust
 
@@ -60,12 +62,10 @@ sudo -u www-data ./botble-rust <command>
 |---|---|
 | `botble:import-legacy` | Convert an imported Botble PHP database's times to UTC ([Migration guide](./migrating-from-php.md)) |
 | `botble:db-name` | Print the database in use |
-| `theme:options:check` | Compare the stored theme options with what the theme defines |
-| `cms:page-cache:clear`, `cms:page-cache:prune`, `cms:page-cache:report` | Server-side page cache |
 
 ## Not in Botble Rust
 
-`cms:install`, `cms:make:*`, `cms:plugin:install`, `cms:plugin:assets:publish`,
+`cms:install`, `cms:make:*`, `cms:plugin:install-from-marketplace`, `cms:plugin:assets:publish`,
 `cms:theme:assets:publish`, `cms:theme:remove`, `cms:icons:update`, `cms:google-fonts:update`
 and `cms:api:generate-docs` have nothing to do in a compiled program: plugins, themes and their
 assets ship inside the release.

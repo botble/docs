@@ -177,8 +177,8 @@ A few things are not in the database:
 ## What does not
 
 - **Other themes.** A site on another theme renders with Ripple. Its options and widgets stay
-  stored under the old theme's name; **Appearance › Themes › Ripple** copies the ones Ripple can
-  use.
+  stored under the old theme's name; `./botble-rust theme:activate ripple` copies the ones Ripple
+  can use.
 - **Plugins that are not part of Botble CMS itself** (ecommerce, marketplace, third-party
   plugins). Their tables stay in the database untouched and nothing reads them. Their
   shortcodes print nothing and their widgets are skipped.
