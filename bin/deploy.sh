@@ -14,8 +14,9 @@
 #        bin/deploy.sh --no-build upload the existing docs/.vitepress/dist as is
 #        bin/deploy.sh --rollback point public at the previous release
 #
-# SSH: uses your key if the server accepts it, otherwise the macOS keychain item
-# "botble-vps-ssh" through sshpass.
+# SSH: the password in the macOS keychain item "botble-vps-ssh" (through sshpass) when it exists,
+# otherwise your key. All steps share one login: the server's firewall (CSF) counts every refused
+# key as a failed login and bans the IP after a few, half way through a deploy (2026-12-22).
 
 set -euo pipefail
 
@@ -42,14 +43,19 @@ case "${1:-}" in
   *) echo "Usage: bin/deploy.sh [--no-build|--rollback]" >&2; exit 2 ;;
 esac
 
-SSH_OPTS=(-p "$PORT" -o ConnectTimeout=15 -o LogLevel=ERROR -o StrictHostKeyChecking=accept-new)
-if ssh "${SSH_OPTS[@]}" -o BatchMode=yes "$HOST" true 2>/dev/null; then
-  SSH=(ssh "${SSH_OPTS[@]}")
-else
-  command -v sshpass >/dev/null || { echo "sshpass missing: brew install sshpass" >&2; exit 1; }
-  SSHPASS=$(security find-generic-password -s botble-vps-ssh -w) || { echo "keychain item botble-vps-ssh not found" >&2; exit 1; }
+SSH_DIR=$(mktemp -d /tmp/docs-deploy.XXXXXX)
+SSH_OPTS=(-p "$PORT" -o ConnectTimeout=15 -o LogLevel=ERROR -o StrictHostKeyChecking=accept-new
+  -o ServerAliveInterval=30 -o ControlMaster=auto -o "ControlPath=$SSH_DIR/s" -o ControlPersist=900)
+close_ssh() {
+  ssh -o "ControlPath=$SSH_DIR/s" -O exit "$HOST" 2>/dev/null || true
+  rm -rf "$SSH_DIR"
+}
+trap close_ssh EXIT
+if command -v sshpass >/dev/null && SSHPASS=$(security find-generic-password -s botble-vps-ssh -w 2>/dev/null); then
   export SSHPASS
-  SSH=(sshpass -e ssh "${SSH_OPTS[@]}")
+  SSH=(sshpass -e ssh "${SSH_OPTS[@]}" -o PreferredAuthentications=password -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1)
+else
+  SSH=(ssh "${SSH_OPTS[@]}" -o BatchMode=yes)
 fi
 remote() { "${SSH[@]}" "$HOST" "$@"; }
 
