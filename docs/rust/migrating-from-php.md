@@ -27,10 +27,12 @@ Read [Differences from the PHP edition](./differences-from-php.md) for the full 
 
 ## List your plugins first
 
-Only the features of the original Botble CMS come over. Plugins installed from
-[marketplace.botble.com](https://marketplace.botble.com), bought elsewhere or written for your
-site are PHP code and do not run in the Rust edition. Without them the site goes back to what
-the original Botble CMS does.
+Only the features of the original Botble CMS come over: the core and its
+[included plugins](./plugins.md#included-plugins). Any other plugin is PHP code and does not run
+in the Rust edition, whether it was installed from
+[marketplace.botble.com](https://marketplace.botble.com), bought elsewhere, written for your site
+or shipped with another Botble product (ads, newsletter, FAQ, ecommerce...). Without them the
+site goes back to what the original Botble CMS does.
 
 1. On the PHP site open **Admin › Plugins › Installed Plugins**, or run:
 
@@ -38,8 +40,8 @@ the original Botble CMS does.
    php artisan cms:plugin:list
    ```
 
-2. Compare the list with the [included plugins](./plugins.md#included-plugins). Also note any
-   code that was changed in the core, the theme or a bundled plugin.
+2. Compare the active plugins with the included ones, by id (the `Alias` column of the command).
+   Also note any code that was changed in the core, the theme or a bundled plugin.
 3. For everything that is not included, decide before you move:
    - **You can do without it**: go ahead. Its data stays in the database, unread.
    - **You need it**: stay on the PHP edition until a Rust version exists, or have it

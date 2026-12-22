@@ -51,7 +51,7 @@ Choose the Rust edition when you run your own server and want a small, fast, sel
 CMS. Stay on the PHP edition when you need shared hosting, a theme other than Ripple, ecommerce
 or third-party plugins.
 
-A site on Botble CMS 7.6 or later can move over with its content: see the
+A site on Botble CMS 7.6.13 or later can move over with its content: see the
 [migration guide](./migrating-from-php.md). Read
 [Differences from the PHP edition](./differences-from-php.md) first.
 
