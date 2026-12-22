@@ -5,6 +5,17 @@ description: What changed in each Botble Rust CMS release.
 
 # Release Notes
 
+## 0.1.3 - 2026-12-22
+
+- Fixed: a new site installed with the sample content now has it in all six languages. The
+  0.1.2 download left out the Arabic, Vietnamese, French, Indonesian and Turkish texts, so those
+  languages showed the English posts and menus. Sites that
+  are already installed keep their content as it is.
+- The member sign-in, registration and password reset forms have the button that shows the typed
+  password, as in Botble CMS.
+- For theme developers: a theme can print its own contact, gallery and map sections, and link to
+  the blog page.
+
 ## 0.1.2 - 2026-12-22
 
 - The download holds the ready-built programs, the full source code and this guide in one zip.

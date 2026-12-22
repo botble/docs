@@ -40,7 +40,7 @@ cargo build --release
 ```
 
 The program is `target/release/botble-rust`. A site needs it together with `public/`,
-`resources/` and, for the sample site, `database/seeders/files/`: the same layout as a release
+`resources/` and, for the sample site, `database/seeders/files/` and `database/seeders/translations/`: the same layout as a release
 ([Installation](./installation.md)).
 
 ::: warning

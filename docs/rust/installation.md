@@ -18,6 +18,7 @@ bin/macos-aarch64/botble-rust
 public/                          CSS, JavaScript, images and theme assets
 resources/                       views and translations
 database/seeders/files/          images of the sample site
+database/seeders/translations/   its texts in five more languages
 .env.example                     settings template
 ```
 
