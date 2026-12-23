@@ -31,6 +31,7 @@ export default [
       { text: 'Menu', link: '/nest/usage-menu' },
       { text: 'Theme options', link: '/nest/usage-theme-options' },
       { text: 'Widgets', link: '/nest/usage-widgets' },
+      { text: 'Contact information', link: '/nest/usage-contact-information' },
       { text: 'Custom CSS/JS', link: '/nest/usage-custom-css-js' },
       { text: 'Translation', link: '/nest/plugin-translation' },
       { text: 'Multi-language', link: '/nest/usage-multi-language' },

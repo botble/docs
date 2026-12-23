@@ -37,6 +37,8 @@ You can click on "Delete" button to remove widget from footer sidebar or change 
 
 If you want to add more widgets, just drag and drop from the left side to sidebar.
 
+To change the address, phone, email and working hours, see [Contact information](./usage-contact-information.md).
+
 ## Product sidebar widgets
 
 ![Image](https://live.staticflickr.com/65535/51725842263_3140582d24_b.jpg)
