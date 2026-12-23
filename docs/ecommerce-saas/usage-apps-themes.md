@@ -58,7 +58,11 @@ absent one.
      them from `php artisan route:list` (e.g. `blog.`, `public.blog`). The pre-filled
      proposal is a heuristic — confirm it.
    - **Sidebar menu ids** — the app's `DashboardMenu::registerItem` ids (e.g.
-     `cms-plugins-blog`).
+     `cms-plugins-blog`). Pre-filled with every menu item that opens one of the route
+     prefixes, plus a group heading when all of its items are the app's. Leave this
+     empty and stores that are not running the app still see its menu. A saved row
+     with no menu ids shows **Menu not hidden** in the catalog list; open it to get
+     the proposed ids, then save.
    - **Settings panel item ids** — only if the app adds a Settings tile.
 
    Shared infrastructure prefixes (`media.`, `settings.`, `system.`, …) are never
@@ -79,8 +83,9 @@ outside the store database (`translation`, `language-advanced`). The list is
 not a silent skip.
 
 **The catalog is opt-in and fails open.** While it's empty, nothing is gated at all —
-the platform behaves exactly as before this feature existed. Curating a catalog is
-safe to do gradually, one item at a time.
+the platform behaves exactly as before this feature existed: every store sees, and can
+open, every plugin active on the platform, whatever it switched on. Curating a catalog
+is safe to do gradually, one item at a time.
 
 ## Offering vs. enabling
 
