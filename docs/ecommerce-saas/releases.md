@@ -5,6 +5,71 @@ description: Version history and feature releases.
 
 # Release Notes
 
+## Version 1.0.4 - December 2026
+
+- Upgraded Laravel, Stripe, Mollie and other third-party libraries to their latest versions
+- Added an option to keep cancelled stores instead of deleting their data automatically
+- Added catalog mode that hides all product prices and the cart
+- Added request limits to order tracking, digital downloads, payment proof and coupon lookups
+- Improved security of digital product download links
+- Improved Plugins pages with status counts, grid/list view, loading placeholders and dark mode fixes
+- Improved license activation form with clear steps for each purchase channel
+- Improved PHP 8.5 and 8.6 compatibility of the installer and admin panel
+- Improved page speed on multilingual sites with large menus
+- Improved dashboard reliability when Google Analytics responds slowly
+- Fixed each store not loading its own theme and losing the fonts chosen in Theme options
+- Fixed stores on trial, suspended or cancelled not being able to pay for their current plan
+- Fixed the Billing page offering other payment methods to stores already paying by Stripe
+- Fixed product videos not showing in every Amerce gallery layout
+- Fixed refused Paystack plan payments being recorded as paid
+- Fixed the example Caddy config on Caddy 2.8+ and SSL not issuing for store domains
+- Fixed store owners being sent to the login page on Loyalty Points and E-Wallet pages
+- Fixed customer accounts staying signed in on other devices after a password change
+- Fixed items sometimes dropping from the cart when adding products quickly, and sped up large carts
+- Fixed Stripe cards that need 3-D Secure being declined in API Charge mode
+- Fixed Stripe payment details not showing the card and refunds in the admin
+- Fixed Razorpay orders saving a shipping address without a name
+- Fixed an invoice error for failed or refunded payments
+- Fixed the top products dashboard widget crashing when a product was deleted
+- Fixed emails being sent in the admin dashboard language instead of the chosen email language
+- Fixed emails showing "Your App" instead of the website name
+- Fixed installer success and error messages, and expired installer sessions
+- Fixed multi-checkbox theme options that could not be cleared
+- Fixed dashboard chart dates for ranges longer than one year
+- Fixed IndexNow errors on sites without an IndexNow API key
+- Fixed missing Vietnamese translations
+- Fixed reinstalling the Testimonial plugin failing when its data was kept
+- Fixed security issues in media uploads, SEO meta tags and shortcode embeds (security patch)
+- Fixed vendor and customer marketplace emails being sent in the admin's language
+- Fixed blocked stores reverting to Published on edit, and vendors locked out after saving
+- Fixed deleting a store leaving its documents and media files behind
+- Fixed clearing the cache deleting vendor verification documents
+- Fixed an error when activating Marketplace before the Payment plugin
+- Thanks to security researcher Arya Portal for responsibly reporting the digital download and customer account issues fixed in this release
+
+## Version 1.0.3 - November 2026
+
+- Added per-store email template editing and a Google Analytics (GA4) setting
+- Added landing page themes for the marketing site, including the new Norio theme
+- Added real demo images to new preset stores
+- Added Buy on External Store button and external product fields in import/export
+- Added newsletter CTA countdown, footer styles 5-9 and descriptions on category pages
+- Added theme option to turn off the sticky shop toolbar
+- Added hybrid subscription + commission mode and a public vendor plans page
+- Added Google Maps link to vendor store address and a searchable store owner selector
+- Added FAQ bulk status change and new shortcode preview images
+- Improved operator console with grouped sidebar, a sectioned landing editor and clearer system updates
+- Improved server checks and new store setup on servers with custom mail and memory settings
+- Improved store emails: order confirmations and SMTP settings from .env
+- Improved licence status and store signup error handling
+- Improved checkout: totals, shipping, Buy Now, product options and duplicate order protection
+- Improved Razorpay and Stripe payment accuracy and payment result messages
+- Improved promotion prices, coupon usage, license code emails and email templates
+- Improved theme widgets, footer, parallax banner, product groups and mobile layout
+- Improved store web font loading
+- Improved security of vendor access to admin tables
+- Improved system updates, email subject placeholders and older browser support
+
 ## Version 1.0.2 - October 2026
 
 ### Added
@@ -76,4 +141,3 @@ Initial release of Ecommerce SaaS — a multi-tenant platform built on Botble CM
 - **Store impersonation** — operators can enter a store as an admin with a 60-second single-use token, audited for compliance
 - **Upstream patches** — Botble core changes are additive and documented one by one, so a core upgrade carries them along
 - **183 tables per tenant** — optimized schema for store isolation and performance at scale
-

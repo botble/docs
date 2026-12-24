@@ -7,6 +7,10 @@ description: Changelog for Affiliate Pro.
 
 Before updating, read the [Upgrade Guide](./upgrade.md).
 
+## Version 1.2.14 – November 2026
+
+- Fixed the plugin failing to activate on Windows servers ("Undefined constant PLUGIN_FILTER_ADDON_REGISTRY" error)
+
 ## Version 1.2.13 – Nov 03, 2026
 
 - Added payout history on each withdrawal (failed, unconfirmed and returned payouts, and manual actions)
@@ -61,6 +65,10 @@ Before updating, read the [Upgrade Guide](./upgrade.md).
 - Fixed the short link form reporting validation errors as success, and withdrawal page notifications
 - Completed translations for all languages
 
+## Version 1.2.10 – June 2026
+
+- Fixed payout channel mapping so payouts use the correct channel
+
 ## Version 1.2.9 – Jun 01, 2026
 
 - Upgraded to Laravel 13
@@ -86,6 +94,13 @@ Before updating, read the [Upgrade Guide](./upgrade.md).
 - Improved database stability — plugin installs and updates more reliably without errors
 - Fixed report display issues — enhanced reports widget now displays correctly
 - Updated all plugin screenshots
+
+## Version 1.2.4 – December 2025
+
+- Added Member Levels - Assign affiliates to levels with custom commission rates
+- Improved translations - Updated 30+ languages with fixes and new content
+- Fixed URL tracking - Long referral/landing URLs no longer cause tracking errors
+- Fixed coupon message - Added missing "No affiliate linked" message
 
 ## Version 1.2.3 – Dec 08, 2025
 

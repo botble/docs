@@ -2,6 +2,82 @@
 
 This page contains the release notes for Amerce, detailing the changes and improvements in each version.
 
+## Version 1.0.13 - December 2026
+
+- Added request limits to order tracking, digital downloads, payment proof and coupon lookups
+- Improved security of digital product download links
+- Fixed customer accounts staying signed in on other devices after a password change
+- Fixed the top products dashboard widget crashing when a product was deleted
+- Thanks to security researcher Arya Portal for responsibly reporting the digital download and customer account issues fixed in this release
+
+## Version 1.0.12 - December 2026
+
+- Improved catalog mode to hide every product price, cart button and checkout page, and added support for the Wholesale plugin's prices for approved wholesale customers only
+- Added clearer license activation help for CodeCanyon, Botble Marketplace and other buyers
+- Improved Plugins pages with a refreshed layout and loading placeholders
+- Improved Stripe payments with 3-D Secure support in API Charge mode
+- Improved Mollie refund status updates
+- Improved speed of language routes, email settings and form validation
+- Improved PHP 8.5 and 8.6 compatibility of the installer and admin panel
+- Fixed product videos not showing in the Right Thumbnail, Bottom Thumbnail and Stacked gallery layouts
+- Fixed product videos without a thumbnail showing a placeholder instead of their first frame
+- Fixed products missing from the cart when several are added quickly
+- Fixed invoice status not matching the order's payment status
+- Fixed Razorpay orders saving a shipping address without a name
+- Fixed vendor store saves locking vendor accounts, and deleted stores leaving documents and media behind
+- Fixed emails being sent in the admin's language instead of the recipient's language
+- Fixed installer success and error messages, and expired installer sessions
+- Fixed clearing multi-choice theme options
+- Fixed Google Analytics widgets hanging when Google responds slowly
+- Fixed IndexNow errors on sites without an IndexNow API key
+- Fixed security issues in media uploads, SEO meta tags and shortcode embeds (security patch)
+
+## Version 1.0.11 - November 2026
+
+- Upgraded for PHP 8.5 compatibility with refreshed third-party libraries
+- Added hybrid subscription + commission mode for vendors
+- Added public vendor subscription plans page and shortcode
+- Added external product fields to product import/export
+- Added theme options for the sticky shop toolbar and the Ask A Question link
+- Added tax details under product prices and per-item tax in the cart
+- Added media library picker for footer payment icons
+- Added Pay Again option so customers can retry a failed online payment
+- Added page cache support for shop and vendor store pages
+- Added option to show the included tax on tax-inclusive product prices
+- Added dashboard widgets for recent orders, top products, pending withdrawals and new vendors
+- Added Stripe Connect for regular customers and PayPal Payout status tracking
+- Added visual preview pickers for product gallery style and video position
+- Added redesigned admin dashboard with KPI tiles, system health and new widgets
+- Added built-in page cache for faster page loads for guests (beta, off by default)
+- Added reusable connections for media storage drivers and email mailers
+- Added conditional fields and visual preview pickers in theme options
+- Added color options and new preview styles for the cookie consent banner
+- Added redesigned analytics widgets for pages, browsers and referrers
+- Improved searchable store owner selector in the admin store form
+- Improved product pages and checkout: sale badges, options, upsell bundles and Buy Now
+- Improved checkout validation and protection against duplicate orders
+- Improved email templates, digital product license emails and price formatting
+- Improved page speed with optimized image loading and menu caching
+- Improved cart, mobile layout, sticky bars and loading indicators
+- Improved vendor store pages: contact icons, list view and banner layout
+- Improved payment methods page with status badges, sorting and a default method
+- Improved checkout and order processing speed
+- Improved Razorpay, Stripe, PayPal, Paystack and SSLCommerz payment verification and refunds
+- Improved accuracy of taxes, coupons, flash sales and stock at checkout
+- Improved security of checkout, cart, customer accounts, orders and the vendor panel
+- Improved product imports, invoices and product data for Google Search
+- Improved accuracy of vendor earnings, commissions, withdrawals and payouts
+- Improved image lazy loading with skeleton placeholders
+- Improved overall speed with smarter caching and fewer database queries
+- Improved admin tables, activity logs and shortcode previews
+- Improved security of user permissions, sessions, media files and the installer
+- Improved translations for all languages
+- Improved emails with working subject placeholders and the site's default language for customers
+- Improved reliability of the media library, imports, exports and system updates
+- Improved responsive video embeds, social sharing tags and visitor view counts
+- Fixed Load more and infinite scroll, and login pages when a child theme is active
+- Fixed a privilege escalation issue in user management (security patch)
+
 ## Version 1.0.10 - September 30, 2026
 
 ### New Features

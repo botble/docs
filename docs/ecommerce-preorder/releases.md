@@ -1,10 +1,32 @@
 # Release Notes
 
+## Version 1.0.5 (December 2026)
+
+- Added the linked pre-order on the payment detail page in the admin
+- Improved pre-order payment steps to offer only the COD and bank transfer methods you have enabled
+- Fixed pre-order payments being confirmed without a matching completed payment (security patch)
+- Fixed COD and bank transfer confirming a pre-order payment before staff received the money
+- Fixed the Disable COD for pre-order carts option not applying to pre-order payment steps
+
 ## Version 1.0.4 (July 2026)
 
 - Added **Disable Cash on Delivery for pre-order carts** setting
 - Order views show the full product price for deposit pre-orders
 - Fixed the add-to-cart button not switching to the pre-order label on Nest and other themes
+
+## Version 1.0.3 (June 2026)
+
+- Improved compatibility with the latest Botble CMS and Ecommerce plugin updates
+- Improved overall stability and performance
+
+## Version 1.0.1 (May 2026)
+
+- Added license activation to the preorder settings page
+- Added full product price display in order views for deposit pre-orders
+- Improved deposit payment handling and vendor dashboard UI (Tabler consistency)
+- Fixed Undefined array key 'preorder_prepayment' in HookServiceProvider
+- Fixed migrations to be idempotent across plugin activate/deactivate cycles
+- Fixed save error when creating a preorder product
 
 ## Version 1.0.0 (March 2026)
 
