@@ -1,5 +1,19 @@
 # Release Notes
 
+## 1.0.12 (2026-12)
+
+- Added a way to link a guest order to a customer account from the order page
+- Added a permission for changing payment status, with each change saved in the activity log
+- Improved SSLCommerz notifications for pending, failed and cancelled payments
+- Fixed paid orders being changed by a checkout page left open in another tab
+- Fixed order items sometimes being duplicated when checkout is submitted
+- Fixed missing order translations in several languages
+- Removed the delivery time options in Theme Options, which had no effect
+
+::: warning Check your staff roles
+Changing the status of a payment now needs its own permission. It is not granted automatically: open the roles of staff who confirm payments and tick **Payments → Edit**.
+:::
+
 ## 1.0.11 (2026-12)
 
 - Upgraded Laravel, Stripe, Mollie and other third-party libraries to their latest versions
