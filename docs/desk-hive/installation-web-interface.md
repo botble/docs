@@ -38,7 +38,7 @@ After installation, configure DeskHive at **Admin → Settings → Support Desk 
 |---------|---------|-------------|
 | Default department | None | Department automatically assigned to new tickets |
 | Default priority | None | Priority automatically assigned to new tickets |
-| Auto close days | 0 | Days of inactivity before a ticket is auto-closed (0 = disabled) |
+| Auto close days | 0 | Days without a customer reply before an answered ticket is auto-closed (0 = disabled) |
 | Enable auto-assign | On | Automatically assign tickets to agents |
 | Department-based ticket visibility | Off | Agents only see tickets from their departments |
 | Tickets per page | 20 | Number of tickets shown per page |

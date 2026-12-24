@@ -126,7 +126,15 @@ From the ticket list, select multiple tickets and use the bulk action menu to:
 
 ## Auto-Close
 
-Tickets can be automatically closed after a configurable period of inactivity. Configure **Auto close days** in **Settings → General** (0 = disabled).
+DeskHive can close tickets that the customer stopped answering. Set **Auto close days** in **Settings → General** (0 = disabled).
+
+A ticket is closed when the last reply came from your staff and the customer has not replied for that number of days. Tickets that still wait for a staff reply and tickets with the **On Hold** status stay open.
+
+The check runs every hour through the [cron job](/desk-hive/installation-command-line#step-9-setup-cron-job) and closes up to 100 tickets per run. The customer gets the usual status change email if that notification is enabled. You can also run it by hand:
+
+```bash
+php artisan support-desk:close-inactive-tickets
+```
 
 ## Dashboard Widgets
 

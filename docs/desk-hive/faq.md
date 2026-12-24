@@ -38,7 +38,7 @@ A ticket has one primary **Assigned To** field (an admin user), but can also be 
 
 ### What happens when a ticket is auto-closed?
 
-When the **Auto close days** threshold is reached with no activity, the ticket status is set to **Closed**. The customer can reopen it by replying, which creates a new message and updates the ticket status back to **Open**.
+When staff have replied and the customer does not answer within the **Auto close days** limit, the ticket status is set to **Closed**. The customer can reopen it by replying, which creates a new message and updates the ticket status back to **Open**.
 
 ### Can customers reopen a closed ticket?
 
