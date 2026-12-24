@@ -42,6 +42,7 @@ export default [
       { text: 'Setup email', link: '/nest/usage-email' },
       { text: 'Backup', link: '/nest/plugin-backup' },
       { text: 'Currencies', link: '/nest/usage-currencies' },
+      { text: 'Catalog mode', link: '/nest/usage-catalog-mode' },
       { text: 'Setup social login', link: '/nest/usage-social-login' },
       { text: 'Location', link: '/nest/usage-location' },
       { text: 'Invoice template', link: '/nest/invoice-template' },

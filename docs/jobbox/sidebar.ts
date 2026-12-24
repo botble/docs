@@ -42,4 +42,19 @@ export default [
       { text: 'Analytics', link: '/jobbox/usage-analytics' },
     ],
   },
+  {
+    text: 'Job Board',
+    items: [
+      { text: 'Company visibility packages', link: '/jobbox/usage-company-visibility' },
+      { text: 'Coupons', link: '/jobbox/usage-coupons' },
+      { text: 'Job URL format', link: '/jobbox/usage-job-url-format' },
+      { text: 'Employer job form', link: '/jobbox/usage-employer-job-form' },
+    ],
+  },
+  {
+    text: 'Development',
+    items: [
+      { text: 'Job Board hooks', link: '/jobbox/developer-job-board-hooks' },
+    ],
+  },
 ] satisfies DefaultTheme.SidebarItem[]

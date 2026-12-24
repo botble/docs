@@ -43,6 +43,7 @@ export default [
       { text: 'Media - Setup Wasabi', link: '/martfury/usage-media-wasabi' },
       { text: 'Setup email', link: '/martfury/usage-email' },
       { text: 'Currencies', link: '/martfury/usage-currencies' },
+      { text: 'Catalog mode', link: '/martfury/usage-catalog-mode' },
       { text: 'Setup social login', link: '/martfury/usage-social-login' },
       { text: 'Location', link: '/martfury/usage-location' },
       { text: 'Invoice template', link: '/martfury/invoice-template' },

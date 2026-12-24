@@ -17,6 +17,7 @@ export default [
             { text: 'Knowledge Base', link: '/desk-hive/knowledge-base' },
             { text: 'Departments', link: '/desk-hive/departments' },
             { text: 'Customers', link: '/desk-hive/customers' },
+            { text: 'Companies', link: '/desk-hive/companies' },
             { text: 'Agents', link: '/desk-hive/agents' },
             { text: 'Canned Responses', link: '/desk-hive/canned-responses' },
             { text: 'Custom Fields', link: '/desk-hive/custom-fields' },

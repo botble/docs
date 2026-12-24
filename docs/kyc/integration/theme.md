@@ -75,7 +75,7 @@ If you want to promote your KYC program from the homepage or product detail page
 ```blade
 @if (auth('customer')->check())
     @php
-        $status = auth('customer')->user()->kycStatus('customer');
+        $status = auth('customer')->user()->latestKycSubmission('customer')->first()?->status;
     @endphp
 
     @if ($status?->getValue() === 'pending')

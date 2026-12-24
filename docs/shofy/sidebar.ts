@@ -46,6 +46,7 @@ export default [
             { text: 'Setup email', link: '/shofy/usage-email' },
             { text: 'Backup', link: '/shofy/plugin-backup' },
             { text: 'Currencies', link: '/shofy/usage-currencies' },
+            { text: 'Catalog mode', link: '/shofy/usage-catalog-mode' },
             { text: 'Setup social login', link: '/shofy/usage-social-login' },
             { text: 'Location', link: '/shofy/usage-location' },
             { text: 'Invoice template', link: '/shofy/invoice-template' },

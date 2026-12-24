@@ -23,6 +23,8 @@ Amerce reacts to the setting on its own. You do not need to edit templates or hi
 
 The cart routes are blocked at the server, not just hidden in the theme, so `/cart`, `/cart/add-to-cart` and the [Add to Cart via URL](./usage-add-to-cart-url.md) links all return a 404 while catalog mode is on.
 
+The [Ecommerce API](./usage-ecommerce-api.md) follows the same setting. Its cart, coupon and checkout endpoints answer with status 404 and `"error_code": "cart_disabled"`, so a mobile app can hide its cart.
+
 ## What still works
 
 Catalog mode only removes buying. Everything else on the storefront is untouched:
@@ -39,6 +41,8 @@ For a "request a quote" catalog, turn on **Hide product price** on the same `Set
 ::: warning
 **Hide product price** only takes effect while the shopping cart is disabled. On a site with the cart on, the switch does nothing.
 :::
+
+Prices are removed everywhere, not just on the product page: product cards, variations, options, the compare page, structured data for search engines, and the API.
 
 There is also **Hide product price when it is zero**, useful when only some products are priced.
 

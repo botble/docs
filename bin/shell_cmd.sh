@@ -62,6 +62,7 @@ function sync_doc_files() {
 
   ecommerce_files=("invoice-template.md" "usage-currencies.md" "usage-location.md")
   ecommerce_projects=("hasa" "shopwise" "martfury" "wowy" "nest" "ninico" "shofy" "orisa" "snapcart" "agon" "apexa" "iori")
+  catalog_projects=("hasa" "shopwise" "martfury" "wowy" "nest" "ninico" "shofy" "orisa" "snapcart")
 
   # Validate every source before replacing any destination file.
   for source in "${files_to_sync[@]}"; do
@@ -74,6 +75,7 @@ function sync_doc_files() {
   for source in "${ecommerce_files[@]}"; do
     [ -f "./docs/farmart/$source" ] || { echo "Missing sync source: docs/farmart/$source" >&2; exit 1; }
   done
+  [ -f ./docs/farmart/usage-catalog-mode.md ] || { echo "Missing sync source: docs/farmart/usage-catalog-mode.md" >&2; exit 1; }
 
   for i in "${projects[@]}"; do
     if [ "$i" = "cms" ]; then
@@ -103,6 +105,11 @@ function sync_doc_files() {
       for j in "${ecommerce_files[@]}"; do
           cp ./docs/farmart/"$j" ./docs/"$i"/"$j"
       done
+    done
+
+    # Catalog mode: only themes with a real shop. Amerce has its own page.
+    for i in "${catalog_projects[@]}"; do
+      cp ./docs/farmart/usage-catalog-mode.md ./docs/"$i"/usage-catalog-mode.md
     done
 }
 

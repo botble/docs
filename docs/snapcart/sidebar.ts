@@ -45,6 +45,7 @@ export default [
             { text: 'Setup email', link: '/snapcart/usage-email' },
             { text: 'Backup', link: '/snapcart/plugin-backup' },
             { text: 'Currencies', link: '/snapcart/usage-currencies' },
+            { text: 'Catalog mode', link: '/snapcart/usage-catalog-mode' },
             { text: 'Setup social login', link: '/snapcart/usage-social-login' },
             { text: 'Location', link: '/snapcart/usage-location' },
             { text: 'Invoice template', link: '/snapcart/invoice-template' },

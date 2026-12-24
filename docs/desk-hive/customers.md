@@ -10,6 +10,8 @@ Customers are the end users who submit support tickets. DeskHive provides both a
 | Email | Unique email address used for login |
 | Password | Hashed authentication password |
 | Phone | Optional phone number |
+| Company | The [company](companies.md) the customer belongs to |
+| Can view all company tickets | Lets the customer see and reply to every ticket of their company |
 | Avatar | Profile photo |
 | Envato Username | Linked Envato account username |
 | Envato ID | Linked Envato account ID |

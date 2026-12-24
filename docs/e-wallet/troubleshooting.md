@@ -218,6 +218,16 @@ If payment is successful but wallet not credited:
    $wallet->update(['balance' => $correctBalance]);
    ```
 
+#### Checking for Wrong Credits From Older Versions
+
+Earlier releases could credit a wallet or restore a gift card by mistake in some cases. This command lists such entries. It only reads data and changes nothing:
+
+```bash
+php artisan cms:e-wallet:audit
+```
+
+Options: `--since=2026-01-01` for recent credits only, `--customer=` for one customer (ID or email), and `--csv=` to also save the list to a file. Check each line, then correct balances by hand.
+
 #### Negative Balance When Not Allowed
 
 1. **Check Setting**:

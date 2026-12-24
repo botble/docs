@@ -42,6 +42,7 @@ export default [
       { text: 'Setup email', link: '/farmart/usage-email' },
       { text: 'Backup', link: '/farmart/plugin-backup' },
       { text: 'Currencies', link: '/farmart/usage-currencies' },
+      { text: 'Catalog mode', link: '/farmart/usage-catalog-mode' },
       { text: 'Setup social login', link: '/farmart/usage-social-login' },
       { text: 'Location', link: '/farmart/usage-location' },
       { text: 'Invoice template', link: '/farmart/invoice-template' },

@@ -53,6 +53,7 @@ export default [
       { text: 'Company visibility packages', link: '/jobcy/usage-company-visibility' },
       { text: 'Coupons', link: '/jobcy/usage-coupons' },
       { text: 'Job URL format', link: '/jobcy/usage-job-url-format' },
+      { text: 'Employer job form', link: '/jobcy/usage-employer-job-form' },
     ],
   },
   {

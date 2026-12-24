@@ -47,6 +47,7 @@ export default [
       { text: 'Setup email', link: '/orisa/usage-email' },
       { text: 'Backup', link: '/orisa/plugin-backup' },
       { text: 'Currencies', link: '/orisa/usage-currencies' },
+      { text: 'Catalog mode', link: '/orisa/usage-catalog-mode' },
       { text: 'Location', link: '/orisa/usage-location' },
       { text: 'Invoice template', link: '/orisa/invoice-template' },
       { text: 'Setup cronjob', link: '/orisa/cronjob' },

@@ -79,36 +79,24 @@ Typical installation times:
 
 ### What reservation features are included?
 
-Comprehensive reservation system:
-- Online table booking
-- Time slot management
-- Capacity control
-- Email confirmations
-- SMS notifications (with setup)
-- Reservation calendar
-- Waitlist management
-- Special requests field
-- Table assignment
+- A reservation form with name, email, phone, date, time, number of guests (up to 20) and special requests
+- Time slots in 12 or 24 hour format, with the interval you set in the restaurant settings
+- Four statuses: pending, confirmed, cancelled and completed
+- Email to the restaurant for each new reservation, and to the customer when it is received and when its status changes
+- A booking calendar and dashboard widgets in the admin panel
+- Admin notes on each reservation
+
+Restoria does not limit how many guests can book a slot, assign tables, keep a waitlist or send SMS. New reservations stay pending until you confirm them, so you decide what fits.
 
 ### Can I create different menu types?
 
-Yes, multiple menu formats:
-- **Breakfast/Lunch/Dinner** menus
-- **Daily Specials**
-- **Seasonal Menus**
-- **Drinks & Wine Lists**
-- **Catering Menus**
-- **Kids Menu**
-- **Dietary-specific Menus**
+Yes. Menus are built from menu categories and menu items, so you can create a category for each part of your offer: breakfast, lunch, daily specials, drinks, kids and so on. Each item has a price, an optional sale price, a photo, ingredients, calories, and vegetarian, vegan and gluten-free labels.
+
+The menu block has 6 layout styles.
 
 ### Does it support online ordering?
 
-Yes, with additional setup:
-- Basic ordering system included
-- Integration with delivery platforms
-- Payment gateway support
-- Order management dashboard
-- Customer notifications
+No. Restoria shows your menu and takes reservations. It has no cart, checkout or delivery integration. You can link to your page on a delivery platform, or have an ordering feature built as custom work.
 
 ### Can I add multiple languages?
 
@@ -121,20 +109,14 @@ Yes, full multi-language support:
 
 ### Is there a gallery feature?
 
-Yes, comprehensive gallery system:
-- Multiple gallery types
-- Lightbox effects
-- Video galleries
-- Instagram integration
-- Categorized galleries
-- Masonry/Grid layouts
+Yes. You can create photo galleries in the admin panel and show them with the gallery block, which has 2 styles.
 
 ## Customization Questions
 
 ### Can I change colors and fonts?
 
 Yes, extensive customization options:
-- **Colors**: Full color picker for all elements
+- **Colors**: Color pickers for the header, menu, footer, buttons, links and text
 - **Fonts**: Google Fonts integration
 - **Layouts**: Multiple layout options
 - **Spacing**: Adjust padding/margins
@@ -145,7 +127,6 @@ Yes, extensive customization options:
 Yes, easy logo management:
 - Upload via Theme Options
 - Supports PNG, JPG, SVG
-- Separate mobile logo option
 - Retina-ready support
 - Favicon upload
 
@@ -166,37 +147,19 @@ Multiple methods:
 3. **Plugin**: Create custom plugin
 4. **Direct Edit**: Modify theme files (not recommended)
 
-## Payment & Pricing Questions
+## Payments & Offers
 
 ### What payment gateways are supported?
 
-Integrated payment gateways:
-- PayPal
-- Stripe
-- Square
-- Razorpay
-- Bank Transfer
-- Cash on Delivery
-- Custom gateways (with development)
+None. Restoria does not take payments online: guests book a table on the website and pay at the restaurant.
 
 ### Can I create promotional offers?
 
-Yes, promotional features include:
-- Discount codes
-- Happy hour pricing
-- Special event pricing
-- Early bird discounts
-- Group discounts
-- Seasonal promotions
+You can set a sale price on a menu item and promote an offer with the special offer block, which has 3 styles. There are no discount codes, because the site has no checkout.
 
 ### Is there a booking fee feature?
 
-Yes, you can:
-- Add reservation deposits
-- Set cancellation policies
-- Charge booking fees
-- Implement no-show fees
-- Configure refund rules
+No. Reservations are free: there are no deposits, booking fees or no-show fees.
 
 ## Technical Questions
 
@@ -212,10 +175,8 @@ Multiple backup methods:
 
 Easy update process:
 1. Backup your site
-2. Download update from CodeCanyon
-3. Upload new files
-4. Run update script
-5. Clear cache
+2. Go to **Platform Administration** → **System Updater**
+3. Click **Download & Install Update**
 
 See [Upgrade Guide](./upgrade.md) for details.
 
@@ -233,7 +194,6 @@ Recovery steps:
 Yes, built-in SEO features:
 - Clean URL structure
 - Meta tags management
-- Schema markup for restaurants
 - XML sitemap
 - Fast loading times
 - Mobile optimization
@@ -303,7 +263,7 @@ Common fixes:
 2. Verify email configuration
 3. Clear cache
 4. Check date/time settings
-5. Review capacity limits
+5. Check that the date is not in the past and that there are 20 guests or fewer
 
 ### How do I fix mixed content errors?
 
@@ -337,7 +297,7 @@ Yes, domain change process:
 ### Can I clone for staging?
 
 Yes, for development:
-- Same license works for staging
+- A staging copy works without activating the license. Only updates and installing plugins from the admin panel need an activated license
 - Use subdomain or subfolder
 - Don't run two production sites
 - Clearly mark as staging
@@ -361,12 +321,12 @@ With Regular License:
 
 ### What about GDPR compliance?
 
-GDPR features included:
-- Cookie consent banner
-- Privacy policy template
-- Data export tools
-- User data deletion
-- Consent checkboxes
+Restoria includes:
+- A cookie consent banner
+- A sample privacy policy page to adapt
+- A consent checkbox on the contact form
+
+There is no tool for visitors to export or delete their data. Handle those requests by hand in the admin panel.
 
 ::: tip Need More Help?
 If your question isn't answered here, check our [documentation](./index.md) or contact [support](https://botble.ticksy.com).

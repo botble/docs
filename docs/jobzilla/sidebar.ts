@@ -53,6 +53,7 @@ export default [
       { text: 'Company visibility packages', link: '/jobzilla/usage-company-visibility' },
       { text: 'Coupons', link: '/jobzilla/usage-coupons' },
       { text: 'Job URL format', link: '/jobzilla/usage-job-url-format' },
+      { text: 'Employer job form', link: '/jobzilla/usage-employer-job-form' },
     ],
   },
   {

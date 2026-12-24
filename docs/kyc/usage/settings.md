@@ -68,33 +68,21 @@ Outgoing webhooks are managed as records in the `bb_kyc_webhooks` table, not as 
 
 See [Webhook Schema](../developer/webhooks.md) for the payload format and signature verification reference.
 
-## `config/kyc.php` — non-UI overrides
+## Settings without an admin field
 
-A few technical knobs live in the plugin's config file (not the admin UI). Edit `config/kyc.php` on disk or publish it via `php artisan vendor:publish --tag=config`:
+Two values can be changed only in code, in the `boot()` method of your own service provider:
 
 ```php
-return [
-    'storage' => [
-        'directory'              => 'private/kyc',
-        'disk'                   => 'local',
-        'signed_url_ttl_minutes' => 15,
-    ],
+config([
+    // File types customers can upload
+    'plugins.kyc.kyc.mime_types' => ['image/jpeg', 'image/png', 'application/pdf'],
 
-    'mime_types' => [
-        'image/jpeg',
-        'image/png',
-        'image/webp',
-        'application/pdf',
-    ],
-
-    'max_file_size_kb' => 5120, // 5 MB per file
-
-    'rate_limit' => [
-        'submission' => '5,60',   // 5 POSTs per minute
-        'file_serve' => '60,1',   // 60 file fetches per minute
-    ],
-];
+    // How long a link to an uploaded file works, in minutes
+    'plugins.kyc.storage.signed_url_ttl_minutes' => 30,
+]);
 ```
+
+The storage folder (`storage/app/private/kyc`) and the request limits are fixed.
 
 ::: warning
 Do not lower `signed_url_ttl_minutes` below 5 or customers may hit 403s while navigating between the submission detail and file previews.

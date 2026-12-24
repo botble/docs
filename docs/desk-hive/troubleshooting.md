@@ -194,7 +194,7 @@ Common issues and solutions for DeskHive.
 **Solutions**:
 1. Enable Redis for cache and session in `.env`:
    ```ini
-   CACHE_DRIVER=redis
+   CACHE_STORE=redis
    SESSION_DRIVER=redis
    ```
 2. Add a database index on frequently filtered columns if running a high volume of tickets

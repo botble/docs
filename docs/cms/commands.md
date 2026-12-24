@@ -527,3 +527,46 @@ More commands shipped with the core, packages, and plugins. Commands from `botbl
 | `sitemap:indexnow` | Submit URLs to IndexNow |
 | `cms:api:generate-docs` | Generate API documentation with Scribe (see [API](/cms/api)) |
 | `cms:push-notification:send` / `cms:push-notification:process-scheduled` | Send push notifications / send due scheduled ones (see [API](/cms/api)) |
+| `cms:language:remove [language_code]` | Remove a language (Language plugin, `--force` skips the confirmation) |
+| `cms:translation:check-missing` | List missing translation keys (Translation plugin, `--locale`, `--path`) |
+| `cms:translations:find-by-path <path>` | Collect the JSON translation keys used in a folder (`--save-to`, `--merge`, `--sort`) |
+| `cms:translations:cleanup <reference> <target>` | Make a translation file match a reference file: remove extra keys, add missing ones (`--dry-run`, `--backup`, `--sort`) |
+| `cms:location:migrate` | Add the location columns to the tables that support them (Location plugin, `--class` for one model) |
+| `cms:social-login:refresh-tokens` | Refresh expired social login tokens (runs daily through the [cronjob](/cms/cronjob)) |
+
+### Ecommerce
+
+For products with the Ecommerce plugin. The scheduled commands need the [cronjob](/cms/cronjob).
+
+| Command | Description | Runs |
+|---------|-------------|------|
+| `cms:ecommerce:cancel-pending-orders` | Cancel online-payment orders that were never paid. Works only when auto-cancel is on in **Settings** → **Ecommerce** → **Pending Orders** (`--threshold` in minutes) | every 5 minutes |
+| `cms:ecommerce:release-expired-reservations` | Give back the stock and coupon uses held by unpaid online orders (`--minutes`) | every 5 minutes |
+| `cms:check-abandoned-carts` | Send abandoned cart reminders (`--cleanup` removes old carts) | hourly, cleanup daily |
+| `cms:cleanup-expired-carts` | Remove expired saved carts | daily |
+| `cms:abandoned-carts:email` | Send a recovery email for every incomplete order that has an email address | by hand |
+
+::: warning
+`cms:abandoned-carts:email` emails all incomplete orders each time you run it, old ones included. For automatic reminders use the abandoned carts settings instead.
+:::
+
+### Job Board
+
+For Jobcy, JobZilla and JobBox. The scheduled commands need the [cronjob](/cms/cronjob).
+
+| Command | Description | Runs |
+|---------|-------------|------|
+| `cms:jobs:renew` | Renew jobs set to renew automatically | daily |
+| `cms:jobs:check-expired-soon` | Email employers about jobs that expire within 3 days | daily |
+| `cms:job-board:company-visibility-reminders` | Email employers 30 and 7 days before their company is hidden | daily |
+| `cms:job-board:privatize-application-files` | Move CVs and cover letters stored by older versions from the public media folder to private storage (`--dry-run` only lists them). Files also used in a candidate's profile stay public | once, by hand |
+
+### Hotel
+
+For Miranda and Riorelax. The scheduled commands need the [cronjob](/cms/cronjob).
+
+| Command | Description | Runs |
+|---------|-------------|------|
+| `hotel:cancel-abandoned-bookings` | Cancel pending bookings whose online payment can no longer be completed, so the room is free again. Cash and bank transfer bookings are never touched | hourly |
+| `hotel:sync-calendars` | Sync the external calendars of rooms (`--room_id` for one room, `--notify` emails failures) | hourly |
+| `hotel:invoices:mark-paid` | List pending invoices whose booking is already paid. Add `--force` to mark them paid | by hand |

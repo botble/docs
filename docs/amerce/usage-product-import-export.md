@@ -403,20 +403,15 @@ Smartphone X Pro,General Specification,Height:2cm|Width:30cm|Weight:1.5kg
 1. **Split files** - Import in batches of 500-1000 rows
 2. **Increase timeouts** - Adjust `max_execution_time` in php.ini
 3. **Disable emails** - Temporarily disable notification emails
-4. **Use CLI** - Import via command line for better performance
-5. **Schedule imports** - Run during low-traffic periods
+4. **Schedule imports** - Run during low-traffic periods
 
 ### Import Speed Optimization
 
-```bash
-# Increase PHP memory limit
-php -d memory_limit=512M artisan import:products file.csv
+Imports run from the admin panel; there is no Artisan command for them. If a large file fails, raise the PHP limits in `php.ini`, then restart PHP:
 
-# Disable query logging
-DB_LOG_QUERIES=false
-
-# Use queue for large imports
-php artisan queue:work
+```ini
+memory_limit = 512M
+max_execution_time = 300
 ```
 
 ## Troubleshooting

@@ -41,7 +41,7 @@ platform/plugins/kyc/
 │   ├── PanelSections/     # Admin dashboard section for KYC menu
 │   ├── Providers/         # KycServiceProvider, EventServiceProvider
 │   ├── Services/          # Core business logic (dispatchers, file store, etc.)
-│   ├── Supports/          # SubjectRegistry, KycMacroRegistrar
+│   ├── Supports/          # SubjectRegistry, SubjectDefinition
 │   └── Tables/            # DataTable for the admin review queue
 ├── tests/
 │   └── Feature/           # PHPUnit feature tests
@@ -75,27 +75,19 @@ The plugin is **scope-agnostic** — instead of hardcoding "customer" and "vendo
 
 Each entry becomes a `SubjectDefinition` at runtime. The `SubjectRegistry::authenticatedSubject($key, $request)` helper resolves the current subject instance from the auth context.
 
-**Adding a new scope** is as simple as adding a new key to the config — no code changes. See [Extending KYC](./extending.md).
+**Adding a new scope** means adding a new key from your own service provider, plus routes for its guard. See [Extending KYC](./extending.md).
 
 ### Eloquent macros (zero host-plugin edits)
 
-The plugin registers runtime macros on the host models via Botble's `KycMacroRegistrar`:
+When the application has booted, `KycServiceProvider` adds macros to the model of every registered scope whose class exists. Nothing needs to be called by hand.
 
-```php
-// In KycServiceProvider::boot()
-app(KycMacroRegistrar::class)->applyTo(Customer::class, 'customer');
-if (class_exists(Store::class)) {
-    app(KycMacroRegistrar::class)->applyTo(Store::class, 'vendor');
-}
-```
-
-This adds the following methods/relations to `Customer` and `Store` at runtime:
+This adds the following methods to `Customer`, `Store` and the other host models:
 
 - `kycSubmissions()` — `morphMany` relation
-- `kycSubjectState()` — `morphOne` relation
-- `hasApprovedKyc(string $scope): bool`
-- `kycStatus(string $scope): ?KycStatusEnum`
-- `kycStatusBadge(string $scope): HtmlString`
+- `latestKycSubmission(?string $submissionType)` — `morphOne` relation
+- `hasApprovedKyc(?string $submissionType): bool`
+- `isKycLocked(string $submissionType): bool`
+- `kycStatusBadge(?string $submissionType)`
 
 Because they are macros, **neither the Customer nor the Store model files are touched** — you can upgrade `plugins/ecommerce` and `plugins/marketplace` freely.
 

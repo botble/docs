@@ -9,71 +9,92 @@ The plugin is designed to be extended without forking. Here are the three most c
 
 ## Adding a new subject scope
 
-By default the plugin ships `customer` and `vendor`. You can add any number of additional scopes — e.g. `affiliate`, `corporate_buyer`, `driver` — by editing the config.
+The plugin ships scopes for customers, vendors, real estate agents, employers and job seekers. You can add more, e.g. `affiliate` or `driver`, from your own plugin or service provider. The scope needs an Eloquent model whose users sign in through their own auth guard.
 
-### Step 1 — Register the scope
+### Step 1 - Register the scope
 
-Publish the config:
-
-```bash
-php artisan vendor:publish --tag=kyc-config
-```
-
-Then edit `config/kyc.php`:
+Add the definition in the `boot()` method of your service provider:
 
 ```php
-'subjects' => [
-    // ... existing customer + vendor entries
-
-    'affiliate' => [
-        'model'                 => \App\Models\Affiliate::class,
-        'guard'                 => 'affiliate',
-        'label'                 => 'Affiliate Partner',
-        'enabled_setting'       => 'kyc_affiliate_enabled',
-        'listing_gate_setting'  => null,
-        'checkout_gate_setting' => null,
-        'required_documents'    => ['passport', 'national_id', 'tax_certificate'],
-        'dashboard_route'       => 'affiliate.kyc.submission.index',
-        'submit_route'          => 'affiliate.kyc.submission.store',
-        'notification_channel'  => 'mail',
-        'dashboard_link_label'  => 'Verify your affiliate account',
-    ],
-],
-```
-
-### Step 2 — Apply the Kycable macro
-
-The plugin auto-applies macros to `Customer` and `Store`. For a custom model, register the macro yourself in your own service provider:
-
-```php
-use Botble\Kyc\Supports\KycMacroRegistrar;
-
 public function boot(): void
 {
-    app(KycMacroRegistrar::class)->applyTo(
-        \App\Models\Affiliate::class,
-        'affiliate',
-    );
+    config([
+        'plugins.kyc.subjects.affiliate' => [
+            'model'                 => \App\Models\Affiliate::class,
+            'guard'                 => 'affiliate',
+            'label'                 => 'Affiliate Partner',
+            'enabled_setting'       => 'kyc_affiliate_enabled',
+            'listing_gate_setting'  => null,
+            'checkout_gate_setting' => null,
+            'required_documents'    => ['passport', 'national_id', 'tax_certificate'],
+            'notification_channel'  => 'mail',
+            'dashboard_link_label'  => 'Verify your affiliate account',
+            'url_slug'              => 'affiliate',
+        ],
+    ]);
 }
 ```
 
-### Step 3 — Add a setting toggle
+::: warning
+Do not add scopes to a published `kyc.php` config file. The plugin reads `subjects` only from its own config, so scopes in the published copy are ignored.
+:::
 
-Add a new checkbox to the KYC settings form. Either publish and edit `KycSettingForm`, or add a custom form-builder section via Botble's form-builder hooks.
+### Step 2 - Use the KYC methods on your model
 
-### Step 4 — Add the dashboard link
+There is nothing to register. When the application has booted, the plugin adds these methods to the model of every scope:
 
-In your affiliate's dashboard view, add:
+| Method | Returns |
+|---|---|
+| `kycSubmissions()` | all submissions (relation) |
+| `latestKycSubmission(?string $type)` | the latest submission (relation) |
+| `hasApprovedKyc(?string $type)` | `true` with an approved submission that has not expired |
+| `isKycLocked(string $type)` | `true` when the account can no longer submit |
+| `kycStatusBadge(?string $type)` | a status badge for Blade views |
+
+`$type` is the scope key, here `affiliate`. If you prefer explicit code, add the `Botble\Kyc\Traits\Kycable` trait to the model instead.
+
+### Step 3 - Add the routes
+
+The built-in submission routes accept only the scopes shipped with the plugin. Register the same four routes for yours, behind your own guard:
+
+```php
+use Botble\Kyc\Http\Controllers\Customers\SubmissionController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('account')
+    ->middleware(['web', 'auth:affiliate', 'kyc.enabled'])
+    ->name('affiliate.kyc.')
+    ->group(function (): void {
+        Route::get('kyc/{subjectKey}', [SubmissionController::class, 'index'])
+            ->where('subjectKey', 'affiliate')->middleware('throttle:30,1')->name('index');
+        Route::get('kyc/{subjectKey}/locked', [SubmissionController::class, 'locked'])
+            ->where('subjectKey', 'affiliate')->middleware('throttle:30,1')->name('locked');
+        Route::post('kyc/{subjectKey}', [SubmissionController::class, 'store'])
+            ->where('subjectKey', 'affiliate')->middleware('throttle:5,1')->name('store');
+        Route::get('kyc/{subjectKey}/export', [SubmissionController::class, 'export'])
+            ->where('subjectKey', 'affiliate')->middleware('throttle:10,60')->name('export');
+    });
+```
+
+Keep the `account/kyc/{subjectKey}` path: the plugin builds its own links and redirects to that URL.
+
+### Step 4 - Turn the scope on
+
+The scope works only while its `enabled_setting` is on. Add a checkbox for it to a settings page of your plugin, or set it once:
+
+```php
+setting()->set('kyc_affiliate_enabled', true)->save();
+```
+
+### Step 5 - Add the dashboard link
 
 ```blade
 @if (setting('kyc_affiliate_enabled'))
-    <a href="{{ route('kyc.submission.index', ['subjectKey' => 'affiliate']) }}">
-        {{ trans('plugins/kyc::kyc.title') }}
+    <a href="{{ route('affiliate.kyc.index', 'affiliate') }}">
+        {{ trans('plugins/kyc::kyc.name') }}
     </a>
 @endif
 ```
-
-No new routes needed — the plugin's generic `kyc.submission.*` routes handle any registered subject key.
 
 ## Adding new document types
 
@@ -91,15 +112,15 @@ class MyKycDocumentTypeEnum extends BaseEnum
 }
 ```
 
-Then register the new types in `config/kyc.php → subjects → {scope} → required_documents`:
+Then set the document types of the scope in the `boot()` method of your service provider:
 
 ```php
-'required_documents' => [
+config(['plugins.kyc.subjects.customer.required_documents' => [
     'passport',
     'national_id',
     'trade_licence',      // ← new
     'proof_of_address',   // ← new
-],
+]]);
 ```
 
 Because the plugin's validation rule uses `Rule::in(array_keys(KycDocumentTypeEnum::labels()))`, you must also rebind the validator's request class OR add a custom validator via Laravel's container:

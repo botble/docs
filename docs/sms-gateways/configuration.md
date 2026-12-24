@@ -117,17 +117,13 @@ Managing routes requires the `sms-gateways.country-routes.*` permissions — see
 
 ## Environment variables (optional)
 
-You can also set driver credentials via `.env`:
+`.env` can set only the default driver, used until you save the settings page for the first time:
 
 ```bash
-SMS_DRIVERS=twilio,vonage
-SMS_TWILIO_ACCOUNT_SID=ACxxxxx
-SMS_TWILIO_AUTH_TOKEN=your_token
-SMS_VONAGE_API_KEY=your_key
-SMS_VONAGE_API_SECRET=your_secret
+SMSG_DEFAULT_DRIVER=twilio
 ```
 
-Admin settings take precedence over `.env` values.
+Driver credentials cannot be set in `.env`. Enter them in **Admin → SMS Gateways → Settings**; API keys, tokens and secrets are stored encrypted.
 
 ## Next step
 

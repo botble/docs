@@ -43,6 +43,7 @@ export default [
       { text: 'Backup', link: '/wowy/plugin-backup' },
       { text: 'Newsletter', link: '/wowy/usage-newsletter' },
       { text: 'Currencies', link: '/wowy/usage-currencies' },
+      { text: 'Catalog mode', link: '/wowy/usage-catalog-mode' },
       { text: 'Setup social login', link: '/wowy/usage-social-login' },
       { text: 'Location', link: '/wowy/usage-location' },
       { text: 'Invoice template', link: '/wowy/invoice-template' },

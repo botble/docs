@@ -41,6 +41,7 @@ export default [
       { text: 'Setup email', link: '/ninico/usage-email' },
       { text: 'Backup', link: '/ninico/plugin-backup' },
       { text: 'Currencies', link: '/ninico/usage-currencies' },
+      { text: 'Catalog mode', link: '/ninico/usage-catalog-mode' },
       { text: 'Setup social login', link: '/ninico/usage-social-login' },
       { text: 'Location', link: '/ninico/usage-location' },
       { text: 'Invoice template', link: '/ninico/invoice-template' },

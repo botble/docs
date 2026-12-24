@@ -31,6 +31,7 @@ export default [
             { text: 'Translation', link: '/hasa/plugin-translation' },
             { text: 'Multi-language', link: '/hasa/usage-multi-language' },
             { text: 'Currencies', link: '/hasa/usage-currencies' },
+            { text: 'Catalog mode', link: '/hasa/usage-catalog-mode' },
             { text: 'Google Analytics', link: '/hasa/usage-analytics' },
             { text: 'Media - Setup Amazon S3', link: '/hasa/usage-media-s3' },
             { text: 'Media - Setup BunnyCDN', link: '/hasa/usage-media-bunnycdn' },

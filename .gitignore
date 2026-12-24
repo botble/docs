@@ -39,6 +39,7 @@ docs/*/theme-rename.md
 docs/*/invoice-template.md
 docs/*/usage-currencies.md
 docs/*/usage-location.md
+docs/*/usage-catalog-mode.md
 docs/*/images/backup-list.png
 docs/*/images/social-login-settings.png
 
@@ -72,11 +73,13 @@ docs/*/images/social-login-settings.png
 !docs/farmart/invoice-template.md
 !docs/farmart/usage-currencies.md
 !docs/farmart/usage-location.md
+!docs/farmart/usage-catalog-mode.md
 
 # amerce ships its own copies of the ecommerce extras because it is not in
 # `ecommerce_projects` (bin/shell_cmd.sh) — see audit-260517-0726-amerce-docs.md.
 !docs/amerce/invoice-template.md
 !docs/amerce/usage-location.md
+!docs/amerce/usage-catalog-mode.md
 
 # jobbox sets currencies in Job Board, not ecommerce, so it has its own page.
 !docs/jobbox/usage-currencies.md

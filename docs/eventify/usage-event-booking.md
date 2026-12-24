@@ -31,3 +31,35 @@ You can download invoice after you complete the order.
 You can also manage your orders in profile page.
 
 ![](images/orders/user-orders.png)
+
+## Seats held during payment
+
+When a buyer submits the order form, the seats are held while they pay, so two buyers cannot pay for the last seat.
+
+- An unpaid order holds its seats for 60 minutes. Submitting the form again restarts the time.
+- Orders paid by cash or bank transfer hold their seats for as long as the payment is pending. Cancel the order to free them.
+- If an online payment arrives after the hold ended and the event is full, the order is not completed. The reason is shown on the order under **Payment review**, so you can add seats or refund the buyer.
+
+To change the hold time, set it in `.env`, in minutes, then run `php artisan config:clear`:
+
+```ini
+EVENTS_BOOKING_RESERVATION_MINUTES=30
+```
+
+An event without a seat limit is never sold out.
+
+## Coupons
+
+Go to **Admin** → **Events Booking** → **Coupons** and click **Create coupon**.
+
+| Field | Description |
+|---|---|
+| **Coupon code** | Up to 20 characters. Click **Generate code** for a random one |
+| **Type** | Percentage (up to 100) or fixed amount |
+| **Value** | The discount |
+| **Quantity** | How many orders can use the coupon, or tick **Unlimited coupon** |
+| **Expires date** / **Expires time** | When the coupon stops working, or tick **Never expired** |
+
+Buyers click **You have a coupon code?** on the booking page and apply the code. A coupon works for every event.
+
+An order takes one use of the coupon when it is submitted, and keeps it even if it is not paid yet. The use is given back when the order is cancelled, refunded or deleted.

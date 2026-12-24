@@ -37,6 +37,7 @@ export default [
       { text: 'Setup email', link: '/shopwise/usage-email' },
       { text: 'Backup', link: '/shopwise/plugin-backup' },
       { text: 'Currencies', link: '/shopwise/usage-currencies' },
+      { text: 'Catalog mode', link: '/shopwise/usage-catalog-mode' },
       { text: 'Setup social login', link: '/shopwise/usage-social-login' },
       { text: 'Location', link: '/shopwise/usage-location' },
       { text: 'Invoice template', link: '/shopwise/invoice-template' },

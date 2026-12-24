@@ -21,7 +21,6 @@ Additional methods you can override:
 |---|---|---|
 | `getKey(): string` | *required* | Snake-case identifier (e.g. `my_provider`) |
 | `getName(): string` | *required* | Display name for admin UI |
-| `getSettingForm(): FormAbstract` | throws | Return a `FormAbstract` with credential fields |
 | `normalizePhoneNumber(string $phone): string` | identity | Convert to provider-expected format |
 | `parseWebhook(Request $request): ?SmsStatusResult` | `null` | Map inbound delivery receipts |
 | `verifySignature(Request $request, string $raw): bool` | `true` | Validate provider webhook HMAC |
@@ -68,10 +67,10 @@ final readonly class SmsDriverResponse
 
 namespace App\SmsDrivers;
 
-use Botble\Base\Forms\FormAbstract;
 use Botble\SmsGateways\AbstractSmsDriver;
 use Botble\SmsGateways\DTOs\SmsDriverResponse;
 use Botble\SmsGateways\DTOs\SmsMessageRequest;
+use Botble\SmsGateways\Services\SmsCredentialEncryptionService;
 use Illuminate\Support\Facades\Http;
 
 class MyProviderDriver extends AbstractSmsDriver
@@ -86,14 +85,9 @@ class MyProviderDriver extends AbstractSmsDriver
         return 'My Provider';
     }
 
-    public function getSettingForm(): FormAbstract
-    {
-        return app(MyProviderGatewayForm::class);
-    }
-
     protected function performSend(SmsMessageRequest $request): SmsDriverResponse
     {
-        $apiKey = setting('smsg_driver_my_provider_api_key');
+        $apiKey = SmsCredentialEncryptionService::decrypt((string) setting('smsg_driver_my_provider_api_key', ''));
         $senderId = setting('smsg_driver_my_provider_sender_id');
 
         $response = Http::asJson()
@@ -132,42 +126,54 @@ class MyProviderDriver extends AbstractSmsDriver
 The base class's `send()` wraps `performSend()` with try/catch — any `Throwable` you throw is caught, logged as a `failed` delivery row, and converted to an error response. You don't need your own try/catch unless you want custom error mapping.
 :::
 
-## Form class
+## Settings fields
 
-Mirror the built-in drivers by extending `Botble\Base\Forms\FormAbstract`:
+The settings page only shows forms for the built-in drivers and for drivers created in the admin panel. A driver registered in code gets a tab without fields, so add its fields to the settings form yourself, in the same `boot()` method:
 
 ```php
-<?php
-
-namespace App\Forms\Drivers;
-
+use Botble\Base\Forms\FieldOptions\OnOffFieldOption;
 use Botble\Base\Forms\FieldOptions\TextFieldOption;
-use Botble\Base\Forms\FormAbstract;
-use Botble\SmsGateways\Forms\Drivers\Traits\HasDriverFormFields;
+use Botble\Base\Forms\Fields\OnOffCheckboxField;
+use Botble\Base\Forms\Fields\TextField;
+use Botble\SmsGateways\Forms\Settings\SmsGatewaysSettingForm;
+use Botble\SmsGateways\Services\SmsCredentialEncryptionService;
 
-class MyProviderGatewayForm extends FormAbstract
-{
-    use HasDriverFormFields;
-
-    public function setup(): void
-    {
-        $this
-            ->setUrl(route('sms-gateways.drivers.save', 'my_provider'))
-            ->add('smsg_driver_my_provider_api_key', 'text', TextFieldOption::make()
+SmsGatewaysSettingForm::extend(function (SmsGatewaysSettingForm $form): void {
+    $form
+        ->addAfter(
+            'smsg_driver_tabs',
+            'smsg_driver_my_provider_enabled',
+            OnOffCheckboxField::class,
+            OnOffFieldOption::make()
+                ->label(__('Enable My Provider'))
+                ->value((bool) setting('smsg_driver_my_provider_enabled', false))
+        )
+        ->addAfter(
+            'smsg_driver_my_provider_enabled',
+            'smsg_driver_my_provider_api_key',
+            TextField::class,
+            TextFieldOption::make()
                 ->label(__('API Key'))
-                ->value(setting('smsg_driver_my_provider_api_key'))
-                ->required()
-                ->toArray())
-            ->add('smsg_driver_my_provider_sender_id', 'text', TextFieldOption::make()
+                ->value(SmsCredentialEncryptionService::decrypt((string) setting('smsg_driver_my_provider_api_key', '')))
+        )
+        ->addAfter(
+            'smsg_driver_my_provider_api_key',
+            'smsg_driver_my_provider_sender_id',
+            TextField::class,
+            TextFieldOption::make()
                 ->label(__('Sender ID'))
-                ->value(setting('smsg_driver_my_provider_sender_id'))
-                ->toArray());
-
-        $this->addEnabledToggle('my_provider');
-        $this->addSubmitButton();
-    }
-}
+                ->value((string) setting('smsg_driver_my_provider_sender_id', ''))
+        );
+});
 ```
+
+- Name every field `smsg_driver_{key}_{field}`. The page saves all fields with your driver's prefix.
+- `smsg_driver_{key}_enabled` turns the driver on. Without it the driver stays disabled.
+- Fields ending in `_api_key`, `_api_secret`, `_auth_key`, `_auth_token`, `_access_key`, `_secret_key`, `_secret`, `_password` or `_token` are stored encrypted. Read them with `SmsCredentialEncryptionService::decrypt()`.
+
+::: tip No code needed for a simple HTTP API
+If the provider only needs one HTTP request per message, create the driver in the admin panel instead. See **SMS Gateways → Custom Drivers**.
+:::
 
 ## Register via filter hook
 
@@ -192,8 +198,8 @@ The factory receives the Laravel container. Return an instance of your driver ke
 ## Test your driver
 
 1. Rebuild autoload (`composer dump-autoload`) if you added a new namespace.
-2. Visit **Admin → SMS Gateways → Settings** — your driver appears in the driver tabs.
-3. Enter credentials via the form and click **Save**.
+2. Visit **Admin → SMS Gateways → Settings** — your driver appears in the driver tabs, and its fields below them.
+3. Enable the driver, enter the credentials and click **Save**.
 4. Open the **Test SMS** tab, pick your driver, and send a test.
 5. Inspect the result in **Admin → SMS Gateways → Delivery Logs**.
 
@@ -204,7 +210,12 @@ If your provider supports push delivery receipts, override `parseWebhook()` and 
 ```php
 public function parseWebhook(Request $request): ?SmsStatusResult
 {
-    $providerId = $request->input('message_id');
+    $providerId = (string) $request->input('message_id');
+
+    if ($providerId === '') {
+        return null;
+    }
+
     $providerStatus = $request->input('status');
 
     $status = match ($providerStatus) {
@@ -217,21 +228,53 @@ public function parseWebhook(Request $request): ?SmsStatusResult
         providerMessageId: $providerId,
         status: $status,
         errorCode: $request->input('error_code'),
-        errorMessage: $request->input('error_message'),
+        deliveredAt: $status === SmsDeliveryStatusEnum::DELIVERED ? new \DateTimeImmutable() : null,
+        rawWebhook: $request->all(),
     );
 }
 
 public function verifySignature(Request $request, string $rawBody): bool
 {
-    $secret = setting('smsg_driver_my_provider_webhook_secret');
-    $signature = $request->header('X-MyProvider-Signature');
-    $expected = hash_hmac('sha256', $rawBody, $secret);
+    $secret = SmsCredentialEncryptionService::decrypt((string) setting('smsg_driver_my_provider_webhook_secret', ''));
+    $signature = (string) $request->header('X-MyProvider-Signature');
 
-    return hash_equals($expected, $signature);
+    if ($secret === '' || $signature === '') {
+        return false;
+    }
+
+    return hash_equals(hash_hmac('sha256', $rawBody, $secret), $signature);
 }
 ```
 
-Drivers do **not** register their own routes — the shared inbound endpoint `POST /sms-gateways/webhooks/{driver}` dispatches to your `parseWebhook()` automatically, running signature verification first.
+Add a field named `smsg_driver_my_provider_webhook_secret` to the settings form for the secret, in the same way as the API key above.
+
+The plugin has callback routes only for its built-in drivers, so register one for yours. The `smsg.webhook_signature` middleware calls your `verifySignature()` before the request reaches the route:
+
+```php
+use Botble\SmsGateways\Contracts\Factory;
+use Botble\SmsGateways\Models\SmsDeliveryLog;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+Route::post('sms-gateways/webhooks/my-provider', function (Request $request, Factory $sms) {
+    $result = $sms->driver('my_provider')->parseWebhook($request);
+
+    if ($result) {
+        SmsDeliveryLog::query()
+            ->where('driver', 'my_provider')
+            ->where('provider_message_id', $result->providerMessageId)
+            ->first()
+            ?->update([
+                'status' => $result->status,
+                'delivered_at' => $result->deliveredAt,
+            ]);
+    }
+
+    return response('OK');
+})->middleware(['throttle:120,1', 'smsg.webhook_signature:my_provider']);
+```
+
+Do not put the route in the `web` middleware group: providers cannot send a CSRF token, and every callback would fail with status 419.
 
 ## Custom subject registry
 

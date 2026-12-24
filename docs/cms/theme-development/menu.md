@@ -14,15 +14,17 @@ The menu system consists of several key components:
 
 ## Default menu locations
 
-`platform/packages/menu/config/general.php`
+Botble CMS registers one location, `main-menu` (Main Navigation). A theme adds its own in `functions/functions.php`:
 
 ```php
-'locations' => [
-    'header-menu' => 'Header Navigation',
-    'main-menu'   => 'Main Navigation',
-    'footer-menu' => 'Footer Navigation',
-],
+use Botble\Menu\Facades\Menu;
+
+app()->booted(function (): void {
+    Menu::addMenuLocation('footer-menu', __('Footer Navigation'));
+});
 ```
+
+The locations then appear in **Appearance** → **Menus**, under **Display location** of each menu.
 
 ## Render menu by location
 
@@ -75,7 +77,7 @@ Ex: `/platform/themes/your-theme/partials/custom-menu.blade.php`
 </ul>
 ```
 
-Default code to display menu is located in `platform/core/menu/resources/views/partials/default.blade.php`
+Default code to display menu is located in `platform/packages/menu/resources/views/partials/default.blade.php`
 
 And to show menu with custom view, using below code:
 
