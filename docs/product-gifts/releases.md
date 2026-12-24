@@ -24,7 +24,7 @@
 - Improved UI
 - Corrected translations
 
-## Version 1.0.0 (January 2025)
+## Version 1.0.0 (January 2026)
 
 Initial release of Product Gifts plugin.
 

@@ -80,7 +80,7 @@
 - Fixed wholesale page in customer dashboard
 - Fixed wholesale application approve/reject flow in admin panel
 
-## Version 1.0.0 (January 2025)
+## Version 1.0.0 (January 2026)
 
 Initial release.
 

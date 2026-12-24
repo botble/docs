@@ -21,6 +21,7 @@ Additional methods you can override:
 |---|---|---|
 | `getKey(): string` | *required* | Snake-case identifier (e.g. `my_provider`) |
 | `getName(): string` | *required* | Display name for admin UI |
+| `getSettingForm(): FormAbstract` | no form | Show the [settings fields](#settings-fields) of your driver |
 | `normalizePhoneNumber(string $phone): string` | identity | Convert to provider-expected format |
 | `parseWebhook(Request $request): ?SmsStatusResult` | `null` | Map inbound delivery receipts |
 | `verifySignature(Request $request, string $raw): bool` | `true` | Validate provider webhook HMAC |
@@ -128,44 +129,64 @@ The base class's `send()` wraps `performSend()` with try/catch — any `Throwabl
 
 ## Settings fields
 
-The settings page only shows forms for the built-in drivers and for drivers created in the admin panel. A driver registered in code gets a tab without fields, so add its fields to the settings form yourself, in the same `boot()` method:
+Create a form with the fields of your driver:
 
 ```php
+<?php
+
+namespace App\SmsDrivers;
+
 use Botble\Base\Forms\FieldOptions\OnOffFieldOption;
 use Botble\Base\Forms\FieldOptions\TextFieldOption;
 use Botble\Base\Forms\Fields\OnOffCheckboxField;
 use Botble\Base\Forms\Fields\TextField;
-use Botble\SmsGateways\Forms\Settings\SmsGatewaysSettingForm;
+use Botble\Base\Forms\FormAbstract;
 use Botble\SmsGateways\Services\SmsCredentialEncryptionService;
 
-SmsGatewaysSettingForm::extend(function (SmsGatewaysSettingForm $form): void {
-    $form
-        ->addAfter(
-            'smsg_driver_tabs',
-            'smsg_driver_my_provider_enabled',
-            OnOffCheckboxField::class,
-            OnOffFieldOption::make()
-                ->label(__('Enable My Provider'))
-                ->value((bool) setting('smsg_driver_my_provider_enabled', false))
-        )
-        ->addAfter(
-            'smsg_driver_my_provider_enabled',
-            'smsg_driver_my_provider_api_key',
-            TextField::class,
-            TextFieldOption::make()
-                ->label(__('API Key'))
-                ->value(SmsCredentialEncryptionService::decrypt((string) setting('smsg_driver_my_provider_api_key', '')))
-        )
-        ->addAfter(
-            'smsg_driver_my_provider_api_key',
-            'smsg_driver_my_provider_sender_id',
-            TextField::class,
-            TextFieldOption::make()
-                ->label(__('Sender ID'))
-                ->value((string) setting('smsg_driver_my_provider_sender_id', ''))
-        );
-});
+class MyProviderSettingForm extends FormAbstract
+{
+    public function setup(): void
+    {
+        $this
+            ->add(
+                'smsg_driver_my_provider_enabled',
+                OnOffCheckboxField::class,
+                OnOffFieldOption::make()
+                    ->label(__('Enable My Provider'))
+                    ->value((bool) setting('smsg_driver_my_provider_enabled', false))
+            )
+            ->add(
+                'smsg_driver_my_provider_api_key',
+                TextField::class,
+                TextFieldOption::make()
+                    ->label(__('API Key'))
+                    ->value(SmsCredentialEncryptionService::decrypt((string) setting('smsg_driver_my_provider_api_key', '')))
+            )
+            ->add(
+                'smsg_driver_my_provider_sender_id',
+                TextField::class,
+                TextFieldOption::make()
+                    ->label(__('Sender ID'))
+                    ->value((string) setting('smsg_driver_my_provider_sender_id', ''))
+            );
+    }
+}
 ```
+
+Return it from your driver. The settings page shows the fields in the tab of your driver:
+
+```php
+use Botble\Base\Forms\FormAbstract;
+
+public function getSettingForm(): FormAbstract
+{
+    return MyProviderSettingForm::create();
+}
+```
+
+::: warning Version 1.0.36 and older
+These versions ignore `getSettingForm()` for drivers registered in code and show "No settings form registered". Update the plugin to 1.0.37 or later.
+:::
 
 - Name every field `smsg_driver_{key}_{field}`. The page saves all fields with your driver's prefix.
 - `smsg_driver_{key}_enabled` turns the driver on. Without it the driver stays disabled.
@@ -198,7 +219,7 @@ The factory receives the Laravel container. Return an instance of your driver ke
 ## Test your driver
 
 1. Rebuild autoload (`composer dump-autoload`) if you added a new namespace.
-2. Visit **Admin → SMS Gateways → Settings** — your driver appears in the driver tabs, and its fields below them.
+2. Visit **Admin → SMS Gateways → Settings** — your driver appears in the driver tabs, with its fields.
 3. Enable the driver, enter the credentials and click **Save**.
 4. Open the **Test SMS** tab, pick your driver, and send a test.
 5. Inspect the result in **Admin → SMS Gateways → Delivery Logs**.

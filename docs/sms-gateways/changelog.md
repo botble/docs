@@ -7,6 +7,10 @@ description: SMS Gateways release history and version updates.
 
 All notable changes to SMS Gateways are documented here.
 
+## Version 1.0.37 — 2026-12
+
+- Fixed drivers registered in code not showing their settings form (`getSettingForm()`) on the settings page
+
 ## Version 1.0.36 — 2026-10
 
 - Added compatibility with Botble Ecommerce SaaS: the licence is managed once by the platform, stores no longer see licence screens, and scheduled tasks run for each store

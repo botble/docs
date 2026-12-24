@@ -35,8 +35,8 @@ public function boot(): void
 }
 ```
 
-::: warning
-Do not add scopes to a published `kyc.php` config file. The plugin reads `subjects` only from its own config, so scopes in the published copy are ignored.
+::: tip Config file instead of code
+From version 1.0.4 you can also publish the config with `php artisan vendor:publish --tag=kyc-config` and add the scope under `subjects` in `config/plugins/kyc/kyc.php`. Earlier versions ignore scopes in that file.
 :::
 
 ### Step 2 - Use the KYC methods on your model

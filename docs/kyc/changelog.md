@@ -7,6 +7,11 @@ description: Release history of the KYC Verification plugin for Botble CMS.
 
 All notable changes to the KYC Verification plugin. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] — 2026-12-24
+
+### Fixed
+- Values in a published `config/plugins/kyc/kyc.php` are now used for scopes (`subjects`) and storage. They were ignored before. Scopes are merged one by one, so an older published file keeps the scopes added since.
+
 ## [1.0.3] — 2026-09-02
 
 ### Added

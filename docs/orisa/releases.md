@@ -276,7 +276,7 @@
 - Fixed text-scale animation leading whitespace
 - Fixed installer issues
 
-## 1.0.0 (2025-04-07)
+## 1.0.0 (2026-04)
 
 - Initial release
 - 5 homepage demos: Creative Agency, Digital Agency, Marketing Agency, AI & Tech Agency, Personal Creative

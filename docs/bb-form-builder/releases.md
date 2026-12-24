@@ -88,7 +88,7 @@ This page contains the release notes for BB Form Builder, detailing the changes 
 - Add option to store current URL when submitting form from a page
 - Fix dark mode and RTL style
 
-## Version 1.1.0 – January 2026
+## Version 1.1.0 – December 2025
 
 ### New Features
 

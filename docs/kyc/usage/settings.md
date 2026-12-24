@@ -82,6 +82,8 @@ config([
 ]);
 ```
 
+From version 1.0.4 you can set the same values in `config/plugins/kyc/kyc.php` after running `php artisan vendor:publish --tag=kyc-config`.
+
 The storage folder (`storage/app/private/kyc`) and the request limits are fixed.
 
 ::: warning
