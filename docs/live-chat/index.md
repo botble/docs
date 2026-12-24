@@ -12,7 +12,7 @@ A floating Ajax live chat widget for Botble CMS that enables real-time visitor s
 - **Per-agent Notifications** — Each agent configures email, browser, and sound notification preferences
 - **Working Hours** — Auto-switch online/offline status based on configurable schedule and timezone
 - **Browser Notifications** — Desktop notifications with sound alerts for new messages and conversations
-- **Webhooks** — Send event data to external services (Slack, Discord, CRM, n8n, Zapier) with HMAC signing
+- **Webhooks** — Send event data to external services (n8n, Zapier, Make, or your own endpoint) with HMAC signing
 - **Email Notifications** — Notify admins via email when new conversations start
 - **Customizable Widget** — Colors, position, avatar, title, welcome message, and mobile visibility
 - **Visitor Location** — Country flag avatar for each visitor out of the box, plus city names with the free MaxMind GeoLite2 City database. See [Visitor Location](/live-chat/visitor-location)

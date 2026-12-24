@@ -5,7 +5,7 @@ description: Add customer and vendor KYC to a Botble marketplace — Martfury-st
 
 # Marketplace Integration
 
-This guide applies to Botble ecommerce scripts that also run `plugins/marketplace` — for example **Martfury**, **Shopwise**, **Wowy**, **Ninico**, etc. You get customer KYC (buyer identity) **and** vendor KYC (seller business verification) from the same plugin. Each scope has its own setting toggle, document type list, and publish gate.
+This guide applies to Botble ecommerce scripts that also run `plugins/marketplace` — for example **Martfury**, **Shofy**, **Nest**, **Farmart**, etc. You get customer KYC (buyer identity) **and** vendor KYC (seller business verification) from the same plugin. Each scope has its own setting toggle, document type list, and publish gate.
 
 The plugin ships a **plugin-owned standalone UI**. There are no theme views to copy.
 

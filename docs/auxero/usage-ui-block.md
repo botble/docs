@@ -27,7 +27,7 @@ There are many more shortcodes available. The setup is similar for all shortcode
 
 ## Available Shortcodes
 
-Auxero provides **36 shortcodes** organized by category. Each shortcode supports multiple style variants and configurable attributes through the admin panel.
+Auxero provides **34 theme shortcodes** organized by category. Each shortcode supports multiple style variants and configurable attributes through the admin panel.
 
 ### Car Manager Shortcodes
 

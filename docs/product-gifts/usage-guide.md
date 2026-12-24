@@ -100,7 +100,7 @@ Navigate to **Settings > Product Gifts** to customize the display:
 
 | Setting | Description |
 |---------|-------------|
-| **Visual Style** | Choose from Modern, Minimal, Classic, or Elegant styles |
+| **Visual Style** | Choose from Modern, Minimal, Classic, Elegant, or Playful styles |
 | **Display Mode** | Full or Compact display in cart |
 | **Section Title** | Custom title for the gift section |
 | **Primary Color** | Color for selected state and highlights |

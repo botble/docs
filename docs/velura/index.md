@@ -26,7 +26,7 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 
 * Buy One Time & Get Free Updates Forever
 * **Free Theme Installation** – If you face any problem during installation – we will help you and it's FREE
-* Bootstrap 5.x Framework: The most popular HTML, CSS, and JS framework for developing responsive, mobile-first projects
+* Bootstrap 4.6 Framework: The most popular HTML, CSS, and JS framework for developing responsive, mobile-first projects
 * Based on our Botble CMS (using modern Laravel framework) which is used by thousands of customers
 * **9 Different Homepage Variations** to match any spa, beauty, or nail salon brand
 * **Built-in Spa Booking system** – online appointment booking with services, packages, memberships, and staff

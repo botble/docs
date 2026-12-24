@@ -24,7 +24,7 @@ Go to **Preorder > Orders** to manage pre-order orders.
 
 ### Collect payments in two stages
 
-Collect a deposit when the customer pre-orders, then charge the remaining balance when the product ships. Supports COD, bank transfer, Stripe, and PayPal.
+Collect a deposit when the customer pre-orders, then charge the remaining balance when the product ships. Deposits paid at checkout use your active payment methods. The remaining balance is paid by COD or bank transfer.
 
 [Learn about payment workflow &rarr;](/ecommerce-preorder/usage/preorder-orders#two-stage-payment)
 

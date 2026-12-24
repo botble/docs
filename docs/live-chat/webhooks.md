@@ -12,7 +12,7 @@ Send real-time notifications to external services when chat events occur. Manage
 
 | Field | Description |
 |-------|-------------|
-| Name | Label for this webhook (e.g., "Slack Notifications") |
+| Name | Label for this webhook (e.g., "n8n Notifications") |
 | URL | HTTPS endpoint that receives POST requests |
 | Secret | Optional HMAC-SHA256 signing key |
 | Events | Which events trigger this webhook |
@@ -134,8 +134,8 @@ Use the **Test** action from the webhooks list to send a test payload to your en
 
 | Service | How to Connect |
 |---------|---------------|
-| **Slack** | Create an [Incoming Webhook](https://api.slack.com/messaging/webhooks) and use the URL |
-| **Discord** | Create a [Webhook](https://support.discord.com/hc/en-us/articles/228383668) in channel settings |
+| **Slack** | Not direct: Slack incoming webhooks do not accept this payload. Send the event to n8n, Zapier or Make and post to Slack from there |
+| **Discord** | Not direct: Discord webhooks do not accept this payload. Send the event to n8n, Zapier or Make and post to Discord from there |
 | **n8n** | Use a [Webhook Node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/) as trigger |
 | **Zapier** | Use [Webhooks by Zapier](https://zapier.com/apps/webhook/integrations) as trigger |
 | **Make** | Use the [Webhooks Module](https://www.make.com/en/help/tools/webhooks) |

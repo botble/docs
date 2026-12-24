@@ -29,13 +29,9 @@ Each customer has:
    - Client ID (auto-generated if empty)
 4. Click **Save**
 
-### Via Self-Registration
+### Via Social Login
 
-If enabled, customers can register at `/customer/register`:
-
-1. Customer fills registration form
-2. Email verification sent (if enabled)
-3. Account activated after confirmation
+There is no public registration form. If social login is enabled, a customer who signs in with a social account for the first time gets a portal account automatically.
 
 ### Via Import
 
@@ -174,7 +170,7 @@ For products sold on Envato marketplace, Envato social login is highly recommend
 - Streamlined license management
 
 ::: tip
-If a customer hasn't registered yet, they can sign in using a social account to automatically create their portal account.
+If a customer doesn't have an account yet, they can sign in using a social account to automatically create their portal account.
 :::
 
 ### Password Reset
@@ -241,7 +237,7 @@ View customers ranked by:
 
 ### By Client ID
 
-When customer registers or is created:
+When a customer is created:
 1. Note their `client_id`
 2. Use this value in license `customer_id` field
 3. Licenses appear in customer's portal
@@ -257,7 +253,6 @@ Alternatively, match by email:
 
 Customers receive emails for:
 
-- Account registration confirmation
 - Password reset requests
 - License expiration warnings (if enabled)
 - License delivery (manual send)

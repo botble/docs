@@ -26,7 +26,7 @@ If you're on a budget, start with Google Play ($25 one-time). Apple requires a y
 
 | Software | Version | Download |
 |----------|---------|----------|
-| **Node.js** | 18 or higher | [nodejs.org](https://nodejs.org) |
+| **Node.js** | 20.19 or higher | [nodejs.org](https://nodejs.org) |
 | **npm** | Comes with Node.js | — |
 | **Git** | Latest | [git-scm.com](https://git-scm.com) |
 | **Code editor** | Any (VS Code recommended) | [code.visualstudio.com](https://code.visualstudio.com) |

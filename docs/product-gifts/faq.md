@@ -56,7 +56,7 @@ Gifts appear in multiple locations:
 ### Can I customize the appearance?
 
 Yes! The settings page offers:
-- Multiple visual styles (Modern, Minimal, Classic, Elegant)
+- Multiple visual styles (Modern, Minimal, Classic, Elegant, Playful)
 - Custom primary colors
 - Emoji icon selection
 - Toggle product images

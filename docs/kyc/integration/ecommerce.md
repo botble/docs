@@ -5,7 +5,7 @@ description: Add KYC verification to a vanilla Botble ecommerce store — Shofy-
 
 # Ecommerce Integration (Customer KYC)
 
-This guide applies to any Botble ecommerce script that uses `plugins/ecommerce` **without** `plugins/marketplace` — for example **Shofy**, **Nest**, **Farmart**, **Isak**, **Qore**, etc.
+This guide applies to any Botble ecommerce script that uses `plugins/ecommerce` **without** `plugins/marketplace` — for example **Shofy**, **Nest**, **Farmart**, **Ninico**, **Qore**, etc.
 
 The plugin ships a **plugin-owned standalone UI**. There are no theme views to copy and no layout to override. Integration is **one link** on your theme's customer dashboard plus an optional middleware on checkout.
 

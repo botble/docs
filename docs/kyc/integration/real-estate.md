@@ -1,11 +1,11 @@
 ---
 title: Real Estate Integration (Agent KYC)
-description: Add agent identity verification to any Botble real-estate theme — Homzen, Hasa, or Flex-Home.
+description: Add agent identity verification to any Botble real-estate theme — Homzen or Flex-Home.
 ---
 
 # Real Estate Integration (Agent KYC)
 
-This guide applies to any Botble real-estate theme that ships on `plugins/real-estate` — for example **Homzen**, **Hasa**, and **Flex-Home**. Agents log in with the `account` guard and publish property listings through their own dashboard. The KYC plugin adds a self-service identity verification flow for those agents and lets you optionally gate property publishing on approval.
+This guide applies to any Botble real-estate theme that ships on `plugins/real-estate` — for example **Homzen** and **Flex-Home**. Agents log in with the `account` guard and publish property listings through their own dashboard. The KYC plugin adds a self-service identity verification flow for those agents and lets you optionally gate property publishing on approval.
 
 The plugin ships a **plugin-owned standalone UI**. You add one dashboard link to your theme. No views to copy. No host-plugin edits.
 

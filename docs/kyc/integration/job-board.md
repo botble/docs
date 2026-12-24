@@ -156,4 +156,4 @@ Both scopes share the same Account model. The candidate scope's `type_filter` re
 ## Next step
 
 - [Checkout & Listing Gates](./gates.md) — full middleware reference
-- [Car Rental / Listing](./car-rental.md) — Auxero / Carento integration
+- [Car Rental / Listing](./car-rental.md) — how this plugin runs next to the car-manager KYC

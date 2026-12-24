@@ -100,7 +100,7 @@ Yes. The API uses **scoped API keys** with fine-grained permissions, AES-128/256
 
 ### Do my customers get a self-service portal?
 
-Yes. Customers can register, log in (including via Envato OAuth), view their licenses, manage activations (add/remove domains), update their profile, and reset their password — all from a built-in customer portal. See [Customers](/license-manager/customers) for details.
+Yes. Customers can log in (including via Envato OAuth), view their licenses, manage activations (add/remove domains), update their profile, and reset their password — all from a built-in customer portal. See [Customers](/license-manager/customers) for details.
 
 ## Updates & Distribution
 

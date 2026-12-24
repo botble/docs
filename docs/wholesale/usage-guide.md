@@ -99,7 +99,7 @@ When multiple groups is enabled, customers can belong to several groups:
 
 ## Pricing Rules
 
-Pricing rules create quantity-based tiered discounts for specific products.
+Pricing rules create quantity-based tiered discounts for a product, a category, or the whole store.
 
 ### Creating Pricing Rules
 

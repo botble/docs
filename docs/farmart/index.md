@@ -22,9 +22,9 @@ Homepage: [https://farmart.botble.com](https://farmart.botble.com)
 
 Admin Area: [https://farmart.botble.com/admin](https://farmart.botble.com/admin)
 
-Username: `botble`
+Username: `admin`
 
-Password: `159357`
+Password: `12345678`
 
 ## Features
 

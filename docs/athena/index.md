@@ -29,7 +29,7 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
   mobile-first projects on the web.
 * Based on our Botble CMS (using modern Laravel framework) which is used by thousands of customers.
 * Full Blog features.
-* 10 different homepages to give you the best selections in customization.
+* 3 different homepages to give you the best selections in customization.
 * Touch Friendly: Easy browsing on touch devices.
 * 100% Fully Responsive: Whatever you are using the device your site will run as it should be.
 * Powerful admin panel, all things can be changed from the admin panel, no hardcode.

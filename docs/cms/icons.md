@@ -4,7 +4,7 @@
 
 ## Introduction
 
-Botble CMS uses [Tabler Icons](https://tabler.io/icons) as its primary icon system. Tabler Icons is a free and open-source SVG icon library with over 4,200 pixel-perfect icons. The icons are implemented as SVG files, which provides several advantages:
+Botble CMS uses [Tabler Icons](https://tabler.io/icons) as its primary icon system. Tabler Icons is a free and open-source SVG icon library with over 6,000 pixel-perfect icons. The icons are implemented as SVG files, which provides several advantages:
 
 - Scalable without loss of quality
 - Customizable with CSS (color, size, etc.)

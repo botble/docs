@@ -27,7 +27,7 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 * Buy One Time & Get Free Updates Forever
 * **Free Theme Installation** - If you will face any problem during installation - we will help you and It's FREE
 * **Visual Page Builder**: Drag-and-drop shortcode builder for easy page creation.
-* **One Click Demo Import**: Import sample data with a single click.
+* **Demo Content Included**: The web installer loads the sample data for you.
 * Bootstrap 5.x Framework: Bootstrap is the most popular HTML, CSS, and JS framework for developing responsive,
   mobile-first projects on the web.
 * Based on our Botble CMS (using modern Laravel framework) which is used by thousands of customers.

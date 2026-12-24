@@ -30,7 +30,7 @@ Product Gifts is a powerful plugin for Botble CMS that allows you to offer free 
 
 4. **Beautiful Cart Integration**
    - Gifts appear automatically when customers qualify
-   - Multiple display styles (Modern, Minimal, Classic, Elegant)
+   - Multiple display styles (Modern, Minimal, Classic, Elegant, Playful)
    - Customizable colors and icons
    - Show/hide product images and original prices
 

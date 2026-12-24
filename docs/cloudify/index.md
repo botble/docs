@@ -14,8 +14,8 @@ Password: `12345678`
 - **High Performance** – Cloudify is lightweight and has lighting fast performance and page load time out of the box.
 - **Translations** – Cloudify is fully translation ready and can be easily translated to any language from admin area.
 - **Responsive** – Cloudify is fully responsive and will work on desktop, mobile, tablet and other devices.
-- **Dark Mode** – Cloudify comes with pre-built light and dark themes. You can fully customize them or add new themes via appearance editor.
-- **File Previews** – Preview multiple file types including audio, video, text, pdf, zip and images right in the browser without the need to download the file.
+- **Dark Mode** – Cloudify comes with pre-built light and dark themes. You can set your own colors, fonts and custom CSS.
+- **File Previews** – Preview images, video, PDF and Office documents right in the browser without the need to download the file.
 - **Amazon S3, DigitalOcean Spaces, Wasabi, BunnyCDN, Cloudflare R2** – Easily store user upload files on many different cloud services and providers.
 - **Documentation** – Cloudify comes with in depth documentation that explains everything from installation to all the features.
 - **Permissions and Roles** – Use fully featured permission and role system to allow (or disallow) users to perform specific action across the site.

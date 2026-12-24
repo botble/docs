@@ -78,7 +78,6 @@ Toggle key SnapCart features on or off.
 | Enable Buy Now Button | On | Show "Buy Now" button on product pages |
 | Enable Sticky Footer Cart | On | Sticky cart bar at bottom of product pages |
 | Enable Floating Contact Buttons | On | Floating Zalo/Phone/Messenger buttons |
-| Enable Delivery Time Picker | On | Delivery date/time selection at checkout |
 | Enable Product Reviews | On | Customer reviews on product pages |
 | Enable Social Proof Badges | On | Trust badges on product pages |
 | Enable Sticky Header | Off | Fixed header with site title + search bar appears on scroll |
@@ -93,16 +92,3 @@ Configure ecommerce-specific display options.
 | Checkout Primary Color | `#ce4002` | Customize checkout button color separately |
 | Checkout Page SEO Title | — | Custom page title for checkout |
 | Checkout Page SEO Description | — | Custom meta description for checkout |
-
-## Delivery
-
-Configure delivery time settings for the [Delivery Time Picker](./usage-delivery-time-picker.md).
-
-| Option | Default | Description |
-|---|---|---|
-| Delivery Start Hour | `13` | Start of delivery window (24h format) |
-| Delivery End Hour | `20` | End of delivery window (24h format) |
-| Normal Delivery Fee | `31000` | Standard delivery fee |
-| Peak Hour Delivery Fee | `34000` | Fee during peak hours |
-| Peak Hours | `14,15,18,19` | Comma-separated peak hour numbers |
-| Free Shipping Threshold | `500000` | Minimum order for free shipping |

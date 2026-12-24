@@ -16,16 +16,16 @@ Before installing the **KYC Verification** plugin, make sure your environment me
 | `plugins/marketplace` | Active — required for **vendor KYC** (optional) |
 | `plugins/real-estate` | Active — required for **real-estate agent KYC** (optional) |
 | `plugins/job-board` | Active — required for **employer company / candidate KYC** (optional) |
-| `plugins/car-manager` | Active — required for **car dealer / vendor KYC** on Auxero, Carento (optional) |
 
 At least **one** of the host plugins above must be active. Scopes stay disabled for host plugins that are not detected at boot, so you only see the settings and subject types relevant to your site.
 
 The plugin works with any Botble script:
 
-- **E-commerce** — Shofy, MartFury, Ninico, Nest, Farmart, Wowy, Isak, Qore
-- **Real estate** — Homzen, Hasa, Flex-Home
+- **E-commerce** — Shofy, MartFury, Ninico, Nest, Farmart, Wowy, Qore
+- **Real estate** — Homzen, Flex-Home
 - **Job board** — Jobcy, Jobzilla
-- **Car rental / listing** — Auxero, Carento — see [Car Rental / Listing](./integration/car-rental.md)
+
+Car rental / listing scripts (Auxero, Carento) use the KYC built into `plugins/car-manager` instead. See [Car Rental / Listing](./integration/car-rental.md)
 
 ## Server
 

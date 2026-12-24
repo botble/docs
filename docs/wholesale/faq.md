@@ -15,7 +15,7 @@ The minimum setup is:
 
 No. When you create a customer group with a 20% discount, that discount applies to **all products** automatically for customers in that group.
 
-Pricing rules (quantity-based tiers) are optional and only needed if you want different prices at different quantities for specific products.
+Pricing rules (quantity-based tiers) are optional and only needed if you want different prices at different quantities. A rule can cover one product, a category, or the whole store.
 
 ### Is the plugin compatible with my theme?
 
@@ -48,7 +48,7 @@ Priority orders groups (lower number first). It does not change which discount a
 ### What's the difference between group discounts and pricing rules?
 
 - **Group discounts** apply the same percentage/amount to ALL products for everyone in the group.
-- **Pricing rules** are product-specific and quantity-based - different discounts for different quantities of a specific product.
+- **Pricing rules** are quantity-based - different discounts for different quantities. Each rule covers one product, a category, or the whole store.
 
 Both can work together. The system gives the customer the best price.
 

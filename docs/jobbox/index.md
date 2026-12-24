@@ -32,9 +32,9 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 
 ## Demo
 
-Homepage: [jobbox.archielite.com](https://jobbox.botble.com)
+Homepage: [jobbox.botble.com](https://jobbox.botble.com)
 
-Admin Area: [jobbox.archielite.com/admin](https://jobbox.botble.com/admin)
+Admin Area: [jobbox.botble.com/admin](https://jobbox.botble.com/admin)
 
 Admin username: `admin`
 

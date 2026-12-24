@@ -1,11 +1,11 @@
 ---
 title: KYC Verification for Botble
-description: Identity verification plugin for Botble CMS — works across e-commerce, real estate, job board, and car rental/listing scripts. Customer ID checks, vendor business verification, agent & employer verification, admin review queue, signed-URL file storage, GDPR export, and HMAC webhooks.
+description: Identity verification plugin for Botble CMS — works across e-commerce, marketplace, real estate, and job board scripts. Customer ID checks, vendor business verification, agent & employer verification, admin review queue, signed-URL file storage, GDPR export, and HMAC webhooks.
 ---
 
 # KYC Verification
 
-Professional identity verification for any Botble script — e-commerce, real estate, job board, and car rental/listing.
+Professional identity verification for any Botble script — e-commerce, marketplace, real estate, and job board.
 
 The **KYC Verification** plugin lets customers upload identity documents and vendors upload business documents, then gives administrators a dedicated queue to review, approve, or reject them. Approved submissions can optionally unlock gated actions such as **checkout** (customer KYC) or **product listing** (vendor KYC).
 
@@ -31,10 +31,10 @@ The **KYC Verification** plugin lets customers upload identity documents and ven
 | You run… | You get… |
 |---|---|
 | **Vanilla ecommerce** (Shofy, Nest, Farmart…) | Customer identity verification gate on checkout |
-| **Marketplace** (Martfury, Shopwise…) | Customer + vendor verification, with listing gate for sellers |
-| **Real estate** (Homzen, Hasa, Flex-Home) | Agent identity verification gate on property publishing |
+| **Marketplace** (Martfury, Shofy…) | Customer + vendor verification, with listing gate for sellers |
+| **Real estate** (Homzen, Flex-Home) | Agent identity verification gate on property publishing |
 | **Job board** (Jobcy, Jobzilla) | Employer company business verification + optional candidate identity checks |
-| **Car dealer / rental** (Auxero, Carento) | Renter, buyer, and dealer identity verification — integrates with `plugins/car-manager`. See [Car Rental / Listing](./integration/car-rental.md). |
+| **Car dealer / rental** (Auxero, Carento) | Not managed by this plugin: `plugins/car-manager` ships its own KYC for vehicle vendors, and both can run side by side. See [Car Rental / Listing](./integration/car-rental.md). |
 | **Regulated vertical** (finance, crypto, age-restricted goods) | Full audit trail, HMAC webhooks for downstream compliance systems |
 
 ## How it works

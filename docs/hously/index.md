@@ -25,7 +25,7 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 - Page, blog, menu, contact, real estate.. modules are provided with the use of components to avoid boilerplate code.
 - RSS feeds for [posts](https://hously.botble.com/feed/posts) and properties [properties](https://hously.botble.com/feed/properties)
 - Agency panel with credit system to post their properties.
-- **Support payment methods**: PayPal, Stripe, Razorpay, and Paystack to buy credits.
+- **Support payment methods**: PayPal, Stripe, Razorpay, Paystack, and SSLCommerz to buy credits.
 - Powerful media system, also support Amazon S3, DigitalOcean Spaces
 - **SEO & sitemap support**: access sitemap.xml to see more.
 - RESTful API using Laravel Sanctum.
@@ -40,9 +40,9 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 
 ## Demo
 
-Homepage: [hously.archielite.com](https://hously.botble.com)
+Homepage: [hously.botble.com](https://hously.botble.com)
 
-Admin Area: [hously.archielite.com/admin](https://hously.botble.com/admin)
+Admin Area: [hously.botble.com/admin](https://hously.botble.com/admin)
 
 Admin username: `admin`
 

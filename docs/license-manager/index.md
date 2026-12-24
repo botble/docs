@@ -74,7 +74,7 @@ Set up your own License Manager server:
 
 ## Features
 
-- **License Types** - Perpetual, subscription, and trial licenses
+- **License Types** - Your own type labels, such as Regular, Extended or Trial
 - **Multi-Activation** - Allow licenses on multiple domains/IPs
 - **Domain & IP Validation** - Secure activation verification
 - **Update Delivery** - Serve software updates to licensed users

@@ -53,7 +53,6 @@ export default [
             { text: 'Setup cronjob', link: '/snapcart/cronjob' },
             { text: 'Newsletter', link: '/snapcart/usage-newsletter' },
             { text: 'Floating Contact', link: '/snapcart/usage-floating-contact' },
-            { text: 'Delivery Time Picker', link: '/snapcart/usage-delivery-time-picker' },
             { text: 'Shipping by Location', link: '/snapcart/usage-shipping-by-location' },
             { text: 'Shippo Integration', link: '/snapcart/usage-shippo' },
             { text: 'Add to Cart via URL', link: '/snapcart/usage-add-to-cart-url' },

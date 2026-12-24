@@ -75,7 +75,7 @@ For detailed installation instructions, please refer to the [Installation Guide]
 - **Fully Responsive**: Compatible with all screen resolutions for a seamless experience across devices.
 - **Powerful Permission System**: Comprehensive user, team, and role management with granular permissions.
 - **Modular Design**: Core modules like Page, Blog, Menu, and Contact use components to avoid boilerplate code.
-- **Rich UI Components**: Integrated with Tabler Icons (4,200+ SVG icons) and numerous UI components to enhance development speed.
+- **Rich UI Components**: Integrated with Tabler Icons (6,000+ SVG icons) and numerous UI components to enhance development speed.
 - **Customizable Admin Interface**: Admin template with multiple color schemes to match your brand.
 - **Insightful Dashboard**: Integration with Google Analytics, recent content overview, and error logs monitoring.
 - **Developer Tools**: Built-in CRUD and theme generators to accelerate development.

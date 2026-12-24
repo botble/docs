@@ -58,7 +58,7 @@ Export functionality depends on your Botble CMS version and any additional expor
 
 ### Can I customize the notification email template?
 
-Yes. Go to **Settings > Email** and find the **Customer back-in-stock notification** template. You can edit the subject line, body content, and HTML layout. The available variables are: <code v-pre>{{ customer_name }}</code>, <code v-pre>{{ product_name }}</code>, <code v-pre>{{ product_url }}</code>, <code v-pre>{{ product_image }}</code>, and <code v-pre>{{ unsubscribe_url }}</code>.
+Yes. Go to **Settings > Email** and find the **Customer back-in-stock notification** template. You can edit the subject line, body content, and HTML layout. The available variables are: <code v-pre>{{ product_name }}</code>, <code v-pre>{{ product_url }}</code>, <code v-pre>{{ product_image }}</code>, <code v-pre>{{ product_price }}</code>, <code v-pre>{{ unsubscribe_url }}</code>, and <code v-pre>{{ site_title }}</code>.
 
 ### Do customers receive a confirmation email when they subscribe?
 

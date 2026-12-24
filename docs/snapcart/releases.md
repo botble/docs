@@ -299,7 +299,7 @@
 - Floating contact buttons (Zalo, Phone, Messenger)
 - AJAX cart with modal popup
 - Sticky footer cart bar
-- One-page checkout with delivery time picker
+- One-page checkout
 - Product reviews and social proof badges
 - 8 homepage shortcodes (hero carousel, featured products, categories, flash sale, reviews, brands, blog posts)
 - Multiple payment gateway support (PayPal, Stripe, Paystack, Razorpay, Mollie, SSLCommerz)

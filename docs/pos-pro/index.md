@@ -112,7 +112,7 @@ POS Pro is a comprehensive Point of Sale system designed for e-commerce stores b
     - Automatic charge ID generation
 
 15. **Multi-language Support**
-    - Available in 16+ languages
+    - Available in 40+ languages
     - Easy to add new translations
     - In-app language switcher
 

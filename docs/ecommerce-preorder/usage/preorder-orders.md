@@ -89,8 +89,8 @@ For deposit-based preorders, payment happens in two stages:
 
 1. Customer places preorder → status is **Requested**
 2. You review and **Accept** the preorder
-3. Customer sees the deposit payment option in their dashboard and pays (via COD, bank transfer, Stripe, or PayPal)
-4. On successful payment, status automatically moves to **Prepayment Confirmed**
+3. Customer sees the deposit payment option in their dashboard and pays (via COD or bank transfer)
+4. Once staff mark the payment as completed, status automatically moves to **Prepayment Confirmed**
 
 ::: tip
 The customer can pay the deposit as soon as the order is **Accepted**. The admin can also manually advance to **Prepayment Requested** to prompt the customer, but payment is available from the Accepted stage.
@@ -99,7 +99,7 @@ The customer can pay the deposit as soon as the order is **Accepted**. The admin
 ### Stage 2: Final Payment (Balance)
 
 1. Once the deposit is confirmed (**Prepayment Confirmed**), the customer can pay the remaining balance from their dashboard
-2. On successful payment, status moves to **Final Pre-Order**
+2. Once staff mark the payment as completed, status moves to **Final Pre-Order**
 3. You ship the product → set status to **In Shipping**
 4. Product delivered → set status to **Delivered**
 

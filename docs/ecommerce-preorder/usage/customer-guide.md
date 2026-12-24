@@ -85,7 +85,7 @@ Click a preorder to see the full details. The page shows a 3-step accordion view
 
 **Step 1: Prepayment**
 
-Once the store accepts your preorder, this section becomes active. Click to pay your deposit via the available payment methods (COD, bank transfer, Stripe, PayPal — depends on the store's setup).
+Once the store accepts your preorder, this section becomes active. Click to pay your deposit via the available payment methods (COD or bank transfer, depending on the store's setup).
 
 **Step 2: Final Pre-Order**
 

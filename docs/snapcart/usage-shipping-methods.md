@@ -31,7 +31,3 @@ Configure different shipping rates based on customer location. See [Shipping by 
 ### Shippo Integration
 
 Integrate with Shippo for real-time carrier rates and label printing. See [Shippo Integration](./usage-shippo.md) for setup instructions.
-
-::: tip
-SnapCart's delivery time picker works alongside shipping methods. Configure both for a complete delivery experience.
-:::

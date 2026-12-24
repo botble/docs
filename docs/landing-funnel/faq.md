@@ -37,7 +37,7 @@ No. Landing Funnel depends on Botble Ecommerce for cart, product model, checkout
 
 **Multi-currency:** yes — the plugin uses the standard `format_price()` helper, which respects the active currency. Funnels show prices in whatever currency the visitor's locale resolves to.
 
-**Multi-language:** yes — translations ship for English, Vietnamese, Simplified Chinese, French. Add more by dropping a `landing-funnel.php` file under `resources/lang/{locale}/` in the plugin directory.
+**Multi-language:** yes — translations ship for 43 languages, including English, Vietnamese, Chinese and French. Add more by dropping a `landing-funnel.php` file under `resources/lang/{locale}/` in the plugin directory.
 
 ## Does the plugin support variations?
 
@@ -47,7 +47,9 @@ For single-variation products, the other 3 templates use the default variation a
 
 ## Can I A/B test funnels?
 
-Yes. Two common patterns:
+Yes. A/B testing is built in: turn it on for a funnel and add your variants. Each visitor keeps the same variant for 30 days (cookie), and the insights dashboard shows results per variant.
+
+Two other ways to compare:
 
 1. **Duplicate funnels** — admin offers a one-click "Duplicate" action. Create two copies with different slugs (`hero-v1`, `hero-v2`) + different styles or content, then route ad traffic separately. Compare via the Reports page.
 2. **UTM tagging** — use the same funnel slug but tag your ads with different `utm_content` values. The funnel captures UTM into the visit log and onto the webhook payload, so your CRM can attribute conversions per creative.
@@ -69,7 +71,7 @@ Total funnel page: ~70–100 KB on first load depending on which pixels are conf
 
 ## Does the plugin support webhooks for cart abandonment?
 
-Not currently. Only `funnel.conversion` events fire on completed orders. To add cart abandonment, hook into Botble's existing cart events from a separate plugin.
+There is no separate cart abandonment event. Two events are sent: `funnel.lead` when a lead is captured, and `funnel.conversion` when an order is completed. A lead with no matching conversion is a visitor who did not finish. For full cart abandonment, hook into Botble's existing cart events from a separate plugin.
 
 ## Can I customize the templates?
 

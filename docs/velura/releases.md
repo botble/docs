@@ -141,7 +141,7 @@ We're excited to announce the first release of Velura - Spa, Beauty & Nail Salon
 - **Appointment Booking** with a modern split-layout reservation form
 
 #### Design & Functionality
-- Built on Bootstrap 5.x framework
+- Built on Bootstrap 4.6 framework
 - 100% responsive design
 - Touch-friendly interface
 - Elegant typography (Jost body + Rufina headings)

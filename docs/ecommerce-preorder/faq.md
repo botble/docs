@@ -58,7 +58,7 @@ Preorder orders use the format `YYYYMMDD-XXXXXXXX` (e.g., `20260324-A1B2C3D4`). 
 
 ### What payment methods are supported?
 
-The plugin supports COD, bank transfer, Stripe, and PayPal for preorder payments. Additional payment methods can be integrated via filters.
+Deposits paid at checkout use the payment methods active in your store. Payments made from the customer dashboard (deposit or remaining balance) support COD and bank transfer only, and staff confirm them.
 
 ### Can I use preorder with the Wholesale plugin?
 

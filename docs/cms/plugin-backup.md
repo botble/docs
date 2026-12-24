@@ -8,7 +8,7 @@ Key features of the Backup plugin include:
 
 - Backup of database (MySQL and PostgreSQL supported)
 - Backup of uploaded files (media library)
-- Scheduled automatic backups
+- Scheduled backups through a cron job
 - Easy restoration process
 - Command-line interface for automation
 - User-friendly admin interface

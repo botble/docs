@@ -42,7 +42,7 @@ If the preorder badge doesn't appear on product cards or the product detail page
 
 ## Payment Not Linking to Preorder Order
 
-1. **Check payment gateway callbacks:** Verify your payment gateway (Stripe, PayPal) callback URLs are configured correctly.
+1. **Confirm the payment:** Payments from the customer dashboard use COD or bank transfer and stay pending until staff mark them as completed. For deposits paid at checkout with an online gateway, verify the gateway callback URLs.
 
 2. **Check payment records:** Go to **Ecommerce > Payments** and verify the payment completed successfully.
 

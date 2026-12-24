@@ -31,7 +31,7 @@ Support covers questions and bug fixes. For custom features, theme changes, serv
 * Full eCommerce features.
 * Support many payment methods: PayPal, Stripe, Paystack, Razorpay, Mollie, SSLCommerz...
 * Mobile-first design with bottom navigation and sticky cart.
-* One-page checkout with delivery time picker.
+* One-page checkout with shipping and payment on a single page.
 * Floating contact buttons (Zalo, Phone, Messenger).
 * AJAX cart with modal popup — no page reloads.
 * Flash sales with countdown timer and configurable slides-per-view.
