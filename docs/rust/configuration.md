@@ -55,8 +55,11 @@ stays `mysql` in both cases.
 
 ## Mail
 
-Set the mailer in **Settings › Email**, as in Botble PHP. `MAIL_MAILER=log` (the default) writes
-emails to the log and sends nothing. `CMS_ENABLE_EMAIL_CONFIGURATION_FROM_ADMIN_PANEL=false`
+Set the mailer in **Settings › Email**, as in Botble PHP. Until one is saved there, the site sends
+through the server's `sendmail`. For a test site choose **Log**: emails go to the log and nothing is
+sent.
+
+`MAIL_MAILER` counts only with `CMS_ENABLE_EMAIL_CONFIGURATION_FROM_ADMIN_PANEL=false`, which also
 hides the mailer form.
 
 ## Media

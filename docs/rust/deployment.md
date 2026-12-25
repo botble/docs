@@ -35,7 +35,6 @@ RestartSec=2
 KillMode=mixed
 TimeoutStopSec=20
 LimitNOFILE=65535
-NoNewPrivileges=true
 PrivateTmp=true
 
 [Install]
@@ -48,6 +47,14 @@ systemctl daemon-reload
 systemctl enable --now example.com
 journalctl -u example.com -f        # the program's log
 ```
+
+::: warning Emails not going out?
+An earlier version of this page had `NoNewPrivileges=true` in the service file. Postfix then refuses
+mail sent through the server's `sendmail` (`postdrop: ... Permission denied` in the log), and that is
+the mailer until you choose another one. Remove the line, then run `systemctl daemon-reload` and
+`systemctl restart example.com`; do the same for the scheduler and queue services. With SMTP or an
+email service in **Settings › Email** the line does no harm.
+:::
 
 ## The scheduler
 
