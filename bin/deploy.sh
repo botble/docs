@@ -14,8 +14,8 @@
 #        bin/deploy.sh --no-build upload the existing docs/.vitepress/dist as is
 #        bin/deploy.sh --rollback point public at the previous release
 #
-# SSH: the password in the macOS keychain item "botble-vps-ssh" (through sshpass) when it exists,
-# otherwise your key. All steps share one login: the server's firewall (CSF) counts every refused
+# SSH: the key ~/.ssh/botble_vps_m6_ed25519 when it exists, then the password in the macOS keychain
+# item "botble-vps-ssh" (through sshpass), otherwise your key. All steps share one login: the server's firewall (CSF) counts every refused
 # key as a failed login and bans the IP after a few, half way through a deploy (2026-12-22).
 
 set -euo pipefail
@@ -51,7 +51,14 @@ close_ssh() {
   rm -rf "$SSH_DIR"
 }
 trap close_ssh EXIT
-if command -v sshpass >/dev/null && SSHPASS=$(security find-generic-password -s botble-vps-ssh -w 2>/dev/null); then
+KEY="$HOME/.ssh/botble_vps_m6_ed25519"
+if [ -f "$KEY" ]; then
+  # Load a key with a passphrase from the keychain; never prompt.
+  ssh-add -T "$KEY.pub" >/dev/null 2>&1 || SSH_ASKPASS=/usr/bin/false SSH_ASKPASS_REQUIRE=force \
+    /usr/bin/ssh-add -q --apple-use-keychain "$KEY" </dev/null >/dev/null 2>&1 \
+    || { echo "Cannot load $KEY: run /usr/bin/ssh-add --apple-use-keychain $KEY" >&2; exit 1; }
+  SSH=(ssh "${SSH_OPTS[@]}" -i "$KEY" -o IdentitiesOnly=yes -o PreferredAuthentications=publickey -o BatchMode=yes)
+elif command -v sshpass >/dev/null && SSHPASS=$(security find-generic-password -s botble-vps-ssh -w 2>/dev/null); then
   export SSHPASS
   SSH=(sshpass -e ssh "${SSH_OPTS[@]}" -o PreferredAuthentications=password -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1)
 else
