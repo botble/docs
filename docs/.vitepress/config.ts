@@ -38,7 +38,8 @@ const rest = allProducts
 
 const products = [...pinned, ...rest]
 
-const sidebar = Object.fromEntries(products.map(p => [p.slug, p.sidebar]))
+// VitePress matches these keys as prefixes: without the last slash `shofy` also takes `shofy-rust`.
+const sidebar = Object.fromEntries(products.map(p => [`/${p.slug}/`, p.sidebar]))
 
 const nav: DefaultTheme.NavItem[] = [
   { text: 'Home', link: '/' },
