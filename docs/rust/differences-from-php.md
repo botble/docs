@@ -19,7 +19,6 @@ Botble Rust CMS follows Botble CMS screen by screen. This page lists where it di
 | `cms:make:*` generators, `cms:plugin:install`, `cms:theme:assets:publish` | Nothing to generate or publish in a compiled program. |
 | PostgreSQL, SQLite | MySQL 8 and MariaDB 10.6+ only. |
 | Shared hosting | A VPS is required. |
-| Push notifications and device tokens (API) | Not available. |
 
 ## Media
 

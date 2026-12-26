@@ -35,7 +35,7 @@ server when a source file changes.
 ## Change the admin's JavaScript and styles
 
 The compiled files in `public/vendor/core/` and `public/themes/ripple/` are minified. Their
-sources (JavaScript, Vue, SCSS) and their build are in `admin-assets/` (in versions after 0.1.3):
+sources (JavaScript, Vue, SCSS) and their build are in `admin-assets/` (from version 0.1.4):
 
 ```bash
 cd admin-assets

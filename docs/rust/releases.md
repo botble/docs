@@ -5,6 +5,33 @@ description: What changed in each Botble Rust CMS release.
 
 # Release Notes
 
+## 0.1.4 - 2026-12-26
+
+- The download includes the sources of the admin's and Ripple's JavaScript and styles, with their
+  build, in `admin-assets/`
+  ([how to change them](./building-from-source.md#change-the-admin-s-javascript-and-styles)).
+- Push notifications for mobile apps through Firebase, in **Settings › API**.
+- Theme options offer every Google font. The site serves the fonts itself.
+- The import tool reads numbers and dates of Excel files as Botble CMS does, and warns when a file
+  is in the old `.xls` format.
+- Exported files import back unchanged.
+- WebP thumbnails are much smaller. New uploads use the image quality setting.
+- Ripple loads faster: images in the right size, and fonts loaded early.
+- Security: the admin panel sends a strict Content-Security-Policy. A plugin of your own that prints
+  an inline script in the admin must give it the page's nonce, and an outside script is blocked.
+  `ADMIN_CSP=report-only` in `.env` only reports, `ADMIN_CSP=off` switches it off.
+- Security: updated libraries (`serde_json`, `ammonia`) with published advisories.
+- The activity log records sign-ins restored by "remember me" and after a password reset.
+- Fixed: editing a shortcode, in the editor or the visual builder, keeps attributes its form does
+  not show, and HTML inside a value.
+- Fixed: two requests of one visitor at the same moment could answer 500.
+- Fixed: a long restore of a backup could lose its lock.
+- Fixed: a very long file name made an upload fail.
+- Fixed: the service file in the deployment guide blocked email sent through sendmail.
+- Many admin pages, forms and tables now match Botble CMS more closely.
+- For theme and plugin developers: a theme can have its own routes, menu locations, icons and
+  presets.
+
 ## 0.1.3 - 2026-12-22
 
 - Fixed: a new site installed with the sample content now has it in all six languages. The
