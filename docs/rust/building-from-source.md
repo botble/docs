@@ -32,6 +32,21 @@ Every console command in these docs runs from source as `cargo run -- <command>`
 `npm run dev` runs the server, a queue worker and the asset watcher together and restarts the
 server when a source file changes.
 
+## Change the admin's JavaScript and styles
+
+The compiled files in `public/vendor/core/` and `public/themes/ripple/` are minified. Their
+sources (JavaScript, Vue, SCSS) and their build are in `admin-assets/` (in versions after 0.1.3):
+
+```bash
+cd admin-assets
+npm install
+npm run build -- plugins/contact       # one module, or no name for all of them
+npm run build:readable -- core/base    # not minified, for debugging
+```
+
+The files go into `public/`. `admin-assets/README.md` says which source makes which file.
+An update replaces the compiled files, so keep your changes in version control.
+
 ## Build for a server
 
 ```bash
@@ -92,4 +107,5 @@ cargo fmt
 | `resources/lang/` | Translations |
 | `database/migrations/` | Migrations, one folder per plugin |
 | `public/` | Built assets, theme assets |
+| `admin-assets/` | Sources of the admin and Ripple assets, with their build |
 | `docs/` | Developer notes; `docs/adding-plugins-and-themes.md` is the full reference for the next two pages |
