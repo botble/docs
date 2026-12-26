@@ -2,6 +2,22 @@
 
 This page contains the release notes for Amerce, detailing the changes and improvements in each version.
 
+## Version 1.0.14 - December 2026
+
+- Added linking a guest order to a customer account from the admin order page
+- Improved refunds and late payments for Stripe, PayPal, Mollie, Paystack, Razorpay and SSLCommerz
+- Improved protection of paid orders when an old checkout tab is left open
+- Improved vendor payouts so that one whose answer was lost is never paid twice
+- Improved the Chinese translation of the theme
+- Replaced the Isotope library with our own filter grid
+- Updated the Size Guide plugin with translated table headers on product pages
+- Fixed tax by address, expired coupons, shipping fees and backorder stock at checkout
+- Fixed page sections losing their layout and switches when edited
+- Fixed contact and store pages under a translated slug, and the two blog page templates
+- Fixed the transparent header of the home page in other languages, and home links losing the language
+- Fixed the captcha in the sign-in popups, and the register form showing while registration is off
+- Fixed security issues in the public store API, vendor returns, PayPal payouts and hidden product prices (security patch)
+
 ## Version 1.0.13 - December 2026
 
 - Added request limits to order tracking, digital downloads, payment proof and coupon lookups
