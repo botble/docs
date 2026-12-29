@@ -82,8 +82,9 @@ lang::trans("plugins/my-plugin::settings.title", &[])
 - A line missing in a language shows in English, so keep `en.json` complete.
 - Do not put your keys in `resources/lang/rust/`. Those files hold the CMS's own lines and win over
   the plugin's.
-- Translations are compiled into the program: rebuild after changing them. Cargo may not notice a
-  file that is only added, so run `touch src/core/base/lang.rs` before building.
+- Translations are compiled into the program: rebuild after changing them. In 0.1.4 and
+  older, Cargo may not notice a file that is only added, so run `touch src/core/base/lang.rs` before
+  building.
 
 ## Working with other modules
 
