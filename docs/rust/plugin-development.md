@@ -39,8 +39,8 @@ Use the blog (`src/plugins/blog/`) as the model.
    need a session). They answer 404 while the plugin is off.
 5. **What Remove deletes.** List the plugin's tables in `tables` and its setting keys in
    `settings_keys`.
-6. **Views and translations.** Views in `resources/views/plugins/<id>/`; translations in
-   `resources/lang/rust/<locale>.json` under the namespace `plugins/<id>`.
+6. **Views and translations.** Views go in `resources/views/plugins/<id>/`, translations in
+   `resources/lang/plugins/<id>/<locale>.json`. See [Translations](#translations).
 7. **Compile it in.** Add `pub mod <id>;` and `&<id>::MANIFEST` to `PLUGINS` in
    `src/plugins/mod.rs`.
 8. **Ship it.**
@@ -51,6 +51,39 @@ Use the blog (`src/plugins/blog/`) as the model.
    # restart the service
    ./botble-rust plugin:activate <id>      # or Plugins in the admin
    ```
+
+## Translations
+
+Each plugin keeps its translations in its own folder, one file per language. The folder name is the
+`id` in the plugin's manifest:
+
+```
+resources/lang/plugins/my-plugin/en.json
+resources/lang/plugins/my-plugin/fr.json
+```
+
+Start the file with your groups, without a `plugins/my-plugin` level around them:
+
+```json
+{
+    "settings": {
+        "title": "My plugin",
+        "saved": "Saved :name"
+    }
+}
+```
+
+Read a line with its full key:
+
+```rust
+lang::trans("plugins/my-plugin::settings.title", &[])
+```
+
+- A line missing in a language shows in English, so keep `en.json` complete.
+- Do not put your keys in `resources/lang/rust/`. Those files hold the CMS's own lines and win over
+  the plugin's.
+- Translations are compiled into the program: rebuild after changing them. Cargo may not notice a
+  file that is only added, so run `touch src/core/base/lang.rs` before building.
 
 ## Working with other modules
 
@@ -89,7 +122,7 @@ Name test files after the plugin: `tests/<id>_*.rs` (`_` for `-` in the id).
 ./botble-rust plugin:deactivate <id>
 ./botble-rust plugin:remove <id> --force      # its data: no undo
 scripts/remove-plugin.sh <id> --dry-run
-scripts/remove-plugin.sh <id>                 # its code, migrations, views, assets, tests
+scripts/remove-plugin.sh <id>                 # its code, migrations, views, translations, assets, tests
 cargo build --release                         # then restart
 ```
 
