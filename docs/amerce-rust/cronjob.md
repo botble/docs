@@ -14,6 +14,7 @@ Some work runs on a schedule. The scheduler has to be running for any of it to h
 | Find abandoned carts and send the reminders, when [Abandoned Carts](./orders.md#abandoned-carts) is on | every hour |
 | Delete old carts, old abandoned cart records and expired shared wishlists | daily |
 | Cancel account deletion requests that were not confirmed in time | daily |
+| Renew the plans of vendors, remind them and end what is over, when [vendors pay by plan](./marketplace.md#subscription-plans) | every night |
 | Send scheduled push notifications to the mobile app | every minute |
 | Prune audit and request logs, clear upload leftovers, tell search engines about new content (IndexNow), refresh social login tokens | daily or hourly |
 
