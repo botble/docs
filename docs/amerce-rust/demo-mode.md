@@ -25,7 +25,7 @@ The last word is the id of the preset: [the list](./presets.md#the-presets).
 ::: danger It replaces everything
 `cms:theme:preset-sample` replaces **the whole database** with the sample: products, orders,
 customers, pages, settings and users. Never run it on a shop with real data. Without `--force` it
-only runs on a database whose name starts with `amerce_rust`.
+asks first, and only runs on a database whose name starts with `amerce_rust`.
 :::
 
 After the command, sign in as `admin`. The sample's passwords are known to everybody, so set your
@@ -35,7 +35,8 @@ own at once:
 ./amerce-rust user:password admin
 ```
 
-The sample customers and vendors have known passwords too. Delete them before the shop is public.
+The sample customers and vendors have known passwords too (the browser installer gives them random ones).
+Delete them before the shop is public.
 
 The sample needs `database/sample/` and `database/seeders/` of the release next to the program.
 

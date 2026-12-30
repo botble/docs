@@ -26,12 +26,23 @@ restore it or delete it.
 ./amerce-rust cms:backup:remove 2026-12-19-10-30-00 --force
 ```
 
+For a site with many uploads, save the database alone and copy the uploads yourself:
+
+```bash
+./amerce-rust cms:backup:create nightly --only-db
+```
+
+When the uploads cannot be archived (a full disk, a folder the program may not read), the backup of the database is
+kept, the command says so and ends with an error, so that cron or your monitoring notices.
+
 ## A nightly backup
 
 ```bash
 # crontab of the site's user
-30 2 * * * cd /var/www/example.com && ./amerce-rust cms:backup:create nightly >> /dev/null 2>&1
+30 2 * * * cd /var/www/example.com && ./amerce-rust cms:backup:create nightly > /dev/null
 ```
+
+What goes wrong is printed, and cron mails it to the user (set `MAILTO`).
 
 Backups are not pruned for you: delete old ones (`cms:backup:remove`), and copy them **off the
 server**. A backup that lives next to the site is lost with it.
