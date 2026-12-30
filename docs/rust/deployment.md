@@ -94,8 +94,17 @@ With the default `QUEUE_CONNECTION=database`, run a worker as a third service
 Inside the site's `server { ... }` block (TLS, `server_name` and logs are your own):
 
 ```nginx
+http2 on;                       # nginx before 1.25.1: `listen 443 ssl http2;` instead
 root /var/www/example.com/public;
 client_max_body_size 64m;
+
+# The program does not compress. Without this the pages, styles and scripts are sent at full size.
+gzip on;
+gzip_vary on;
+gzip_proxied any;
+gzip_comp_level 5;
+gzip_min_length 1024;
+gzip_types text/css text/javascript application/javascript application/json application/xml image/svg+xml font/ttf;
 
 location / {
     try_files $uri @botble_rust;
