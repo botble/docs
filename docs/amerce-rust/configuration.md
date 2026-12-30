@@ -21,6 +21,7 @@ Most day-to-day settings (shop, payments, email, media, languages...) are in the
 | `APP_DEBUG` | `true` | `false` on a live site: error pages then show no details. |
 | `APP_URL` | `http://localhost:8000` | The public address. Every absolute URL is built from it, and the program answers only at this host. |
 | `ADMIN_DIR` | `admin` | The admin URL prefix. |
+| `ADMIN_CSP` | `enforce` | Which scripts and styles the admin may run: its own and those with the page's nonce. `report-only` only reports the others in the browser console, `off` switches the policy off. |
 | `TRUSTED_PROXIES` | | Comma-separated IPs or CIDRs of your proxies, for example `127.0.0.1` behind a local nginx. |
 
 ## Database {#database}

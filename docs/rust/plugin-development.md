@@ -86,6 +86,20 @@ lang::trans("plugins/my-plugin::settings.title", &[])
   older, Cargo may not notice a file that is only added, so run `touch src/core/base/lang.rs` before
   building.
 
+## Scripts in the admin
+
+The browser runs an inline `<script>` or `<style>` in the admin only when it has the page's nonce. Print it like
+this in your view:
+
+```html
+<script{% if csp_nonce() %} nonce="{{ csp_nonce() }}"{% endif %}>
+    // your code
+</script>
+```
+
+Attributes such as `onclick` and scripts from other sites are blocked too. While you look for the cause,
+[`ADMIN_CSP=report-only`](./configuration.md#application) lists in the browser console what would be blocked and lets it run.
+
 ## Working with other modules
 
 A few of the registry's entry points (the full table is in
