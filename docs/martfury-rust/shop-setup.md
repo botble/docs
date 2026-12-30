@@ -21,9 +21,9 @@ The primary store is the one on the invoices.
 
 ## 2. Email
 
-**Settings › Email**: choose the mailer, save, and send the test email. A new install writes emails to the log and
-sends nothing until you do this. The texts of the emails are on the same page, under the
-templates.
+**Settings › Email**: choose the mailer, save, and send the test email. Until you do this, the shop
+sends through the server's own `sendmail`: nothing arrives when the server has none. For a test shop choose **Log**.
+The texts of the emails are on the same page, under the templates.
 
 ## 3. Currencies
 

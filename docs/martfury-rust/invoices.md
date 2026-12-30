@@ -22,7 +22,7 @@ Customers download the invoice from their account. It is not available for a can
 |---|---|
 | Company name, address, zip code, email, phone, tax ID, logo | What the invoice prints. A field you never saved takes the value of **Settings › Ecommerce › General**. |
 | Add language support | For customers who read Arabic, Bengali or Chinese. See below. |
-| Enable invoice stamp | Prints a "PAID" stamp when the payment is completed. |
+| Enable invoice stamp | Prints a stamp with the status of the payment, such as "Completed". A cancelled order says so. |
 | Invoice code prefix | What the invoice number starts with, `INV-` by default. |
 | Disable order invoice until order confirmed | Customers get the invoice only after you confirm the order. |
 | Date format | How dates look on the invoice. |
