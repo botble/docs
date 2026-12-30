@@ -85,7 +85,8 @@ The sample shop has products, pages, menus, sliders and pictures in six language
 Arabic, Vietnamese, French, Indonesian and Turkish. Most pictures are placeholders in the right sizes.
 
 ::: danger The sample shop has demo customers
-Its customer and vendor accounts have a password that everybody knows. Before your shop goes live,
+The browser installer gives its customer and vendor accounts random passwords. After
+`cms:theme:preset-sample` from the console they have a password that everybody knows. Before your shop goes live,
 delete them in **Ecommerce › Customers**, together with the sample reviews and stores.
 :::
 

@@ -102,7 +102,7 @@ cannot order.
 - [ ] The [scheduler and the queue worker](./deployment.md) run
 - [ ] `APP_ENV=production` in `.env`
 - [ ] The gateways use live keys and their webhooks are set
-- [ ] The demo customers, orders and stores of the sample shop are deleted
+- [ ] The demo customers, reviews and stores of the sample shop are deleted
 - [ ] The terms and privacy pages hold your own text
 - [ ] A test order works, and its email arrives
 - [ ] A [backup](./backup.md) runs every night

@@ -18,7 +18,7 @@ the result.
 
 | Question | If not |
 |---|---|
-| Is the shop on **Martfury 1.41.14 or 1.41.15**? | Update the PHP shop first. The import refuses an older database and names what is missing. |
+| Is the shop on **Martfury 1.41.14 or 1.41.15**? | Update the PHP shop first. The import refuses an older database and names what is missing. If that belongs to a plugin you have switched off, switch it on once in the PHP admin. |
 | Does it use only [included plugins](./plugins.md#included-plugins)? | The features of every other plugin are missing after the move. |
 | Is the code of the theme and plugins unchanged? | Your changes do not come over. |
 | If it is a marketplace: do vendors pay their plans with something other than Mollie or SSLCommerz? | A plan cannot be paid with these two: [Marketplace](./marketplace.md#subscription-plans). |
@@ -168,7 +168,8 @@ it starts. It:
 The start and end times of discounts and flash sales stay as you typed them.
 
 You can run it again: it then says that there is nothing to do. If it stops with a list of missing migrations, the PHP
-shop is not up to date. Update it, copy the database again and start from step 2.
+shop is not up to date. Update it, copy the database again and start from step 2. The list can name
+the migrations of a plugin that is switched off there: they run when you switch it on. Until the data is converted, the admin's dashboard shows a warning.
 
 ### 7. Start the shop
 
