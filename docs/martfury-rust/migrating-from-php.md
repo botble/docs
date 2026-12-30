@@ -1,0 +1,190 @@
+---
+title: Migrating from PHP Martfury
+description: Move a PHP Martfury shop (1.41.14 or 1.41.15) to Martfury Rust with its products, orders, customers, media and addresses.
+---
+
+# Migrating from PHP Martfury
+
+Martfury Rust reads the database of PHP Martfury as it is: the same tables and the same addresses. You
+copy the database and the files, run two commands and start the program.
+
+::: danger The move is one way
+After the import the database belongs to Martfury Rust. The PHP shop and the Rust shop **cannot
+share one database**. Work on a **copy**. Keep the PHP shop and its backup until you are happy with
+the result.
+:::
+
+## Check first
+
+| Question | If not |
+|---|---|
+| Is the shop on **Martfury 1.41.14 or 1.41.15**? | Update the PHP shop first. The import refuses an older database and names what is missing. |
+| Does it use only [included plugins](./plugins.md#included-plugins)? | The features of every other plugin are missing after the move. |
+| Is the code of the theme and plugins unchanged? | Your changes do not come over. |
+| If it is a marketplace: do vendors pay their plans with something other than Mollie or SSLCommerz? | A plan cannot be paid with these two: [Marketplace](./marketplace.md#subscription-plans). |
+| Do you have a VPS? | Shared hosting cannot run the Rust edition. |
+
+Compare the list in **Plugins › Installed Plugins** of the PHP shop with the included plugins.
+Decide for each other plugin whether you can do without it. Then read
+[Differences from PHP Martfury](./differences-from-php.md).
+
+## What comes over
+
+| Comes over | Does not come over |
+|---|---|
+| Products, categories, brands, stock, prices, digital products | **Open carts**: they are emptied |
+| Customers, their addresses and their passwords | Links to reset a password that were not used yet |
+| Orders, payments, invoices, shipments, returns, refunds | The license: activate it again |
+| Discounts, flash sales, taxes, shipping rules, currencies | `.env` settings: enter them again |
+| Pages, blog, menus, widgets, theme options, sliders, ads | Translations you edited in the admin: PHP keeps them in files |
+| Settings, gateway keys, admin users and roles | Plugins that are not included, and changes to the code |
+
+The look comes over as it is: header, footer, homepage style, colours and font are theme options, and they keep
+their values.
+
+::: warning Mobile apps
+The mobile apps for PHP Martfury have not been tried with Martfury Rust. If your shop has one, test it against a copy of
+the shop before you switch.
+:::
+
+::: tip Tell your customers
+Carts are emptied. Choose a quiet hour, and finish or note the open checkouts first.
+:::
+
+## Before you start
+
+1. **Update the PHP shop** to 1.41.14 or 1.41.15 and open it once to see that it works.
+2. Find the **time zone of the old MySQL server**. Run this on it:
+
+   ```sql
+   SELECT @@global.time_zone, @@system_time_zone;
+   ```
+
+   `+00:00`, or `SYSTEM` with `UTC`, means UTC.
+3. Put the PHP shop in **maintenance mode** (`php artisan down` on the PHP server), so that no order arrives
+   while you copy.
+4. **Back up** the database, the `public/storage` folder, the `storage/app` folder and the
+   `.env` file of the PHP shop.
+
+## Steps
+
+### 1. Put the Rust program in place
+
+Follow [Installation](./installation.md), **step 1 only**. Do not start the installer and do not load
+a sample shop.
+
+### 2. Copy the database
+
+Create a new database (MySQL 8 or MariaDB 10.6 or newer) and load the dump of the PHP shop into it:
+
+```bash
+mysqldump -u root -p php_database > martfury-php.sql
+mysql -u root -p -e "CREATE DATABASE martfury_rust CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+mysql -u root -p martfury_rust < martfury-php.sql
+```
+
+::: warning
+The name of the new database must start with `martfury_rust`, for example `martfury_rust_example`. The
+import refuses any other name, so that it can never convert the PHP shop's own database.
+:::
+
+### 3. Write `.env`
+
+```bash
+cp .env.example .env
+```
+
+Set in it:
+
+```ini
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://example.com
+APP_KEY=                       # copy the whole line from the PHP shop's .env
+DATABASE_URL=mysql://user:password@127.0.0.1:3306/martfury_rust   # mariadb:// on MariaDB
+TRUSTED_PROXIES=127.0.0.1
+CMS_ENABLE_INSTALLER=false
+# ADMIN_DIR=...                only if the PHP shop's admin address was not "admin"
+```
+
+::: danger Keep the same `APP_KEY`
+Copy the `APP_KEY` line of the PHP shop. Do **not** run `key:generate`. Customers' tax IDs, some saved
+secrets and the links to digital files were made with this key. With another key they cannot
+be read.
+:::
+
+### 4. Copy the files
+
+The uploads go from `public/storage` to `storage/app/public`. Keep the slash at the end of each path:
+
+```bash
+rsync -a /path/to/php-shop/public/storage/ /var/www/example.com/storage/app/public/
+```
+
+The private files are in `storage/app`: files of digital products, payment proofs, vendor
+documents, and the invoice, label and email templates you changed:
+
+```bash
+rsync -a --exclude public /path/to/php-shop/storage/app/ /var/www/example.com/storage/app/
+```
+
+Then make the service's user the owner:
+
+```bash
+chown -R www-data:www-data /var/www/example.com
+```
+
+### 5. Add the program's own tables
+
+```bash
+./martfury-rust migrate --force
+```
+
+The shop's tables are there already and are kept. A few tables the program needs are added.
+
+### 6. Convert the data
+
+```bash
+./martfury-rust botble:import-legacy --source-server-zone +00:00
+```
+
+Enter the zone you found instead of `+00:00`, for example `+07:00`. The command asks once before it
+starts. It:
+
+- converts the stored times to UTC,
+- empties the saved carts and the unused password links.
+
+The start and end times of discounts and flash sales stay as you typed them.
+
+You can run it again: it then says that there is nothing to do. If it stops with a list of missing migrations, the PHP
+shop is not up to date. Update it, copy the database again and start from step 2.
+
+### 7. Start the shop
+
+Set up the service, the scheduler, the queue worker and nginx
+([Running on a server](./deployment.md)). Open `/admin` and sign in with your usual account.
+
+## After the move
+
+- [ ] Activate the [license](./license.md)
+- [ ] Open some products, a category, the cart and the checkout
+- [ ] Compare the number of products, customers and orders with the PHP shop
+- [ ] Open an old order, its invoice and a digital download
+- [ ] Sign in with a customer account
+- [ ] Send the test email in **Settings › Email**
+- [ ] Look at the taxes and shipping fees of a test order
+- [ ] Place a test order with each payment method. The gateways' webhook addresses have not changed
+- [ ] Look at the homepage, the header and the footer. Their styles are in [Theme Options](./themes.md)
+- [ ] Add the nightly [backup](./backup.md), and remove the PHP shop's cron line
+
+## Going back
+
+The PHP shop still has its own database and files. Point the domain back to it and end its
+maintenance mode. Orders placed in the Rust shop in the meantime are not in the PHP shop.
+
+## How this was tested
+
+The import was run with the database of a PHP Martfury 1.41.14 demo shop with all its plugins, on MySQL 8.4. The
+admin, a customer and a vendor could sign in afterwards with their old passwords. A second run changed nothing. The
+sample database of 1.41.15 and a demo shop with ten orders on the same database structure came over with the same rows
+and sums of money. The import was not run on MariaDB. Your shop is different: check it with the list above before you switch the domain.

@@ -4,6 +4,7 @@
 export const PRODUCT_LABELS: Record<string, string> = {
   cms: 'Botble',
   rust: 'Botble Rust CMS',
+  'amerce-rust': 'Amerce Rust',
   hasa: 'HASA',
   'ai-kit': 'AI Kit',
   'lara-mag': 'LaraMag',
@@ -19,6 +20,7 @@ export const PRODUCT_LABELS: Record<string, string> = {
   riorelax: 'RioRelax',
   'e-wallet': 'E-Wallet',
   'ecommerce-saas': 'Ecommerce SaaS',
+  'martfury-rust': 'Martfury Rust',
   'carento-react-native': 'Carento (Mobile)',
   'real-estate-mobile-apps': 'FlexHome (Mobile)',
   'job-board-mobile-apps': 'Botble JobBoard (Mobile)',

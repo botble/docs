@@ -1,0 +1,114 @@
+---
+title: Adding a plugin
+description: Write a plugin for Amerce Rust and compile it into the program.
+---
+
+# Adding a plugin
+
+A plugin is a folder of Rust code under `src/plugins/`. It is compiled into the program, then
+switched on and off in the admin like any other plugin. Read
+[Building from source](./building-from-source.md) first.
+
+::: info Coming from the PHP edition
+There is no `add_filter` / `add_action`. A plugin extends the CMS through its **manifest** (the
+`plugin.json` of the PHP edition) and through the **registry** (`AdminRegistry`,
+`src/core/base/registry.rs`): one registration call per thing it adds. PHP plugins cannot be
+loaded: their logic has to be written again in Rust, and their Blade views become MiniJinja
+templates.
+:::
+
+Use the blog (`src/plugins/blog/`) as the model.
+
+## Steps
+
+1. **Folder and id.** Create `src/plugins/<id>/mod.rs`. The id is the value stored in the
+   `activated_plugins` setting. If the plugin exists in the PHP edition, keep its id and its table
+   names, so a PHP site's data is read as it is.
+2. **Manifest.** A `PluginManifest` with `id`, `name`, `description`, `version`, `author`, `url`
+   and `requires` (ids of plugins that must be active first).
+3. **Migrations.** Put them in `database/migrations/<id>/`, declare the folder with
+   `laravel::db::migrations!(pub fn migrations = "database/migrations/<id>")`, pass that function
+   as the manifest's `migration_set` and list the file names, without `.rs`, in its `migrations`.
+   Guard every `CREATE TABLE` with `has_table`: a database that came
+   from the PHP edition already has the tables. A plugin whose migrations have not run cannot be
+   activated.
+4. **What it adds.** Register permissions, menu items, settings pages, shortcodes, widgets and
+   theme options in the manifest's `module`, each with the plugin's id as **owner**
+   (`.owner(OWNER)`): switching the plugin off then hides all of them. Routes go in
+   `admin_routes`, `public_routes` (no cookie, cacheable) and `session_routes` (public URLs that
+   need a session). They answer 404 while the plugin is off.
+5. **What Remove deletes.** List the plugin's tables in `tables` and its setting keys in
+   `settings_keys`.
+6. **Views and translations.** Views in `resources/views/plugins/<id>/`; translations in
+   `resources/lang/rust/<locale>.json` under the namespace `plugins/<id>`.
+7. **Compile it in.** Add `pub mod <id>;` and `&<id>::MANIFEST` to `PLUGINS` in
+   `src/plugins/mod.rs`.
+8. **Ship it.**
+
+   ```bash
+   cargo build --release
+   ./amerce-rust migrate --force
+   # restart the service
+   ./amerce-rust plugin:activate <id>      # or Plugins in the admin
+   ```
+
+## Working with other modules
+
+A few of the registry's entry points (the full table is in
+`docs/adding-plugins-and-themes.md`):
+
+| You want to | Register |
+|---|---|
+| Translate your records per language | `admin.translatable(&MODEL)` |
+| Give a record type its own public URL | `admin.content_type(OWNER, REFERENCE_TYPE)` and a slug type |
+| Show a box on page and post forms | a `ContentBox` |
+| Add a tab on page and post forms | `admin.form_tab(...)` |
+| Print markup on every public page | `admin.public_head` / `public_body` / `public_footer` |
+| Let a captcha guard your form | `admin.guarded_form(...)` |
+| Add an importer or exporter | `admin.data_sync_item(...)` |
+| Add sample content | `admin.sample_seeder(...)` |
+
+When no entry point fits, add one to the registry in core rather than calling your plugin from
+core.
+
+## The dependency rule
+
+Core (`src/core`, `src/packages`, `src/app.rs`, the seeders) never names a plugin. A plugin names another plugin
+only when its manifest lists it in `requires`, and a theme only those in its `required_plugins` and `integrates`.
+`tests/architecture.rs` fails when this is broken. It is what keeps every plugin removable.
+
+## Tests
+
+Name test files after the plugin: `tests/<id>_*.rs` (`_` for `-` in the id).
+
+## Removing a plugin from the code
+
+```bash
+./amerce-rust plugin:deactivate <id>
+./amerce-rust plugin:remove <id> --force      # its data: no undo
+scripts/remove-plugin.sh <id> --dry-run
+scripts/remove-plugin.sh <id>                 # its code, migrations, views, assets, tests
+cargo build --release                         # then restart
+```
+
+The script refuses while another plugin requires the id.
+
+It also refuses while the theme's own code or templates use the plugin, and lists the files to change first. The
+Amerce theme uses these plugins:
+
+| Plugin | What the theme uses it for |
+|---|---|
+| Ecommerce | The whole shop |
+| Marketplace | The store pages, the seller on a product, the vendors block |
+| Blog | The blog pages, the blog widgets and the blog posts block |
+| Newsletter | The form in the footer, its widget and its block |
+| Simple Slider, FAQ, Gallery, Testimonial | The block of each |
+| FOB Product Size Guide | The size guide on the product page |
+
+Take the uses out of the listed files, then run the script again. In most cases it is simpler to keep the plugin in the
+program and switch it off in the admin: its blocks and pages are hidden then.
+
+**Ecommerce** cannot be taken out: Amerce is a shop theme. To keep the shop off, switch the plugin off in the admin.
+
+`tests/architecture.rs` checks that the theme names only the plugins listed in `required_plugins` and `integrates` in
+`src/themes/amerce/mod.rs`.
