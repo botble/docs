@@ -24,6 +24,7 @@ the result.
 | If it is a marketplace: do vendors pay their plans with something other than Mollie or SSLCommerz? | A plan cannot be paid with these two: [Marketplace](./marketplace.md#subscription-plans). |
 | Are the ids in the database numbers? They are, unless the PHP shop's `.env` has `CMS_USING_UUIDS_FOR_ID=true` or `CMS_USING_ULIDS_FOR_ID=true`. | The shop cannot be moved: the import refuses UUID and ULID ids. |
 | Does the new server have **MySQL 8.0.19 or newer**, or **MariaDB 10.6 or newer**? `SELECT VERSION();` shows it. | Update the database server first. The PHP edition also runs on older ones, the Rust edition does not. |
+| Does the PHP shop hash passwords with **bcrypt**, the default? It does, unless its `.env` has `HASH_DRIVER=argon` or `HASH_DRIVER=argon2id`. | Nobody can sign in with their old password. Set a new one for an admin with `./martfury-rust user:password <username-or-email>`; customers and vendors use the link for a forgotten password on the sign-in page. |
 | Do you have a VPS? | Shared hosting cannot run the Rust edition. |
 
 Compare the list in **Plugins › Installed Plugins** of the PHP shop with the included plugins.
