@@ -26,7 +26,7 @@ description: What a server needs to run Martfury Rust.
 
 ## Database
 
-- **MySQL 8**, or **MariaDB 10.6 or newer**
+- **MySQL 8.0.19 or newer**, or **MariaDB 10.6 or newer**
 - Character set `utf8mb4`
 
 PostgreSQL and SQLite are not supported.

@@ -21,6 +21,7 @@ site and its backup until you are happy with the result.
 | Is the site on the **Ripple** theme? | Another theme's design does not come over: the site renders with Ripple. |
 | Does it use only the plugins that ship with Botble CMS? | Every other plugin's features are missing after the move. [List your plugins first](#list-your-plugins-first). |
 | Was content translated with **Language Advanced**? | Translations made with the Language plugin alone (one copy of each page per language) show up as separate records. |
+| Does the new server have **MySQL 8.0.19 or newer**, or **MariaDB 10.6 or newer**? `SELECT VERSION();` shows it. | Update the database server first. The PHP edition also runs on older ones, the Rust edition does not. |
 | Do you run your own VPS? | Shared hosting cannot run the Rust edition. |
 
 Read [Differences from the PHP edition](./differences-from-php.md) for the full picture.
@@ -74,7 +75,7 @@ an empty `storage/` in a folder. Do not run the installer.
 
 ### 2. Copy the database
 
-Create a new database (MySQL 8 or MariaDB 10.6+, `utf8mb4`) and load the PHP site's dump into it:
+Create a new database (MySQL 8.0.19+ or MariaDB 10.6+, `utf8mb4`) and load the PHP site's dump into it:
 
 ```bash
 mysqldump -u root -p php_database > botble-php.sql

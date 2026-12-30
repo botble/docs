@@ -58,7 +58,7 @@ the download have grey placeholders in the same sizes, because we may not pass t
 |---|---|---|
 | Hosting | Shared hosting or VPS | **VPS or dedicated server only** |
 | Runtime | PHP and a web server | One program behind nginx |
-| Database | MySQL or MariaDB | MySQL 8 or MariaDB 10.6+ |
+| Database | MySQL or MariaDB | MySQL 8.0.19+ or MariaDB 10.6+ |
 | Plugins and themes | Uploaded or installed from the marketplace | Compiled into the program |
 | Extending | PHP plugins and hooks | Rust code, then a rebuild (source code included) |
 

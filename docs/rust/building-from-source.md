@@ -13,7 +13,7 @@ has no program for.
 
 - Rust 1.99 or newer (`rustup`)
 - Node.js 24.11 or newer, or 22.18 or newer in the 22 line (front-end build)
-- MySQL 8 or MariaDB 10.6+
+- MySQL 8.0.19+ or MariaDB 10.6+
 - Internet access for the first build: Cargo downloads the dependencies, among them the
   [Laravel for Rust](https://github.com/laravel/rust-framework) framework
 

@@ -22,6 +22,7 @@ the result.
 | Does it use only [included plugins](./plugins.md#included-plugins)? | The features of every other plugin are missing after the move. |
 | Is the code of the theme and plugins unchanged? | Your changes do not come over. |
 | If it is a marketplace: do vendors pay their plans with something other than Mollie or SSLCommerz? | A plan cannot be paid with these two: [Marketplace](./marketplace.md#subscription-plans). |
+| Does the new server have **MySQL 8.0.19 or newer**, or **MariaDB 10.6 or newer**? `SELECT VERSION();` shows it. | Update the database server first. The PHP edition also runs on older ones, the Rust edition does not. |
 | Do you have a VPS? | Shared hosting cannot run the Rust edition. |
 
 Compare the list in **Plugins › Installed Plugins** of the PHP shop with the included plugins.
@@ -75,7 +76,7 @@ a sample shop.
 
 ### 2. Copy the database
 
-Create a new database (MySQL 8 or MariaDB 10.6 or newer) and load the dump of the PHP shop into it:
+Create a new database (MySQL 8.0.19 or newer, or MariaDB 10.6 or newer) and load the dump of the PHP shop into it:
 
 ```bash
 mysqldump -u root -p php_database > martfury-php.sql

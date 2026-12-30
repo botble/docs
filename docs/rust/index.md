@@ -42,7 +42,7 @@ The demo resets every two hours.
 |---|---|---|
 | Hosting | Shared hosting or VPS | **VPS only** |
 | Runtime | PHP 8.3+, a web server | One program behind nginx |
-| Database | See [Database Support](/cms/database-support) | MySQL 8 or MariaDB 10.6+ |
+| Database | See [Database Support](/cms/database-support) | MySQL 8.0.19+ or MariaDB 10.6+ |
 | Plugins and themes | Uploaded or installed from the marketplace | Compiled into the program |
 | Extending | Hooks (`add_filter`, `add_action`), PHP packages | Rust code, then a rebuild (source code included) |
 | Themes | Any Botble theme | Ripple |
