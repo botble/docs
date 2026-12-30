@@ -111,6 +111,28 @@ Restrict payment method to specific countries:
 
 Use case: Restrict "Cash on Delivery" to domestic orders only.
 
+## Webhook Addresses
+
+A webhook is a message the gateway sends to your store when something happens to a payment. Set it up for every gateway
+you use. Replace `https://yourstore.com` with your store's address, which must be public and use `https://`.
+
+| Gateway | Webhook address |
+|---------|-----------------|
+| Stripe | `https://yourstore.com/payment/stripe/webhook` |
+| PayPal | `https://yourstore.com/payment/paypal/webhook` |
+| Razorpay | `https://yourstore.com/payment/razorpay/webhook` |
+| Mollie | Nothing to enter: the store sends the address with each payment |
+| Paystack | `https://yourstore.com/paystack/webhook` |
+| SSLCommerz | `https://yourstore.com/sslcommerz/payment/ipn` |
+
+Without the webhook, your store does not learn about:
+
+- a payment whose customer closed the browser before coming back to the store (Stripe, Razorpay, Paystack, SSLCommerz),
+- a payment that PayPal held for review and completed or denied later,
+- a refund you made in the dashboard of Stripe, PayPal, Razorpay or Paystack.
+
+Refunds made in the SSLCommerz merchant panel are not reported to the store. Make them from the order page.
+
 ## Stripe Configuration
 
 Stripe processes credit cards, Apple Pay, Google Pay, and more.
@@ -205,6 +227,7 @@ PayPal allows customers to pay with PayPal accounts or credit cards.
 |-------|-------------|---------------|
 | **Client ID** | PayPal REST API client ID | PayPal Developer -> My Apps & Credentials |
 | **Client Secret** | PayPal REST API secret | PayPal Developer -> My Apps & Credentials |
+| **Webhook ID** | ID of the webhook you create for the store | PayPal Developer -> My Apps & Credentials -> your app -> Webhooks |
 | **Live mode** | Live (ON) or Sandbox (OFF) | Toggle for testing vs production |
 
 ### Getting PayPal API Credentials
@@ -214,6 +237,26 @@ PayPal allows customers to pay with PayPal accounts or credit cards.
 3. Choose **Sandbox** (testing) or **Live** (production)
 4. Click **Create App**
 5. Copy **Client ID** and **Secret**
+
+### Setting Up the PayPal Webhook
+
+1. In the PayPal Developer Dashboard, open your app under **Apps & Credentials**
+2. Click **Add Webhook**
+3. Enter the URL: `https://yourstore.com/payment/paypal/webhook`
+4. Select these events, then save:
+   - Payment capture completed (`PAYMENT.CAPTURE.COMPLETED`)
+   - Payment capture declined (`PAYMENT.CAPTURE.DECLINED`)
+   - Payment capture denied (`PAYMENT.CAPTURE.DENIED`)
+   - Payment capture refunded (`PAYMENT.CAPTURE.REFUNDED`)
+   - Payment capture reversed (`PAYMENT.CAPTURE.REVERSED`)
+5. Copy the **Webhook ID** PayPal shows and paste it into the **Webhook ID** field
+
+Sandbox and Live have their own apps. Create the webhook again, and change the Webhook ID, when you go live.
+
+::: warning
+PayPal sometimes holds a payment for review. Without the Webhook ID the store refuses PayPal's messages, and such a
+payment is never completed on its own.
+:::
 
 ### Sandbox vs Live Mode
 
@@ -251,7 +294,7 @@ Razorpay is popular in India for UPI, cards, net banking, and wallets.
 | **Key** | Razorpay API key ID | Razorpay Dashboard -> Settings -> API Keys |
 | **Secret** | Razorpay API secret | Razorpay Dashboard -> Settings -> API Keys |
 | **Payment Type** | Embedded Checkout or Standard Checkout (supports UPI QR code) | Choose integration method |
-| **Webhook Secret** | Webhook signing secret | Razorpay Dashboard -> Settings -> Webhooks |
+| **Webhook Secret** | Webhook signing secret | Razorpay Dashboard -> Account & Settings -> Webhooks |
 
 ### Getting Razorpay Credentials
 
@@ -259,6 +302,18 @@ Razorpay is popular in India for UPI, cards, net banking, and wallets.
 2. Go to **Settings** -> **API Keys**
 3. Generate keys (if not already generated)
 4. Copy **Key ID** and **Key Secret**
+
+### Setting Up the Razorpay Webhook
+
+1. In the Razorpay Dashboard, go to **Account & Settings** -> **Webhooks** -> **Add New Webhook**
+2. Enter the URL: `https://yourstore.com/payment/razorpay/webhook`
+3. Enter a secret, and put the same one into the **Webhook Secret** field in your store
+4. Select these events, then save:
+   - `payment.authorized`
+   - `payment.captured`
+   - `payment.failed`
+   - `order.paid`
+   - `refund.processed`
 
 ### Test Mode
 
@@ -308,13 +363,22 @@ Paystack is widely used in Nigeria and other African countries.
 |-------|-------------|---------------|
 | **Public Key** | Paystack public key | Paystack Dashboard -> Settings -> API Keys & Webhooks |
 | **Secret Key** | Paystack secret key | Paystack Dashboard -> Settings -> API Keys & Webhooks |
-| **Webhook Secret** | Webhook secret | Paystack Dashboard -> Settings -> API Keys & Webhooks |
+| **Webhook Secret** | Optional. Leave it empty | |
 
 ### Getting Paystack Credentials
 
 1. Log into Paystack Dashboard
 2. Go to **Settings** -> **API Keys & Webhooks**
 3. Copy **Public Key** and **Secret Key**
+
+### Setting Up the Paystack Webhook
+
+On the same Paystack page, **API Keys & Webhooks**:
+
+1. Set the **Callback URL** to `https://yourstore.com/paystack/payment/callback`
+2. Set the **Webhook URL** to `https://yourstore.com/paystack/webhook`
+
+There are no events to choose. Leave **Webhook Secret** empty in your store: Paystack signs its messages with your secret key.
 
 Test keys available in test mode (toggle at top of dashboard).
 
@@ -335,6 +399,11 @@ SSLCommerz is the leading payment gateway in Bangladesh.
 | **Store ID** | Merchant store ID | SSLCommerz merchant panel |
 | **Store Password (API/Secret key)** | API store password | SSLCommerz merchant panel |
 | **Live mode** | Sandbox (OFF) or Live (ON) | Toggle for testing |
+
+### Setting Up the SSLCommerz Notification
+
+SSLCommerz calls its webhook **IPN** (Instant Payment Notification). In the SSLCommerz merchant panel, set the IPN URL of
+your store to `https://yourstore.com/sslcommerz/payment/ipn`.
 
 ### Sandbox Testing
 
