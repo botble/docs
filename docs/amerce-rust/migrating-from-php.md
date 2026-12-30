@@ -22,6 +22,7 @@ the result.
 | Does it use only [included plugins](./plugins.md#included-plugins)? | The features of every other plugin are missing after the move. |
 | Is the code of the theme and plugins unchanged? | Your changes do not come over. |
 | If it is a marketplace: do vendors pay their plans with something other than Mollie or SSLCommerz? | A plan cannot be paid with these two: [Marketplace](./marketplace.md#subscription-plans). |
+| Are the ids in the database numbers? They are, unless the PHP shop's `.env` has `CMS_USING_UUIDS_FOR_ID=true` or `CMS_USING_ULIDS_FOR_ID=true`. | The shop cannot be moved: the import refuses UUID and ULID ids. |
 | Does the new server have **MySQL 8.0.19 or newer**, or **MariaDB 10.6 or newer**? `SELECT VERSION();` shows it. | Update the database server first. The PHP edition also runs on older ones, the Rust edition does not. |
 | Do you have a VPS? | Shared hosting cannot run the Rust edition. |
 
@@ -56,8 +57,15 @@ Carts are emptied. Choose a quiet hour, and finish or note the open checkouts fi
    SELECT @@global.time_zone, @@system_time_zone;
    ```
 
-   `+00:00`, or `SYSTEM` with `UTC`, means UTC. When the zone has summer time (`SYSTEM` with `CET`, for example),
-   use its name in step 6 (`Europe/Berlin`): the difference to UTC changes twice a year.
+   | The server answers | Use in step 6 |
+   |---|---|
+   | `+00:00`, or `SYSTEM` with `UTC` | `+00:00` |
+   | A fixed difference to UTC: `+07:00`, or `SYSTEM` with `+07` | `+07:00` |
+   | A zone with summer time: `SYSTEM` with `CET`, `CEST`, `EST` or `EDT`, for example | The name of the zone with its city: `Europe/Berlin`, `America/New_York` |
+
+   In a zone with summer time the difference to UTC changes twice a year. With a fixed difference such as `+01:00`,
+   the times of one half of the year would come out one hour off. A short name such as `EST` is wrong too.
+   `timedatectl` on the old server shows the name with the city.
 3. Put the PHP shop in **maintenance mode** (`php artisan down` on the PHP server), so that no order arrives
    while you copy.
 4. **Back up** the database, the `public/storage` folder, the `storage/app` folder and the
@@ -145,10 +153,11 @@ The shop's tables are there already and are kept. A few tables the program needs
 ./amerce-rust botble:import-legacy --source-server-zone +00:00
 ```
 
-Enter the zone you found instead of `+00:00`, for example `+07:00` or `Europe/Berlin`. The command asks once before it
-starts. It:
+Enter the zone you found instead of `+00:00`, for example `+07:00` or `Europe/Berlin`. The command asks once before
+it starts. It:
 
-- converts the stored times to UTC,
+- converts the stored times to UTC. It uses the zone you enter only for the columns that the old server had moved to
+  UTC (type `TIMESTAMP`). Columns of the type `DATETIME` hold the time as the PHP shop wrote it, and are read that way,
 - empties the saved carts and the unused password links.
 
 The start and end times of discounts and flash sales stay as you typed them.
