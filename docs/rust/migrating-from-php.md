@@ -23,6 +23,7 @@ site and its backup until you are happy with the result.
 | Was content translated with **Language Advanced**? | Translations made with the Language plugin alone (one copy of each page per language) show up as separate records. |
 | Are the ids in the database numbers? They are, unless the PHP site's `.env` has `CMS_USING_UUIDS_FOR_ID=true` or `CMS_USING_ULIDS_FOR_ID=true`. | The site cannot be moved: the import refuses UUID and ULID ids. |
 | Does the new server have **MySQL 8.0.19 or newer**, or **MariaDB 10.6 or newer**? `SELECT VERSION();` shows it. | Update the database server first. The PHP edition also runs on older ones, the Rust edition does not. |
+| Does the PHP site hash passwords with **bcrypt**, the default? It does, unless its `.env` has `HASH_DRIVER=argon` or `HASH_DRIVER=argon2id`. | Nobody can sign in with their old password. Set a new one for an admin with `./botble-rust user:password <username-or-email>`; everyone else uses "Lost password". |
 | Do you run your own VPS? | Shared hosting cannot run the Rust edition. |
 
 Read [Differences from the PHP edition](./differences-from-php.md) for the full picture.
@@ -171,7 +172,7 @@ Set the site up as a service behind nginx ([Running on a server](./deployment.md
 at the address in `APP_URL`: the program answers only at that host. To test before the domain
 moves, point the domain at the new server in your own computer's `hosts` file.
 
-Sign in at `/admin` with your **PHP admin account**: passwords work as they are.
+Sign in at `/admin` with your **PHP admin account**: bcrypt passwords, the default in Botble PHP, work as they are.
 
 ### 8. Enter again
 
