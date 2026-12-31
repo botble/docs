@@ -14,7 +14,7 @@ Botble Rust CMS follows Botble CMS screen by screen. This page lists where it di
 | Installing, uploading and updating plugins and themes from the admin | Plugins and themes are compiled into the program ([Plugins](./plugins.md)). |
 | The marketplace, and plugins that are not [included](./plugins.md#included-plugins) | Not available. [List your plugins](./migrating-from-php.md#list-your-plugins-first) before you move a site. |
 | Themes other than Ripple | Ripple only, or [a theme you add](./theme-development.md). |
-| Ecommerce, real estate, job board and other product plugins | Not available. |
+| Ecommerce, real estate, job board and other product plugins | Not part of this product. For an online shop there are [Amerce Rust](/amerce-rust/) and [Martfury Rust](/martfury-rust/). |
 | Hooks: `add_filter`, `add_action`, `do_action` | No hook system. A plugin extends the CMS through its manifest and the registry ([Adding a plugin](./plugin-development.md)). |
 | `cms:make:*` generators, `cms:plugin:install-from-marketplace`, `cms:theme:assets:publish` | Nothing to generate or publish in a compiled program. |
 | PostgreSQL, SQLite | MySQL 8.0.19+ and MariaDB 10.6+ only. |

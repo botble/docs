@@ -51,6 +51,8 @@ Choose the Rust edition when you run your own server. Stay on the PHP edition wh
 shared hosting, a PHP plugin that is not [included here](./plugins.md#included-plugins), or another
 theme.
 
+Martfury Rust is a separate product with its own license. A license of the PHP edition does not cover it.
+
 A shop on Martfury PHP 1.41.14 or 1.41.15 can move over with its products, customers and orders: see the
 [migration guide](./migrating-from-php.md). Read
 [Differences from the PHP edition](./differences-from-php.md) first.

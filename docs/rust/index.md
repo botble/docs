@@ -49,7 +49,10 @@ The demo resets every two hours.
 
 Choose the Rust edition when you run your own server and want a small, fast, self-contained
 CMS. Stay on the PHP edition when you need shared hosting, a theme other than Ripple, ecommerce
-or third-party plugins.
+or third-party plugins. For an online shop in Rust there are two products of their own:
+[Amerce Rust](/amerce-rust/) and [Martfury Rust](/martfury-rust/).
+
+Botble Rust CMS is a separate product with its own license. A license of the PHP edition does not cover it.
 
 A site updated to the latest Botble CMS can move over with its content: see the
 [migration guide](./migrating-from-php.md). Read
