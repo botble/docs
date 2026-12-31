@@ -5,8 +5,10 @@ License Manager includes a web-based installer for easy setup.
 ## Step 1: Upload Files
 
 1. Download the package from [Gumroad](https://botble.gumroad.com/l/license-manager)
-2. Extract and upload all files to your server
-3. Set directory permissions:
+2. Unzip it. It contains `main.zip` (the application), `document.zip` and `readme.txt`.
+3. Upload `main.zip` to your domain or subdomain folder and extract it there. Make sure hidden files such as `.env` and `.htaccess` are included.
+4. Create an empty MySQL/MariaDB database.
+5. Set directory permissions:
 
 ```bash
 chmod -R 755 storage bootstrap/cache
@@ -18,8 +20,10 @@ chown -R www-data:www-data storage bootstrap/cache
 Access the installer at:
 
 ```
-https://your-domain.com/install
+https://your-domain.com/install/welcome
 ```
+
+There is no `install` folder or `install.php` file in the package. The installer is part of the application and runs at this URL.
 
 The installer will guide you through:
 
@@ -86,7 +90,3 @@ Configure user permissions:
    - Activations (Edit, Delete)
    - Customers (Create, Edit, Delete)
    - Settings (General, API, API Keys)
-
-::: tip
-After installation, delete the `/install` directory for security.
-:::
