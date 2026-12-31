@@ -21,9 +21,7 @@ site and its backup until you are happy with the result.
 | Is the site on the **Ripple** theme? | Another theme's design does not come over: the site renders with Ripple. |
 | Does it use only the plugins that ship with Botble CMS? | Every other plugin's features are missing after the move. [List your plugins first](#list-your-plugins-first). |
 | Was content translated with **Language Advanced**? | Translations made with the Language plugin alone (one copy of each page per language) show up as separate records. |
-| Are the ids in the database numbers? They are, unless the PHP site's `.env` has `CMS_USING_UUIDS_FOR_ID=true` or `CMS_USING_ULIDS_FOR_ID=true`. | The site cannot be moved: the import refuses UUID and ULID ids. |
 | Does the new server have **MySQL 8.0.19 or newer**, or **MariaDB 10.6 or newer**? `SELECT VERSION();` shows it. | Update the database server first. The PHP edition also runs on older ones, the Rust edition does not. |
-| Does the PHP site hash passwords with **bcrypt**, the default? It does, unless its `.env` has `HASH_DRIVER=argon` or `HASH_DRIVER=argon2id`. | Nobody can sign in with their old password. Set a new one for an admin with `./botble-rust user:password <username-or-email>`; everyone else uses "Lost password". |
 | Do you run your own VPS? | Shared hosting cannot run the Rust edition. |
 
 Read [Differences from the PHP edition](./differences-from-php.md) for the full picture.
@@ -62,17 +60,8 @@ site goes back to what the original Botble CMS does.
    SELECT @@global.time_zone, @@system_time_zone;
    ```
 
-   | The server answers | Use in step 6 |
-   |---|---|
-   | `+00:00`, or `SYSTEM` with `UTC` | `+00:00` |
-   | A fixed difference to UTC: `+07:00`, or `SYSTEM` with `+07` | `+07:00` |
-   | A zone with summer time: `SYSTEM` with `CET`, `CEST`, `EST` or `EDT`, for example | The name of the zone with its city: `Europe/Berlin`, `America/New_York` |
-
-   In a zone with summer time the difference to UTC changes twice a year. With a fixed difference such as `+01:00`,
-   the times of one half of the year would come out one hour off. A short name such as `EST` is wrong too.
-   `timedatectl` on the old server shows the name with the city.
-
-   Note the site's own time zone too (Admin › Settings › General).
+   `SYSTEM` with `UTC`, or `+00:00`, means UTC. Note the site's own time zone too
+   (Admin › Settings › General).
 3. Put the PHP site in **maintenance mode** (`php artisan down`), so nothing changes while you
    copy.
 4. **Back up** the PHP database and the uploads in `public/storage`.
@@ -146,17 +135,8 @@ program needs are added.
 ./botble-rust botble:import-legacy --source-server-zone +07:00
 ```
 
-Use the MySQL server zone you noted (`+00:00` on most servers), for example `+07:00` or `Europe/Berlin`.
-
-::: warning Versions up to 0.1.4
-They take only a fixed difference such as `+07:00`, not a name, and use it for every column. If the old server is not on
-UTC, use a newer version for the import.
-:::
-
-The zone counts only for the columns that the old server had moved to UTC (type `TIMESTAMP`). Columns of the type
-`DATETIME` hold the time as the PHP site wrote it, and are read that way.
-
-The command asks for confirmation (`--force` skips the question) and marks each table it converts, so running it
+Use the MySQL server zone you noted (`+00:00` on most servers). The command asks for
+confirmation (`--force` skips the question) and marks each table it converts, so running it
 again does nothing:
 
 ```
@@ -172,7 +152,7 @@ Set the site up as a service behind nginx ([Running on a server](./deployment.md
 at the address in `APP_URL`: the program answers only at that host. To test before the domain
 moves, point the domain at the new server in your own computer's `hosts` file.
 
-Sign in at `/admin` with your **PHP admin account**: bcrypt passwords, the default in Botble PHP, work as they are.
+Sign in at `/admin` with your **PHP admin account**: passwords work as they are.
 
 ### 8. Enter again
 
