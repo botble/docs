@@ -5,8 +5,9 @@ description: Activate, move and reset a Martfury Rust license.
 
 # License
 
-One license covers one domain. A license is activated with the **username** and the
-**license code** from your license email.
+One license activates one production domain. Your own staging and development copies of that site
+may run [without activation](#staging-and-development-copies). A license is activated with the
+**username** and the **license code** from your license email.
 
 ## Activate
 
@@ -27,11 +28,23 @@ host whose storage does not last, set `CMS_LICENSE_STORAGE_METHOD=database`.
 
 ## Without a license
 
-Until a license is activated, the admin panel shows a reminder and sends you to the license
-page. **Skip** hides the reminder for three days. The public site is not affected.
+Until a license is activated:
+
+- The admin panel shows a reminder at the top of its pages and sends you to the license page.
+  **Skip** on that page stops the sending for three days. The reminder stays.
+- The [updater](./updating.md) shows new versions but cannot download them, neither in the admin nor
+  from the console. You can still update by hand.
+
+Everything else in the admin panel works, and the public site is not affected.
 
 An activated license is checked against the license server once a week. When the server cannot
 be reached, the license keeps counting as valid.
+
+## Staging and development copies
+
+Leave your staging and development copies without activation and press **Skip** when the license page
+opens. Do not activate the license on a copy: `./martfury-rust license:activate` would free it from your
+production domain. Update a copy [by hand](./updating.md#by-hand).
 
 ## Moving to another domain
 
