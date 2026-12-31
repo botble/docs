@@ -177,8 +177,9 @@ TRUSTED_PROXIES=127.0.0.1
 
 `TRUSTED_PROXIES` makes the program read the visitor's address and `https` from nginx's
 headers. Without it every visitor shares nginx's address, and the sign-in limits apply to all of
-them at once. Behind a CDN such as Cloudflare, also restore the visitor's address in nginx
-(`real_ip`).
+them at once. Without it, real webhooks of the payment gateways can also be answered 429 when the
+proxy has a public address, a CDN that connects straight to the program included. Behind a CDN such
+as Cloudflare, also restore the visitor's address in nginx (`real_ip`).
 
 ## Checklist
 

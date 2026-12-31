@@ -90,8 +90,10 @@ The gateways' webhooks are handled at once. They need neither the scheduler nor 
    `charge.refunded`.
 
    The two `async_payment` events are for the *Checkout* payment type with a method that pays later, such as a
-   bank debit. Without them the shop never learns whether the bank paid, and the order stays in
-   **Incomplete orders**.
+   bank debit. The order is placed with a pending payment while the bank works on it, which can take days:
+   do not ship it before the payment is completed. If the bank refuses, the payment becomes failed, and the
+   order's history and a notification tell you. Without these events the shop never learns whether the bank
+   paid.
 4. Copy the endpoint's signing secret into **Webhook Secret**. Without it the shop refuses Stripe's messages.
 
 ![The settings of Stripe, with the webhook address of the shop on the left](./images/payments-stripe.webp)
@@ -178,6 +180,9 @@ of the payment. See [Refunds](./orders.md#refunds).
 1. Look at **Payments › Payment Logs**: an entry shows what the gateway answered. Keys and card data
    are masked.
 2. Look at the webhook's delivery list in the gateway's dashboard. An answer of 400 or 403 often
-   means that the webhook secret or ID is missing or does not match.
+   means that the webhook secret or ID is missing or does not match. An answer of 429 means that
+   too many false messages came from the same address: without
+   [`TRUSTED_PROXIES`](./deployment.md), everyone behind a proxy with a public address (a CDN that
+   connects straight to the program included) shares it, and real webhooks can be answered 429.
 3. Check the `APP_ENV` of the shop if the message says that live keys are refused.
 4. Look in **Ecommerce › Incomplete orders** for the order.

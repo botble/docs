@@ -84,6 +84,9 @@ Live tokens are refused while `APP_ENV` is not `production`, as for the
 Open the order, look at the Shippo shipment and create the transaction. This buys the label. Shippo
 keeps a rate for 24 hours. For an older order, ask for the rate again first.
 
+A shipment buys one label. Once it has a label or a tracking number, its rate cannot be changed and no second label
+is bought.
+
 ### Updates of the tracking
 
 The Shippo block shows the address of the webhook. Enter it in your Shippo account, with your API token in the
