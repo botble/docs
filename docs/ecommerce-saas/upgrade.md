@@ -111,6 +111,9 @@ From a git clone:
 composer install --no-dev
 ```
 
+If you keep your own changes in Git, [Deploy from Git](./deploy-from-git.md) has a tested script and
+the first-time setup.
+
 ### 4. Migrate the central database and activate plugins
 
 ```bash

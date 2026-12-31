@@ -9,6 +9,7 @@ export default [
       { text: 'Why Ecommerce SaaS', link: '/ecommerce-saas/why-ecommerce-saas' },
       { text: 'Release Notes', link: '/ecommerce-saas/releases' },
       { text: 'Upgrade Guide', link: '/ecommerce-saas/upgrade' },
+      { text: 'Deploy from Git', link: '/ecommerce-saas/deploy-from-git' },
       { text: 'License', link: '/ecommerce-saas/license' },
     ],
   },
