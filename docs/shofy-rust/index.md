@@ -64,7 +64,7 @@ theme.
 
 Shofy Rust is a separate product with its own license. A license of the PHP edition does not cover it.
 
-A shop on Shofy PHP 1.4.14 or 1.4.15 can move over with its products, customers and orders: see the
+A shop on Shofy PHP 1.4.14 to 1.4.17 can move over with its products, customers and orders: see the
 [migration guide](./migrating-from-php.md). Read
 [Differences from the PHP edition](./differences-from-php.md) first.
 

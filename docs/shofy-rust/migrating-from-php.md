@@ -1,6 +1,6 @@
 ---
 title: Migrating from PHP Shofy
-description: Move a PHP Shofy shop (1.4.14 or 1.4.15) to Shofy Rust with its products, orders, customers, media and addresses.
+description: Move a PHP Shofy shop (1.4.14 to 1.4.17) to Shofy Rust with its products, orders, customers, media and addresses.
 ---
 
 # Migrating from PHP Shofy
@@ -18,7 +18,7 @@ the result.
 
 | Question | If not |
 |---|---|
-| Is the shop on **Shofy 1.4.14 or 1.4.15**? | Update the PHP shop first. The import refuses an older database and names what is missing. If that belongs to a plugin you have switched off, switch it on once in the PHP admin. |
+| Is the shop on **Shofy 1.4.14 to 1.4.17**? | Update the PHP shop first. The import refuses an older database and names what is missing. If that belongs to a plugin you have switched off, switch it on once in the PHP admin. |
 | Does it use only [included plugins](./plugins.md#included-plugins)? | The features of every other plugin are missing after the move. |
 | Is the code of the theme and plugins unchanged? | Your changes do not come over. |
 | If it is a marketplace: do vendors pay their plans with something other than Mollie or SSLCommerz? | A plan cannot be paid with these two: [Marketplace](./marketplace.md#subscription-plans). |
@@ -51,7 +51,7 @@ Carts are emptied. Choose a quiet hour, and finish or note the open checkouts fi
 
 ## Before you start
 
-1. **Update the PHP shop** to 1.4.14 or 1.4.15 and open it once to see that it works.
+1. **Update the PHP shop** to 1.4.14 to 1.4.17 and open it once to see that it works.
 2. Find the **time zone of the old MySQL server**. Run this on it:
 
    ```sql
@@ -211,5 +211,5 @@ The import was run with the database of a PHP Shofy 1.4.14 demo shop, on MySQL 8
 MariaDB 10.6. All rows and all sums of money were the same afterwards, except for the emptied carts, and the
 sitemap listed the same addresses. The sample database of 1.4.15 and two
 1.4.15 test shops with orders, one of them a marketplace, came over on both servers with the same rows
-and sums.
+and sums. Two sample shops of 1.4.17 came over on MySQL 8.4 with the same rows.
 Your shop is different: check it with the list above before you switch the domain.
