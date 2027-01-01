@@ -84,10 +84,10 @@ Files of digital products go to the storage set in `Settings` -> `Media`. Custom
 |---------|---------------------------|
 | This server | Private |
 | Amazon S3, DigitalOcean Spaces, Wasabi | Private. On Amazon S3 the bucket needs ACLs (**Object Ownership** -> **ACLs enabled**) |
-| Another storage with an S3 address (MinIO and others) | Private, when the storage accepts private files |
+| Another storage with an S3 address (MinIO and others) | The shop asks the storage to keep them private. Some storages ignore this: run the command below to see whether the files can be opened |
 | Cloudflare R2, Backblaze B2, BunnyCDN | These have no rights for a single file: the files are as public as the bucket |
 
-After an update from an older version, run this command once to make the files already in the storage private:
+After an update from an older version, run this command once to ask for the same for the files already in the storage:
 
 ```bash
 php artisan cms:ecommerce:private-digital-files --dry-run
