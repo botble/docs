@@ -188,9 +188,8 @@ Set up the service, the scheduler, the queue worker and nginx
 
 ### Marketplaces: check the cross-sales
 
-In older PHP versions a vendor could add another store's product to the cross-sales and up-sales of their own, with a reduced
-price for it. Shofy Rust no longer lets them, but keeps the rows that are there. This query lists them. Run it again with
-`ec_product_up_sale_relations` for the up-sales, and take out what the other store did not agree to:
+The cross-sales and up-sales of the PHP shop are moved as they are. This query lists the cross-sales that link products of
+different stores. Check them after the move, and run it again with `ec_product_up_sale_relations` for the up-sales:
 
 ```sql
 SELECT r.from_product_id, own.name AS vendor_product, r.to_product_id, other.name AS other_product, r.price, r.price_type
