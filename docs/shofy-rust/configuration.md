@@ -79,22 +79,23 @@ storage itself. Who else can read them depends on the storage:
 | Storage | Files of digital products |
 |---|---|
 | Amazon S3, DigitalOcean Spaces, Wasabi | Stored with a private right of their own, from 1.0.1 on. For files uploaded with 1.0.0 or moved from a PHP shop, run `./shofy-rust cms:ecommerce:private-digital-files` once. |
+| Another S3-compatible storage | The shop asks for a private right. Some storages ignore that without an error, so check it as described below. |
 | Cloudflare R2, Backblaze B2, BunnyCDN | Public when the bucket is public, because these have no rights for a single file. Their names end in a long random part, but whoever gets the address can open the file. |
 | This server | Private. |
 
 ::: warning A bucket policy or a CDN can still show them
 A bucket policy that lets everybody read the whole bucket, or a CDN with access of its own such as CloudFront, also opens
 the private files. Leave the folder `ecommerce/digital-product-files` out of that policy. After you make old files
-private, purge the cache of your CDN. To check, open the address of such a file in a private browser window: it must be
-refused.
+private, purge the cache of your CDN. The command names the files that everybody can still open.
+For a new file, open its address in a private browser window: it must be refused.
+The command needs an access key with the right to list the bucket.
 :::
 
 ::: tip New Amazon S3 buckets
-Amazon creates buckets with ACLs disabled, and 1.0.1 cannot upload to such a bucket. In the bucket, open
-**Permissions › Object Ownership**, choose **ACLs enabled**, and under **Block public access** allow public ACLs.
-
-With the driver **Amazon S3**, use a bucket of Amazon. For a bucket of Backblaze B2, choose the driver **Backblaze B2**:
-it refuses the private files of the other one.
+Amazon creates buckets with ACLs disabled. From 1.0.2 on, such a bucket takes pictures and other public files, and its
+**bucket policy** must let everybody read them. It refuses the files of digital products, because they could not be kept
+private there. To sell digital products, open **Permissions › Object Ownership** in the bucket, choose **ACLs enabled**,
+and under **Block public access** allow public ACLs.
 :::
 
 ## Payments {#payments}

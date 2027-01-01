@@ -10,6 +10,23 @@ Each release is listed here with its date and its changes, the newest first.
 The version your shop runs is at the bottom of every admin page. To install a newer one, see
 [Updating](./updating.md).
 
+## 1.0.2 (January 2027)
+
+**After the update**
+
+- Digital products on Amazon S3, DigitalOcean Spaces or Wasabi: run `./shofy-rust cms:ecommerce:private-digital-files`
+  once more. It now covers files that were taken off their product, and names files that are still open to everybody
+  ([Media](./configuration.md#media)).
+
+**Changes**
+
+- The installer goes on by itself after the program has restarted, and a second click no longer interrupts it
+- A new Amazon S3 bucket, where ACLs are disabled, takes pictures and other public files
+- The Amazon S3 driver works with a Backblaze B2 bucket again
+- **Test connection** and **Save & connect** also check that visitors can open the files
+- When a file of a digital product cannot be stored, the form says so and nothing is saved
+- Security improvements
+
 ## 1.0.1 (January 2027)
 
 **After the update**
