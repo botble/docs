@@ -86,7 +86,8 @@ When a customer starts an online payment and never finishes it, the order holds 
 - **Enable auto-cancel for pending orders**, with **Cancel after (minutes)**: cancels the unpaid
   order. Cash on delivery and bank transfer orders are never cancelled this way, nor an order whose
   bank debit is still on its way. When the bank refuses the debit, the order is cancelled like any
-  other unpaid one, the minutes counted from the refusal, unless its goods have already left.
+  other unpaid one, the minutes counted from the refusal, unless its goods have
+  already left or a shipping label was bought for it.
 
 Both need the [scheduler](./cronjob.md).
 

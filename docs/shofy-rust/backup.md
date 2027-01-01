@@ -98,9 +98,6 @@ database is saved first in `storage/app/backup/before-import-<random>/`, which n
 and the copy is removed when the import ends. When the import fails, the command ends with an error and the
 database is put back; everybody may have to sign in again.
 
-Import only a complete export of a site: the import replaces all tables, and a file that holds only views
-leaves the site without tables.
-
 If the command was stopped halfway (a lost connection, a server that restarted), the folder stays:
 import its `before-import.sql` to go back, and delete the folder once the site is in order. Without a
 `before-import.sql` in it, the command was stopped before it changed the database.

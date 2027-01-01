@@ -22,7 +22,8 @@ Commands that ask before they act cannot ask from cron or a script. Add `--force
 |---|---|
 | `cms:theme:preset-sample shofy <preset>` | **Replaces everything** with a sample shop ([Sample shops](./demo-mode.md)) |
 | `cms:ecommerce:seed-eu-vat` | Add the VAT rates of the EU member states |
-| `cms:ecommerce:cancel-pending-orders` | Cancel unpaid orders older than the limit in the settings, also ones whose bank debit was refused |
+| `cms:ecommerce:cancel-pending-orders` | Cancel unpaid orders older than the limit in the settings, also ones whose bank debit was refused. An order with a payment that is still pending stays, also when that payment is less than the order's total |
+| `cms:ecommerce:private-digital-files` | Make the digital product files on Amazon S3, DigitalOcean Spaces or Wasabi private ([Media](./configuration.md#media)) |
 | `cms:ecommerce:release-expired-reservations` | Give held stock and coupons free |
 | `cms:check-abandoned-carts` | Mark abandoned carts. `--cleanup` deletes old ones |
 | `cms:abandoned-carts:email` | Send the reminders |

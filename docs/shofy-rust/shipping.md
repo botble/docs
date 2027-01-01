@@ -89,8 +89,13 @@ is bought.
 
 ### Updates of the tracking
 
-The Shippo block shows the address of the webhook. Enter it in your Shippo account, with your API token in the
-place of `__API_TOKEN__`. The status of the shipment then follows the parcel.
+The Shippo block shows the address of the webhook. Copy it whole into your Shippo account: the secret at its end is made
+for your shop. The status of the shipment then follows the parcel.
+
+::: tip Set up before 1.0.1?
+The address then held your API token. It keeps working for now, but a later version will refuse it: replace it in your
+Shippo account with the address the block shows today.
+:::
 
 ::: warning The REST API must be on
 Shippo's webhook goes through the shop's REST API. In **Settings › API**, switch the API on and leave the

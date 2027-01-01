@@ -58,7 +58,7 @@ GRANT ALL PRIVILEGES ON shofy.* TO 'shofy'@'localhost';
 
 ::: warning Use a new, empty database
 Give the shop a database of its own. Do not install into a database that another application uses:
-tables with the same name, such as `users` and `pages`, can be replaced.
+its tables can be replaced or deleted.
 :::
 
 ## 3. Install
@@ -108,6 +108,11 @@ Good to know:
   [Configuration](./configuration.md#database).
 - A database that already holds a Shofy Rust site is connected again and not filled: your data stays.
   This is not so for the tables of another application: use an empty database.
+- From 1.0.1 on, an installation that stopped before your own account was saved can go on in the same browser.
+  In another browser the wizard opens again after 30 minutes: enter the same database details.
+- From 1.0.1 on, when the database is not empty and holds no finished site, the wizard says how many tables are in it
+  and asks before it goes on. With your tick it **deletes all of them, also those of other applications**; without it
+  nothing is changed.
 - `CMS_ENABLE_INSTALLER=false` in `.env` switches the wizard off.
 
 ### Without the sample shop {#without-the-sample-shop}

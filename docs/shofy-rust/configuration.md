@@ -73,6 +73,15 @@ hides the mailer form.
 Cloud storage (S3, R2, DigitalOcean Spaces, Wasabi, BunnyCDN, Backblaze) is set in
 **Settings › Media**.
 
+The files of digital products go to the same storage. Customers always download them through the shop, never from the
+storage itself. Who else can read them depends on the storage:
+
+| Storage | Files of digital products |
+|---|---|
+| Amazon S3, DigitalOcean Spaces, Wasabi | Private, from 1.0.1 on. For files uploaded with 1.0.0 or moved from a PHP shop, run `./shofy-rust cms:ecommerce:private-digital-files` once. |
+| Cloudflare R2, Backblaze B2, BunnyCDN | Public when the bucket is public, because these have no rights for a single file. Their names end in a long random part, but whoever gets the address can open the file. |
+| This server | Private. |
+
 ## Payments {#payments}
 
 | Key | Default | Meaning |
