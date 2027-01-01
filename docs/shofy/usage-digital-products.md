@@ -84,9 +84,10 @@ Files of digital products go to the storage set in `Settings` -> `Media`. Custom
 |---------|---------------------------|
 | This server | Private |
 | Amazon S3, DigitalOcean Spaces, Wasabi | Private. On Amazon S3 the bucket needs ACLs (**Object Ownership** -> **ACLs enabled**) |
+| Another storage with an S3 address (MinIO and others) | Private, when the storage accepts private files |
 | Cloudflare R2, Backblaze B2, BunnyCDN | These have no rights for a single file: the files are as public as the bucket |
 
-After an update from an older version, run this command once to make the files already on Amazon S3, DigitalOcean Spaces or Wasabi private:
+After an update from an older version, run this command once to make the files already in the storage private:
 
 ```bash
 php artisan cms:ecommerce:private-digital-files --dry-run
@@ -260,7 +261,10 @@ There is no automatic access revocation for refunded digital orders. Download li
 2. **Check permissions** - Ensure `storage/app` is writable
 3. **Use external link** - For very large files
 4. **Check timeout** - Increase `max_execution_time`
-5. **Read the message in the form** - When the storage refuses a file, the product is not saved and the form says why
+5. **Read the message in the form** - When the storage refuses a file, the product is not saved and the form says so, with the code of the storage:
+   - `AccessControlListNotSupported` - Switch on ACLs for the bucket (**Object Ownership** -> **ACLs enabled**)
+   - `AccessDenied` - The access key also needs the right `s3:PutObjectAcl`
+   - Another code, with a storage other than Amazon S3, DigitalOcean Spaces or Wasabi - The storage may not accept private files. Use one of these three, or **Add external link**
 
 ## Import/Export Digital Products
 

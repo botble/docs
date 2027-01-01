@@ -18,6 +18,8 @@ No migration is needed. After upgrading, the active driver and every driver whos
 - The bucket lets everybody read its files.
 - The public URL (or the CDN domain) in the form belongs to this bucket.
 
+When your server itself cannot open the address (a private network, a DNS name that is not ready yet), the connection still works and the message says that the address was not checked. Open a picture of your site in a browser to see whether visitors can read it.
+
 ### Amazon S3 buckets without ACLs
 
 New Amazon S3 buckets have ACLs switched off (**Permissions → Object Ownership → Bucket owner enforced**). Uploads work with this setting, but the bucket policy decides who can read the files. To show images on your site:
