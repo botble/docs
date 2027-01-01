@@ -78,9 +78,24 @@ storage itself. Who else can read them depends on the storage:
 
 | Storage | Files of digital products |
 |---|---|
-| Amazon S3, DigitalOcean Spaces, Wasabi | Private, from 1.0.1 on. For files uploaded with 1.0.0 or moved from a PHP shop, run `./shofy-rust cms:ecommerce:private-digital-files` once. |
+| Amazon S3, DigitalOcean Spaces, Wasabi | Stored with a private right of their own, from 1.0.1 on. For files uploaded with 1.0.0 or moved from a PHP shop, run `./shofy-rust cms:ecommerce:private-digital-files` once. |
 | Cloudflare R2, Backblaze B2, BunnyCDN | Public when the bucket is public, because these have no rights for a single file. Their names end in a long random part, but whoever gets the address can open the file. |
 | This server | Private. |
+
+::: warning A bucket policy or a CDN can still show them
+A bucket policy that lets everybody read the whole bucket, or a CDN with access of its own such as CloudFront, also opens
+the private files. Leave the folder `ecommerce/digital-product-files` out of that policy. After you make old files
+private, purge the cache of your CDN. To check, open the address of such a file in a private browser window: it must be
+refused.
+:::
+
+::: tip New Amazon S3 buckets
+Amazon creates buckets with ACLs disabled, and 1.0.1 cannot upload to such a bucket. In the bucket, open
+**Permissions › Object Ownership**, choose **ACLs enabled**, and under **Block public access** allow public ACLs.
+
+With the driver **Amazon S3**, use a bucket of Amazon. For a bucket of Backblaze B2, choose the driver **Backblaze B2**:
+it refuses the private files of the other one.
+:::
 
 ## Payments {#payments}
 
