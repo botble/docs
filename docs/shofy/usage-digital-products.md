@@ -76,6 +76,25 @@ Common file types for digital products:
 Executable files (.exe, .dmg) may be blocked by some email providers. Consider providing download links via customer account instead.
 :::
 
+### Where the Files Are Kept
+
+Files of digital products go to the storage set in `Settings` -> `Media`. Customers always download them through your shop, never from the storage itself.
+
+| Storage | Files of digital products |
+|---------|---------------------------|
+| This server | Private |
+| Amazon S3, DigitalOcean Spaces, Wasabi | Private. On Amazon S3 the bucket needs ACLs (**Object Ownership** -> **ACLs enabled**) |
+| Cloudflare R2, Backblaze B2, BunnyCDN | These have no rights for a single file: the files are as public as the bucket |
+
+After an update from an older version, run this command once to make the files already on Amazon S3, DigitalOcean Spaces or Wasabi private:
+
+```bash
+php artisan cms:ecommerce:private-digital-files --dry-run
+php artisan cms:ecommerce:private-digital-files
+```
+
+The first line only shows what would be done. The command also lists files that belong to no product, and files that can still be opened at their public address because of the policy of the bucket or the cache of a CDN. In that case take the folder `ecommerce/digital-product-files` out of the public policy, purge the CDN and run the command again.
+
 ## License Code System
 
 For software and activation-based products.
@@ -241,6 +260,7 @@ There is no automatic access revocation for refunded digital orders. Download li
 2. **Check permissions** - Ensure `storage/app` is writable
 3. **Use external link** - For very large files
 4. **Check timeout** - Increase `max_execution_time`
+5. **Read the message in the form** - When the storage refuses a file, the product is not saved and the form says why
 
 ## Import/Export Digital Products
 

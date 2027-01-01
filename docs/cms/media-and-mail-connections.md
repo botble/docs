@@ -11,6 +11,23 @@ Media storage drivers (Amazon S3, Cloudflare R2, ...) and email mailers (SMTP, M
 No migration is needed. After upgrading, the active driver and every driver whose credentials are saved in settings show as connected. Drivers configured only in `.env` show as **Not connected** until you click **Connect** once (the form is pre-filled).
 :::
 
+## Testing a storage connection
+
+**Test connection** saves a small file, opens it at its public address as a visitor does, and deletes it. When visitors cannot open it, the message names the address and the answer of the storage. Then check two things:
+
+- The bucket lets everybody read its files.
+- The public URL (or the CDN domain) in the form belongs to this bucket.
+
+### Amazon S3 buckets without ACLs
+
+New Amazon S3 buckets have ACLs switched off (**Permissions → Object Ownership → Bucket owner enforced**). Uploads work with this setting, but the bucket policy decides who can read the files. To show images on your site:
+
+1. Under **Permissions → Block public access**, allow public bucket policies.
+2. Add a bucket policy that lets everybody read (`s3:GetObject`) the folders with your images.
+3. Click **Test connection** again.
+
+If you sell digital products, use a bucket with ACLs switched on (**Object Ownership → ACLs enabled**): a bucket without ACLs cannot keep a single file private, and the files of digital products are refused.
+
 ## Switching the media driver
 
 Switching the active media driver does **not** move existing files. Copy them to the new storage first, then switch:
@@ -112,7 +129,7 @@ RvMedia::registerDriver(ImageKitMediaDriver::class);
 add_filter('core_media_driver_definitions', fn (array $drivers) => [...$drivers, ImageKitMediaDriver::class]);
 ```
 
-You get the connection modal, validation, **Test connection** (writes, checks and deletes a small file), runtime setup when active, and `RvMedia::connectionDisk('imagekit')` for free. If your filesystem driver is custom, register it with `Storage::extend('imagekit', ...)` as usual.
+You get the connection modal, validation, **Test connection** (writes a small file, opens it at its public address and deletes it; override `publicUrl()` when your files have another address than the disk's `url()`), runtime setup when active, and `RvMedia::connectionDisk('imagekit')` for free. If your filesystem driver is custom, register it with `Storage::extend('imagekit', ...)` as usual.
 
 ## Adding a mailer from a plugin
 
