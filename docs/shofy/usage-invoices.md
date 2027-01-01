@@ -55,6 +55,10 @@ To manually generate an invoice for an order:
 Generate Invoice button only appears on orders without existing invoices.
 :::
 
+::: warning Shops updated from a version before October 2022
+Orders from before the update have no invoice. **Generate Invoices** creates them for all of these orders. The invoices get new numbers. If you turned on the email **Invoice payment created** (it is off by default), turn it off first: otherwise every customer whose old order is paid gets the invoice by email.
+:::
+
 ## Invoice Availability
 
 Invoices are available to customers when:
