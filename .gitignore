@@ -106,3 +106,7 @@ docs/*/images/social-login-settings.png
 plans/
 .claude/
 bin/deploy.env
+# shofy-rust has its own pages under these names.
+!docs/shofy-rust/api.md
+!docs/shofy-rust/cronjob.md
+!docs/shofy-rust/license.md
