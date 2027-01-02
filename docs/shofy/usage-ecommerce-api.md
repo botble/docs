@@ -674,6 +674,13 @@ For digital products that have been purchased.
 | POST | `/delete-account` | Request account deletion |
 | POST | `/delete-account/verify` | Verify deletion with confirmation code |
 
+| Limit | Requests |
+|-------|----------|
+| Request account deletion (each sends an email) | 3 per minute |
+| Verify the code | 5 per minute |
+
+A request over a limit is refused with `429`. Wait a minute and try again.
+
 ---
 
 ## FAQ

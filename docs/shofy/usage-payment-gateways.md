@@ -192,11 +192,15 @@ Webhooks notify your store of payment events (success, failure, refunds).
 3. Endpoint URL: `https://yourstore.com/payment/stripe/webhook`
 4. Select events:
    - `checkout.session.completed`
+   - `checkout.session.async_payment_succeeded` (when using Stripe Checkout)
+   - `checkout.session.async_payment_failed` (when using Stripe Checkout)
    - `payment_intent.succeeded`
    - `payment_intent.payment_failed`
    - `charge.refunded`
 5. Copy the **Signing secret** (starts with `whsec_`)
 6. Paste into **Webhook secret** field in settings
+
+The two `async_payment` events are for payment methods that pay later, such as a bank debit. The order is placed with a pending payment while the bank works on it, which can take days: do not ship it before the payment is completed.
 
 ### Testing Stripe
 

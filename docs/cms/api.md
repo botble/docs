@@ -160,6 +160,8 @@ POST /api/v1/resend-verify-account-email
 | PUT | `/api/v1/update/password` | Change password (requires current password) |
 | GET | `/api/v1/logout` | Logout and revoke tokens |
 
+To change the email with `PUT /api/v1/me`, also send the current password as `old_password`. If email verification is enabled, the new address must be verified again: a verification email is sent to it, and the current token keeps working.
+
 ### User Settings (Authenticated)
 
 | Method | Endpoint | Description |
